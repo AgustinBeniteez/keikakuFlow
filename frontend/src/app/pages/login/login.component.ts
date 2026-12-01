@@ -1,22 +1,26 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ThemeService } from '../../shared/theme/theme.service';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
+import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
+import { FloatingBgComponent } from '../../shared/components/floating-bg/floating-bg.component';
 
 type AuthTab = 'login' | 'register';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [TranslatePipe, LogoComponent, SvgIconComponent],
+  imports: [RouterLink, TranslatePipe, LogoComponent, SvgIconComponent, ThemeToggleComponent, FloatingBgComponent],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
-  protected readonly themeService = inject(ThemeService);
+  private readonly route = inject(ActivatedRoute, { optional: true });
 
-  protected readonly activeTab = signal<AuthTab>('login');
+  protected readonly activeTab = signal<AuthTab>(
+    this.route?.snapshot.queryParamMap.get('tab') === 'register' ? 'register' : 'login',
+  );
   protected readonly showPassword = signal(false);
 
   protected setTab(tab: AuthTab): void {

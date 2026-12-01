@@ -143,5 +143,109 @@
       "nextDelivery": "Next delivery",
       "deliveryTag": "UPCOMING DELIVERY"
     }
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "preview": "Preview",
+      "login": "Log in",
+      "createSpace": "Create space",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu"
+    },
+    "hero": {
+      "eyebrow": "ORGANIZATION · COLLABORATION · FLOW",
+      "tagline": "Less chaos. More flow.",
+      "subtitle": "Organize projects, connect with your team, and keep ideas moving across notes, boards, tasks, and calendar in a single workspace.",
+      "primaryCta": "Create space",
+      "secondaryCta": "Explore features",
+      "note": "Built to get started in seconds, without endless setup"
+    },
+    "preview": {
+      "caption": "Your workspace connected in real time"
+    },
+    "valueStrip": {
+      "title": "From your first idea to your next big project.",
+      "items": [
+        {
+          "title": "Your way",
+          "desc": "From quick notes to full-scale projects."
+        },
+        {
+          "title": "Together",
+          "desc": "Share workspaces, channels, and progress effortlessly."
+        },
+        {
+          "title": "All connected",
+          "desc": "Notes, tasks, calendar, and flow in one place."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "WORKSPACE",
+      "titleLine1": "One space.",
+      "titleLine2": "Every way you work.",
+      "subtitle": "Designed to keep you focused: from loose ideas to tracking your projects every day.",
+      "cards": [
+        {
+          "number": "01",
+          "icon": "icon-file-text",
+          "title": "Notes and boards",
+          "desc": "Document decisions, save references, and organize ideas in a clean, fast environment.",
+          "tags": "Quick writing · Wikis · Ideas"
+        },
+        {
+          "number": "02",
+          "icon": "icon-check",
+          "title": "Tasks and sprints",
+          "desc": "Break goals into clear tasks, set priorities, and follow every milestone without noise.",
+          "tags": "Statuses · Tags · Focus"
+        },
+        {
+          "number": "03",
+          "icon": "icon-message-circle",
+          "title": "Team channels",
+          "desc": "Keep conversations right next to the project and share updates without losing context.",
+          "tags": "Messages · Mentions · Context"
+        },
+        {
+          "number": "04",
+          "icon": "icon-calendar",
+          "title": "Calendar and deliveries",
+          "desc": "See key dates at a glance, plan your daily agenda, and stay ahead of every deadline.",
+          "tags": "Daily agenda · Milestones · Reminders"
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Your next project starts here.",
+      "steps": [
+        {
+          "icon": "icon-plus",
+          "title": "Create your space",
+          "desc": "Start a personal or shared project in seconds."
+        },
+        {
+          "icon": "icon-users",
+          "title": "Invite your team",
+          "desc": "Share boards, channels, and tasks with the people building alongside you."
+        },
+        {
+          "icon": "icon-rocket",
+          "title": "Find your flow",
+          "desc": "Organize, prioritize, and move forward with clarity every day."
+        }
+      ]
+    },
+    "cta": {
+      "titleLine1": "Give your ideas space.",
+      "titleLine2": "Give your team flow.",
+      "subtitle": "Your workspace is ready to start today.",
+      "button": "Create space"
+    },
+    "footer": {
+      "copyright": "© 2026 KeikakuFlow. Less chaos. More flow."
+    }
   }
 }
