@@ -2,6 +2,11 @@ import { Injectable, signal, effect } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark';
 
+const DAISY_THEMES: Record<ThemeMode, string> = {
+  light: 'keikaku-light',
+  dark: 'keikaku-dark',
+};
+
 @Injectable({
   providedIn: 'root',
 })
@@ -14,11 +19,8 @@ export class ThemeService {
     effect(() => {
       const current = this.theme();
       const root = document.documentElement;
-      if (current === 'dark') {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
+      root.classList.toggle('dark', current === 'dark');
+      root.setAttribute('data-theme', DAISY_THEMES[current]);
       localStorage.setItem(this.STORAGE_KEY, current);
     });
   }

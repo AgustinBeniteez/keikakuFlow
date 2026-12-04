@@ -47,7 +47,7 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
           <a
             routerLink="/login"
             [queryParams]="{ tab: 'register' }"
-            class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-lilac-300 hover:bg-lilac-200 px-7 py-3 text-sm font-semibold text-ink-300 shadow-xs transition-all active:scale-[0.99]"
+            class="btn btn-primary h-11 px-7 rounded-full! w-full sm:w-auto gap-2 shadow-xs active:scale-[0.99]"
           >
             <span>{{ 'landing.hero.primaryCta' | translate }}</span>
             <kf-icon name="icon-arrow-up-right" class="w-4 h-4" />
@@ -55,7 +55,7 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
 
           <a
             href="#features"
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-medium text-text-main hover:text-brand-400 dark:hover:text-brand-100 transition-colors"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-medium text-text-main hover:text-brand-link transition-colors"
           >
             <span>{{ 'landing.hero.secondaryCta' | translate }}</span>
             <kf-icon name="icon-chevron-right" class="w-4 h-4 text-text-muted" />
@@ -64,7 +64,7 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
 
         <!-- Micro nota -->
         <p class="mt-5 inline-flex items-center justify-center gap-1.5 text-xs text-text-muted/90">
-          <kf-icon name="icon-premium" class="w-3.5 h-3.5 text-brand-300 dark:text-brand-100" />
+          <kf-icon name="icon-premium" class="w-3.5 h-3.5 text-brand-link" />
           <span>{{ 'landing.hero.note' | translate }}</span>
         </p>
       </div>

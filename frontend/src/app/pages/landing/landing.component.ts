@@ -23,7 +23,7 @@ import { FloatingBgComponent } from '../../shared/components/floating-bg/floatin
   template: `
     <div
       id="top"
-      class="min-h-screen bg-neutral-0 dark:bg-ink-300 text-text-main transition-colors duration-200"
+      class="min-h-screen bg-surface-page text-text-main transition-colors duration-200"
     >
       <kf-landing-navbar />
       <main>

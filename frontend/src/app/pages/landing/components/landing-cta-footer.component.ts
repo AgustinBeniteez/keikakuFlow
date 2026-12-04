@@ -25,7 +25,7 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
         <a
           routerLink="/login"
           [queryParams]="{ tab: 'register' }"
-          class="inline-flex items-center justify-center gap-2 rounded-full bg-lilac-300 hover:bg-lilac-200 px-8 py-3 text-sm font-semibold text-ink-300 shadow-xs transition-all active:scale-[0.99]"
+          class="btn btn-primary h-11 px-8 rounded-full! gap-2 shadow-xs active:scale-[0.99]"
         >
           <span>{{ 'landing.cta.button' | translate }}</span>
           <kf-icon name="icon-arrow-up-right" class="w-4 h-4" />

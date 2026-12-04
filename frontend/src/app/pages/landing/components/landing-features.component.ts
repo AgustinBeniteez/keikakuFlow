@@ -60,11 +60,11 @@ interface FeatureCardItem {
             >
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="font-serif italic text-2xl sm:text-3xl leading-none text-brand-300 dark:text-brand-100">
+                  <span class="font-serif italic text-2xl sm:text-3xl leading-none text-brand-link">
                     {{ ('landing.features.cards.' + card.index + '.number') | translate }}
                   </span>
                   <span
-                    class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-300/15 text-brand-400 dark:text-brand-100 inline-flex items-center justify-center"
+                    class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-300/15 text-brand-link inline-flex items-center justify-center"
                   >
                     <kf-icon [name]="card.icon" class="w-4 h-4" />
                   </span>

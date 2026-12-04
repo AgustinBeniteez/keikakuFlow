@@ -26,7 +26,7 @@ interface HowItWorksStep {
           @for (step of steps; track step.index) {
             <div class="space-y-2.5">
               <div
-                class="w-8 h-8 rounded-lg border border-border-subtle/80 bg-surface-card inline-flex items-center justify-center text-brand-400 dark:text-brand-100"
+                class="w-8 h-8 rounded-lg border border-border-subtle/80 bg-surface-card inline-flex items-center justify-center text-brand-link"
               >
                 <kf-icon [name]="step.icon" class="w-4 h-4" />
               </div>
