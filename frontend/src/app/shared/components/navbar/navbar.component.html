@@ -1,0 +1,184 @@
+<header
+  class="sticky top-0 z-40 w-full border-b border-border-subtle/70 bg-surface-page/90 backdrop-blur-md transition-colors duration-200"
+>
+  <div class="mx-auto flex h-16 w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5">
+    <!-- Izquierda: Logo + selector de proyectos -->
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <a
+        [routerLink]="homeRoute()"
+        (click)="onLogoClick()"
+        class="inline-flex items-center rounded-lg shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        [attr.aria-label]="'nav.homeAria' | translate"
+      >
+        <kf-logo size="sm" [showWordmark]="showWordmark()" />
+      </a>
+
+      <kf-project-switcher
+        (homeClick)="homeClick.emit()"
+        (projectSelect)="projectSelect.emit($event)"
+        (newProjectClick)="newProjectClick.emit()"
+      />
+    </div>
+
+    <!-- Centro: Buscador global en escritorio -->
+    <form
+      (submit)="onSearchSubmit($event)"
+      class="hidden md:flex flex-1 max-w-md lg:max-w-lg mx-2"
+      role="search"
+    >
+      <label class="input kf-input h-9! text-xs sm:text-sm">
+        <kf-icon name="icon-search" class="w-4 h-4 text-text-muted shrink-0" />
+        <input
+          #desktopSearchInput
+          type="text"
+          enterkeyhint="search"
+          autocomplete="off"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          [placeholder]="'nav.searchPlaceholder' | translate"
+          [attr.aria-label]="'nav.searchAria' | translate"
+        />
+        @if (searchQuery()) {
+          <button
+            type="button"
+            (click)="clearSearch()"
+            class="btn btn-ghost btn-xs btn-circle text-text-muted hover:text-text-main shrink-0"
+            [attr.aria-label]="'nav.clearSearch' | translate"
+          >
+            <kf-icon name="icon-x" class="w-3.5 h-3.5" />
+          </button>
+        } @else {
+          <kbd
+            class="inline-flex items-center rounded-full border border-border-accent/60 bg-surface-subtle/70 dark:bg-surface-elevated/80 px-2.5 py-0.5 text-[11px] font-medium leading-none text-text-muted shrink-0 select-none"
+          >
+            {{ shortcutsService.searchLabel() }}
+          </kbd>
+        }
+      </label>
+    </form>
+
+    <!-- Derecha: Acciones y perfil -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Buscador móvil -->
+      <button
+        type="button"
+        (click)="toggleMobileSearch()"
+        class="btn btn-ghost btn-circle btn-sm md:hidden border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
+        [attr.aria-expanded]="mobileSearchOpen()"
+        [attr.aria-label]="'nav.searchAria' | translate"
+      >
+        <kf-icon [name]="mobileSearchOpen() ? 'icon-x' : 'icon-search'" class="w-4 h-4" />
+      </button>
+
+      <!-- Notificaciones -->
+      <div class="indicator">
+        @if (userService.unreadNotifications() > 0) {
+          <span
+            class="indicator-item badge badge-secondary badge-xs top-1 right-1 pointer-events-none"
+            aria-hidden="true"
+          ></span>
+        }
+        <button
+          type="button"
+          (click)="notificationsClick.emit()"
+          class="btn btn-ghost btn-circle btn-sm border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
+          [attr.aria-label]="'nav.notifications' | translate"
+          [title]="'nav.notifications' | translate"
+        >
+          <kf-icon name="icon-bell" class="w-4 h-4" />
+        </button>
+      </div>
+
+      <!-- Calendario -->
+      <button
+        type="button"
+        (click)="calendarClick.emit()"
+        class="btn btn-ghost btn-circle btn-sm hidden sm:inline-flex border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
+        [attr.aria-label]="'nav.calendar' | translate"
+        [title]="'nav.calendar' | translate"
+      >
+        <kf-icon name="icon-calendar" class="w-4 h-4" />
+      </button>
+
+      <!-- Cambio de tema claro / oscuro -->
+      <kf-theme-toggle size="md" />
+
+      <!-- Ajustes -->
+      <div class="dropdown dropdown-end">
+        <button
+          type="button"
+          tabindex="0"
+          class="btn btn-ghost btn-circle btn-sm border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
+          [attr.aria-label]="'nav.settings' | translate"
+          [title]="'nav.settings' | translate"
+        >
+          <kf-icon name="icon-settings" class="w-4 h-4" />
+        </button>
+        <ul
+          tabindex="0"
+          class="dropdown-content menu mt-2 w-52 rounded-2xl border border-border-subtle bg-surface-card p-1.5 shadow-lg z-50 gap-0.5"
+        >
+          <li>
+            <button
+              type="button"
+              (click)="onAccountSettings()"
+              class="flex items-center gap-2 rounded-xl text-xs font-medium text-text-main"
+            >
+              <kf-icon name="icon-user" class="w-4 h-4 text-text-muted" />
+              <span>{{ 'nav.accountSettings' | translate }}</span>
+            </button>
+          </li>
+          @if (projectsService.activeProject()) {
+            <li>
+              <button
+                type="button"
+                (click)="onProjectSettings()"
+                class="flex items-center gap-2 rounded-xl text-xs font-medium text-text-main"
+              >
+                <kf-icon name="icon-settings" class="w-4 h-4 text-text-muted" />
+                <span>{{ 'nav.projectSettings' | translate }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Menú de usuario -->
+      <kf-navbar-user-menu
+        (accountSettingsClick)="accountSettingsClick.emit()"
+        (logoutClick)="logoutClick.emit()"
+      />
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda desplegable en móvil -->
+  @if (mobileSearchOpen()) {
+    <div class="md:hidden border-t border-border-subtle/60 bg-surface-page px-3 py-2.5">
+      <form (submit)="onSearchSubmit($event)" role="search">
+        <label class="input kf-input h-9! text-xs">
+          <kf-icon name="icon-search" class="w-4 h-4 text-text-muted shrink-0" />
+          <input
+            #mobileSearchInput
+            type="text"
+            enterkeyhint="search"
+            autocomplete="off"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+            [placeholder]="'nav.searchPlaceholder' | translate"
+            [attr.aria-label]="'nav.searchAria' | translate"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              (click)="clearSearch()"
+              class="btn btn-ghost btn-xs btn-circle text-text-muted hover:text-text-main shrink-0"
+              [attr.aria-label]="'nav.clearSearch' | translate"
+            >
+              <kf-icon name="icon-x" class="w-3.5 h-3.5" />
+            </button>
+          }
+        </label>
+      </form>
+    </div>
+  }
+</header>

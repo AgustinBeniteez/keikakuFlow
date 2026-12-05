@@ -13,6 +13,11 @@ export const routes: Routes = [
       import('./pages/login/login.component').then((m) => m.LoginComponent),
   },
   {
+    path: 'app',
+    loadComponent: () =>
+      import('./pages/app/app-page.component').then((m) => m.AppPageComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
