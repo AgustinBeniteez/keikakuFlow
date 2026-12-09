@@ -58,7 +58,8 @@ export type SpriteIconName =
   | 'icon-eye'
   | 'icon-eye-off'
   | 'icon-alert-circle'
-  | 'icon-building';
+  | 'icon-building'
+  | 'icon-keyboard';
 
 @Component({
   selector: 'kf-icon',
