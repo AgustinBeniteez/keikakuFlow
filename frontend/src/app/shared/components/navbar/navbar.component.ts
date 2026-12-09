@@ -8,14 +8,13 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ProjectSummary, ProjectsService } from '../../projects/projects.service';
 import { KeyboardShortcutsService } from '../../shortcuts/keyboard-shortcuts.service';
 import { CurrentUserService } from '../../user/current-user.service';
 import { LogoComponent } from '../logo/logo.component';
 import { SvgIconComponent } from '../svg-icon/svg-icon.component';
-import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { NavbarUserMenuComponent } from './navbar-user-menu.component';
 import { ProjectSwitcherComponent } from './project-switcher.component';
 
@@ -28,7 +27,6 @@ import { ProjectSwitcherComponent } from './project-switcher.component';
     TranslatePipe,
     LogoComponent,
     SvgIconComponent,
-    ThemeToggleComponent,
     ProjectSwitcherComponent,
     NavbarUserMenuComponent,
   ],
@@ -39,6 +37,7 @@ import { ProjectSwitcherComponent } from './project-switcher.component';
   },
 })
 export class NavbarComponent {
+  private readonly router = inject(Router);
   protected readonly projectsService = inject(ProjectsService);
   protected readonly userService = inject(CurrentUserService);
   protected readonly shortcutsService = inject(KeyboardShortcutsService);
@@ -112,6 +111,7 @@ export class NavbarComponent {
   protected onAccountSettings(): void {
     this.blurActiveElement();
     this.accountSettingsClick.emit();
+    void this.router.navigate(['/settings']);
   }
 
   protected onProjectSettings(): void {

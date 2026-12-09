@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import esTranslations from '../../../../../public/assets/i18n/es.json';
 import { ProjectsService } from '../../projects/projects.service';
@@ -13,7 +13,7 @@ describe('NavbarComponent', () => {
     await TestBed.configureTestingModule({
       imports: [NavbarComponent],
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: 'settings', component: NavbarComponent }]),
         provideTranslateService({
           lang: 'es',
           fallbackLang: 'es',
@@ -25,15 +25,35 @@ describe('NavbarComponent', () => {
     translate.setTranslation('es', esTranslations, true);
   });
 
-  it('should render kf-logo, project switcher, theme toggle and user menu', () => {
+  it('should render kf-logo, project switcher and user menu without theme toggle', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
 
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('kf-logo')).toBeTruthy();
     expect(el.querySelector('kf-project-switcher')).toBeTruthy();
-    expect(el.querySelector('kf-theme-toggle')).toBeTruthy();
+    expect(el.querySelector('kf-theme-toggle')).toBeNull();
     expect(el.querySelector('kf-navbar-user-menu')).toBeTruthy();
+  });
+
+  it('should navigate to /settings when clicking top-right account settings button', () => {
+    const router = TestBed.inject(Router);
+    let navigatedTo: unknown[] | null = null;
+    router.navigate = ((commands: unknown[]) => {
+      navigatedTo = commands;
+      return Promise.resolve(true);
+    }) as typeof router.navigate;
+
+    const fixture = TestBed.createComponent(NavbarComponent);
+    fixture.detectChanges();
+
+    const settingsBtn: HTMLButtonElement | null = fixture.nativeElement.querySelector(
+      'button[aria-label="Ajustes de cuenta"]',
+    );
+    expect(settingsBtn).toBeTruthy();
+    settingsBtn?.click();
+
+    expect(navigatedTo).toEqual(['/settings']);
   });
 
   it('should display projects from ProjectsService and highlight active project', () => {
