@@ -7,6 +7,7 @@
     "newProject": "New project",
     "searchPlaceholder": "Search notes, diagrams, #tags or channels...",
     "searchAria": "Search notes, diagrams, tags or channels",
+    "clearSearch": "Clear search",
     "notifications": "Notifications",
     "calendar": "Calendar",
     "settings": "Settings",
@@ -23,42 +24,111 @@
     "language": "Language"
   },
   "accountSettings": {
-    "sectionLabel": "Account settings",
-    "configSubtitle": "Settings",
+    "sectionLabel": "User settings",
+    "personalAccount": "Personal account",
     "close": "Close settings",
-    "tabs": {
-      "appearance": "Appearance & Language",
-      "profile": "Account Profile"
+    "backToSpace": "Back to my workspace",
+    "groups": {
+      "preferences": "Preferences",
+      "subscription": "Subscription"
     },
-    "appearance": {
-      "title": "Appearance & Language",
-      "subtitle": "Customize KeikakuFlow's visual theme and interface language.",
-      "themeLabel": "Interface theme",
-      "themeHint": "Choose how you prefer to view KeikakuFlow. Changes apply immediately.",
-      "lightTitle": "Light mode",
-      "lightDesc": "Bright surfaces with crisp contrast for well-lit environments.",
-      "darkTitle": "Dark mode",
-      "darkDesc": "Deep ink tones designed to reduce eye strain.",
-      "activeBadge": "Active",
-      "languageLabel": "Language",
-      "languageHint": "Select the primary language for the application."
+    "tabs": {
+      "profile": "My profile",
+      "account": "My account",
+      "appearance": "Appearance",
+      "language": "Language",
+      "shortcuts": "Keyboard shortcuts",
+      "notifications": "Notifications",
+      "privacy": "Privacy",
+      "billing": "Plan & billing"
+    },
+    "header": {
+      "profileTitle": "Customize your Profile",
+      "profileSubtitle": "Customize how others see you and how your workspace behaves.",
+      "accountTitle": "My account",
+      "accountSubtitle": "Manage your email address, security, and active session.",
+      "notificationsTitle": "Notifications",
+      "notificationsSubtitle": "Choose which alerts and reminders you want to receive.",
+      "privacyTitle": "Privacy",
+      "privacySubtitle": "Control what information you share inside your projects.",
+      "billingTitle": "Plan & billing",
+      "billingSubtitle": "Review your current plan status and workspace limits."
     },
     "profile": {
-      "title": "Account Profile",
-      "subtitle": "Customize how your profile appears to other users and collaborators.",
-      "nameLabel": "Name",
-      "handleLabel": "Username",
-      "avatarLabel": "Profile picture",
-      "avatarRecommended": "(Recommended: 512 × 512 px)",
-      "changeAvatar": "Change avatar",
-      "removeAvatar": "Remove",
-      "avatarHint": "Supports PNG, JPG or SVG formats up to 5 MB.",
-      "bioLabel": "Bio",
-      "bioPlaceholder": "Tell your team about yourself or your role in projects...",
-      "bioHint": "Visible on your profile and in shared projects.",
+      "cardTitle": "Public profile",
+      "defaultName": "KeikakuFlow User",
+      "defaultHandle": "user",
+      "avatarPrompt": "Upload a profile picture. 1:1 format recommended.",
+      "changeAvatar": "Change photo",
+      "removeAvatar": "Remove photo",
+      "avatarErrorSize": "The image exceeds the 5 MB limit.",
+      "displayNameLabel": "Display name",
+      "displayNamePlaceholder": "Your full name",
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "username",
+      "bioLabel": "About me",
+      "bioPlaceholder": "Designing clear systems for teams that move forward...",
+      "bioHint": "This is how you appear in shared projects and notes."
+    },
+    "appearance": {
+      "title": "Appearance",
+      "subtitle": "Choose how your workspace looks.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "title": "Language & region",
+      "subtitle": "Select your account language.",
+      "label": "Language",
+      "hint": "Changes apply instantly across your entire workspace."
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "edit": "Edit shortcuts",
+      "done": "Done editing",
+      "reset": "Reset",
+      "recording": "Press a key...",
+      "hint": "Click a shortcut to rebind it or press Esc to cancel.",
+      "items": {
+        "search": "Quick search",
+        "newNote": "New note",
+        "newSprint": "New sprint"
+      }
+    },
+    "footer": {
+      "hint": "Changes will be applied to your account.",
+      "saved": "Changes saved successfully.",
       "cancel": "Cancel",
-      "save": "Save changes",
-      "saved": "Changes saved"
+      "save": "Save changes"
+    },
+    "account": {
+      "emailLabel": "Email address",
+      "roleLabel": "Account type",
+      "roleValue": "Standard",
+      "sessionTitle": "Session",
+      "sessionHint": "Sign out of your current session on this device when you are done."
+    },
+    "notifications": {
+      "mentionsTitle": "Mentions & replies",
+      "mentionsDesc": "Get notified when someone mentions you in notes or channels.",
+      "tasksTitle": "Task reminders",
+      "tasksDesc": "Reminders ahead of your upcoming task deadlines.",
+      "digestTitle": "Daily digest",
+      "digestDesc": "A brief morning summary of your pending tasks."
+    },
+    "privacy": {
+      "presenceTitle": "Show online status",
+      "presenceDesc": "Allow teammates to see when you are active in a project.",
+      "profileTitle": "Profile visible in shared spaces",
+      "profileDesc": "Show your bio and avatar to invited collaborators."
+    },
+    "billing": {
+      "planBadge": "Personal Plan",
+      "planTitle": "KeikakuFlow Free",
+      "planDesc": "Great for organizing personal projects, notes, and boards.",
+      "projectsLimit": "Unlimited personal projects",
+      "storageLimit": "Up to 5 MB per avatar and standard attachments"
     },
     "logout": "Log out"
   },
@@ -142,6 +212,110 @@
       "viewAllTasks": "View all my tasks",
       "nextDelivery": "Next delivery",
       "deliveryTag": "UPCOMING DELIVERY"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "preview": "Preview",
+      "login": "Log in",
+      "createSpace": "Create space",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu"
+    },
+    "hero": {
+      "eyebrow": "ORGANIZATION · COLLABORATION · FLOW",
+      "tagline": "Less chaos. More flow.",
+      "subtitle": "Organize projects, connect with your team, and keep ideas moving across notes, boards, tasks, and calendar in a single workspace.",
+      "primaryCta": "Create space",
+      "secondaryCta": "Explore features",
+      "note": "Built to get started in seconds, without endless setup"
+    },
+    "preview": {
+      "caption": "Your workspace connected in real time"
+    },
+    "valueStrip": {
+      "title": "From your first idea to your next big project.",
+      "items": [
+        {
+          "title": "Your way",
+          "desc": "From quick notes to full-scale projects."
+        },
+        {
+          "title": "Together",
+          "desc": "Share workspaces, channels, and progress effortlessly."
+        },
+        {
+          "title": "All connected",
+          "desc": "Notes, tasks, calendar, and flow in one place."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "WORKSPACE",
+      "titleLine1": "One space.",
+      "titleLine2": "Every way you work.",
+      "subtitle": "Designed to keep you focused: from loose ideas to tracking your projects every day.",
+      "cards": [
+        {
+          "number": "01",
+          "icon": "icon-file-text",
+          "title": "Notes and boards",
+          "desc": "Document decisions, save references, and organize ideas in a clean, fast environment.",
+          "tags": "Quick writing · Wikis · Ideas"
+        },
+        {
+          "number": "02",
+          "icon": "icon-check",
+          "title": "Tasks and sprints",
+          "desc": "Break goals into clear tasks, set priorities, and follow every milestone without noise.",
+          "tags": "Statuses · Tags · Focus"
+        },
+        {
+          "number": "03",
+          "icon": "icon-message-circle",
+          "title": "Team channels",
+          "desc": "Keep conversations right next to the project and share updates without losing context.",
+          "tags": "Messages · Mentions · Context"
+        },
+        {
+          "number": "04",
+          "icon": "icon-calendar",
+          "title": "Calendar and deliveries",
+          "desc": "See key dates at a glance, plan your daily agenda, and stay ahead of every deadline.",
+          "tags": "Daily agenda · Milestones · Reminders"
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "Your next project starts here.",
+      "steps": [
+        {
+          "icon": "icon-plus",
+          "title": "Create your space",
+          "desc": "Start a personal or shared project in seconds."
+        },
+        {
+          "icon": "icon-users",
+          "title": "Invite your team",
+          "desc": "Share boards, channels, and tasks with the people building alongside you."
+        },
+        {
+          "icon": "icon-rocket",
+          "title": "Find your flow",
+          "desc": "Organize, prioritize, and move forward with clarity every day."
+        }
+      ]
+    },
+    "cta": {
+      "titleLine1": "Give your ideas space.",
+      "titleLine2": "Give your team flow.",
+      "subtitle": "Your workspace is ready to start today.",
+      "button": "Create space"
+    },
+    "footer": {
+      "copyright": "© 2026 KeikakuFlow. Less chaos. More flow."
     }
   }
 }

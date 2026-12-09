@@ -1,0 +1,385 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
+import { AppLanguage, LanguageService } from '../../shared/language/language.service';
+import {
+  KeyboardShortcutsService,
+  ShortcutAction,
+} from '../../shared/shortcuts/keyboard-shortcuts.service';
+import { ThemePreference, ThemeService } from '../../shared/theme/theme.service';
+import { CurrentUserService } from '../../shared/user/current-user.service';
+
+export type SettingsNavId =
+  | 'profile'
+  | 'account'
+  | 'appearance'
+  | 'language'
+  | 'shortcuts'
+  | 'notifications'
+  | 'privacy'
+  | 'billing';
+
+interface AccountPreferences {
+  notifyMentions: boolean;
+  notifyTasks: boolean;
+  notifyDigest: boolean;
+  showOnlineStatus: boolean;
+  publicProfileInSpaces: boolean;
+}
+
+const PREFS_STORAGE_KEY = 'keikakuflow_account_prefs';
+const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
+
+const DEFAULT_PREFS: AccountPreferences = {
+  notifyMentions: true,
+  notifyTasks: true,
+  notifyDigest: false,
+  showOnlineStatus: true,
+  publicProfileInSpaces: true,
+};
+
+/** Pantalla de ajustes de usuario accesible desde la barra superior. */
+@Component({
+  selector: 'app-settings-page',
+  standalone: true,
+  imports: [RouterLink, TranslatePipe, SvgIconComponent],
+  templateUrl: './settings-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:keydown)': 'onWindowKeydown($event)',
+  },
+})
+export class SettingsPageComponent {
+  private readonly router = inject(Router);
+  private readonly translate = inject(TranslateService);
+  protected readonly userService = inject(CurrentUserService);
+  protected readonly themeService = inject(ThemeService);
+  protected readonly languageService = inject(LanguageService);
+  protected readonly shortcutsService = inject(KeyboardShortcutsService);
+
+  protected readonly navItems: readonly { id: SettingsNavId; labelKey: string }[] = [
+    { id: 'profile', labelKey: 'accountSettings.tabs.profile' },
+    { id: 'account', labelKey: 'accountSettings.tabs.account' },
+    { id: 'appearance', labelKey: 'accountSettings.tabs.appearance' },
+    { id: 'language', labelKey: 'accountSettings.tabs.language' },
+    { id: 'shortcuts', labelKey: 'accountSettings.tabs.shortcuts' },
+    { id: 'notifications', labelKey: 'accountSettings.tabs.notifications' },
+    { id: 'privacy', labelKey: 'accountSettings.tabs.privacy' },
+    { id: 'billing', labelKey: 'accountSettings.tabs.billing' },
+  ];
+
+  protected readonly themeOptions: readonly { id: ThemePreference; labelKey: string }[] = [
+    { id: 'light', labelKey: 'accountSettings.appearance.light' },
+    { id: 'dark', labelKey: 'accountSettings.appearance.dark' },
+    { id: 'system', labelKey: 'accountSettings.appearance.system' },
+  ];
+
+  protected readonly activeNav = signal<SettingsNavId>('profile');
+  protected readonly highlightedSection = signal<'appearance' | 'language' | 'shortcuts' | null>(null);
+
+  protected readonly draftDisplayName = signal(this.readInitialDisplayName());
+  protected readonly draftUsername = signal(this.readInitialUsername());
+  protected readonly draftBio = signal(this.userService.user()?.bio ?? '');
+  protected readonly draftAvatar = signal<string | null>(this.userService.user()?.avatarUrl ?? null);
+  protected readonly avatarError = signal<string | null>(null);
+  protected readonly savedFeedback = signal(false);
+
+  protected readonly editingShortcuts = signal(false);
+  protected readonly recordingAction = signal<ShortcutAction | null>(null);
+  protected readonly prefs = signal<AccountPreferences>(this.loadPrefs());
+
+  protected readonly isProfileView = computed(() => {
+    const nav = this.activeNav();
+    return nav === 'profile' || nav === 'appearance' || nav === 'language' || nav === 'shortcuts';
+  });
+
+  protected readonly activeDisplayName = computed(
+    () => this.userService.displayName() || this.translate.instant('accountSettings.profile.defaultName'),
+  );
+
+  protected readonly activeSubtitle = computed(
+    () => this.userService.user()?.email || this.translate.instant('accountSettings.personalAccount'),
+  );
+
+  protected readonly activeAvatar = computed(() => this.userService.user()?.avatarUrl ?? null);
+
+  protected readonly avatarInitial = computed(() => this.userService.initials());
+
+  protected readonly draftInitial = computed(() => {
+    const source = this.draftDisplayName().trim() || this.draftUsername().trim();
+    return source ? source.charAt(0).toUpperCase() : 'K';
+  });
+
+  protected readonly headerTitleKey = computed(() => {
+    switch (this.activeNav()) {
+      case 'account':
+        return 'accountSettings.header.accountTitle';
+      case 'notifications':
+        return 'accountSettings.header.notificationsTitle';
+      case 'privacy':
+        return 'accountSettings.header.privacyTitle';
+      case 'billing':
+        return 'accountSettings.header.billingTitle';
+      default:
+        return 'accountSettings.header.profileTitle';
+    }
+  });
+
+  protected readonly headerSubtitleKey = computed(() => {
+    switch (this.activeNav()) {
+      case 'account':
+        return 'accountSettings.header.accountSubtitle';
+      case 'notifications':
+        return 'accountSettings.header.notificationsSubtitle';
+      case 'privacy':
+        return 'accountSettings.header.privacySubtitle';
+      case 'billing':
+        return 'accountSettings.header.billingSubtitle';
+      default:
+        return 'accountSettings.header.profileSubtitle';
+    }
+  });
+
+  protected readonly shortcutItems = computed(() => [
+    {
+      action: 'search' as const,
+      labelKey: 'accountSettings.shortcuts.items.search',
+      combo: this.shortcutsService.formatBinding(this.shortcutsService.searchShortcut(), ' + '),
+    },
+    {
+      action: 'newNote' as const,
+      labelKey: 'accountSettings.shortcuts.items.newNote',
+      combo: this.shortcutsService.formatBinding(this.shortcutsService.newNoteShortcut(), ' + '),
+    },
+    {
+      action: 'newSprint' as const,
+      labelKey: 'accountSettings.shortcuts.items.newSprint',
+      combo: this.shortcutsService.formatBinding(this.shortcutsService.newSprintShortcut(), ' + '),
+    },
+  ]);
+
+  protected selectNav(id: SettingsNavId): void {
+    this.activeNav.set(id);
+    if (id === 'appearance' || id === 'language' || id === 'shortcuts') {
+      this.highlightedSection.set(id);
+      queueMicrotask(() => {
+        document.getElementById(`settings-${id}`)?.scrollIntoView?.({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      });
+    } else {
+      this.highlightedSection.set(null);
+    }
+  }
+
+  protected onMobileSectionChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value as SettingsNavId;
+    this.selectNav(value);
+  }
+
+  protected closeSettings(): void {
+    void this.router.navigate(['/app']);
+  }
+
+  protected logout(): void {
+    this.userService.clearSession();
+    void this.router.navigate(['/login']);
+  }
+
+  protected setThemePreference(mode: ThemePreference): void {
+    this.themeService.setTheme(mode);
+  }
+
+  protected onLanguageChange(event: Event): void {
+    const lang = (event.target as HTMLSelectElement).value as AppLanguage;
+    this.languageService.setLanguage(lang);
+  }
+
+  protected onDisplayNameInput(event: Event): void {
+    this.draftDisplayName.set((event.target as HTMLInputElement).value);
+    this.savedFeedback.set(false);
+  }
+
+  protected onUsernameInput(event: Event): void {
+    this.draftUsername.set((event.target as HTMLInputElement).value);
+    this.savedFeedback.set(false);
+  }
+
+  protected onBioInput(event: Event): void {
+    this.draftBio.set((event.target as HTMLTextAreaElement).value);
+    this.savedFeedback.set(false);
+  }
+
+  protected onAvatarSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) {
+      return;
+    }
+    if (file.size > MAX_AVATAR_BYTES) {
+      this.avatarError.set('accountSettings.profile.avatarErrorSize');
+      return;
+    }
+    this.avatarError.set(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.draftAvatar.set(reader.result);
+        this.savedFeedback.set(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  protected removeAvatar(): void {
+    this.draftAvatar.set(null);
+    this.avatarError.set(null);
+    this.savedFeedback.set(false);
+  }
+
+  protected saveProfileChanges(): void {
+    const username = this.draftUsername().trim() || this.readInitialUsername();
+    const displayName = this.draftDisplayName().trim();
+    this.userService.updateProfile({
+      displayName: displayName || username,
+      username,
+      bio: this.draftBio().trim(),
+      avatarUrl: this.draftAvatar(),
+    });
+    this.savedFeedback.set(true);
+  }
+
+  protected cancelProfileChanges(): void {
+    this.draftDisplayName.set(this.readInitialDisplayName());
+    this.draftUsername.set(this.readInitialUsername());
+    this.draftBio.set(this.userService.user()?.bio ?? '');
+    this.draftAvatar.set(this.userService.user()?.avatarUrl ?? null);
+    this.avatarError.set(null);
+    this.savedFeedback.set(false);
+  }
+
+  protected toggleEditShortcuts(): void {
+    this.editingShortcuts.update((editing) => !editing);
+    if (!this.editingShortcuts()) {
+      this.recordingAction.set(null);
+    }
+  }
+
+  protected resetShortcuts(): void {
+    this.shortcutsService.resetShortcuts();
+    this.recordingAction.set(null);
+  }
+
+  protected startRecordingShortcut(action: ShortcutAction): void {
+    if (!this.editingShortcuts()) {
+      return;
+    }
+    this.recordingAction.set(action);
+  }
+
+  protected onWindowKeydown(event: KeyboardEvent): void {
+    const action = this.recordingAction();
+    if (!action) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (event.key === 'Escape') {
+      this.recordingAction.set(null);
+      return;
+    }
+
+    const ignoredKeys = new Set(['Control', 'Shift', 'Alt', 'Meta']);
+    if (ignoredKeys.has(event.key)) {
+      return;
+    }
+
+    this.shortcutsService.setShortcut(action, {
+      key: event.key,
+      ctrl: event.ctrlKey,
+      alt: event.altKey,
+      shift: event.shiftKey,
+      meta: event.metaKey,
+    });
+    this.recordingAction.set(null);
+  }
+
+  protected togglePref(key: keyof AccountPreferences): void {
+    this.prefs.update((current) => {
+      const next = { ...current, [key]: !current[key] };
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+      }
+      return next;
+    });
+  }
+
+  protected navItemClasses(id: SettingsNavId): string {
+    const active = this.activeNav() === id;
+    const base =
+      'flex items-center gap-2.5 w-full rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer text-left';
+    if (active) {
+      return `${base} bg-surface-card border border-border-subtle/80 text-text-main font-semibold shadow-2xs`;
+    }
+    return `${base} border border-transparent text-text-muted hover:text-text-main hover:bg-surface-card/60 font-medium`;
+  }
+
+  protected themeCardClasses(mode: ThemePreference, active: boolean): string {
+    const base =
+      'flex flex-col items-start justify-end rounded-xl border p-3 h-20 transition-all cursor-pointer text-left';
+    const ring = active
+      ? 'border-secondary ring-2 ring-secondary/25'
+      : 'border-border-subtle hover:border-border-accent';
+
+    if (mode === 'light') {
+      return `${base} ${ring} bg-white text-[#17131f]`;
+    }
+    if (mode === 'dark') {
+      return `${base} ${ring} bg-[#17131f] text-[#e8e7e9]`;
+    }
+    return `${base} ${ring} bg-lilac-50 text-[#17131f]`;
+  }
+
+  protected shortcutTileClasses(action: ShortcutAction): string {
+    if (!this.editingShortcuts()) {
+      return 'border-border-subtle/80 bg-lilac-50/50 dark:bg-surface-elevated/60 cursor-default';
+    }
+    if (this.recordingAction() === action) {
+      return 'border-secondary ring-2 ring-secondary/25 bg-brand-50/70 dark:bg-surface-elevated cursor-pointer';
+    }
+    return 'border-border-subtle hover:border-secondary bg-lilac-50/50 dark:bg-surface-elevated/60 cursor-pointer';
+  }
+
+  private readInitialDisplayName(): string {
+    return this.userService.user()?.displayName ?? this.userService.user()?.username ?? '';
+  }
+
+  private readInitialUsername(): string {
+    return this.userService.user()?.username ?? '';
+  }
+
+  private loadPrefs(): AccountPreferences {
+    if (typeof window === 'undefined') {
+      return DEFAULT_PREFS;
+    }
+    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) {
+      return DEFAULT_PREFS;
+    }
+    try {
+      return { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<AccountPreferences>) };
+    } catch {
+      return DEFAULT_PREFS;
+    }
+  }
+}

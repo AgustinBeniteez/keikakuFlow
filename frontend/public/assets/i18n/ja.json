@@ -7,6 +7,7 @@
     "newProject": "新規プロジェクト",
     "searchPlaceholder": "ノート、図、#タグ、チャンネルを検索...",
     "searchAria": "ノート、図、タグ、チャンネルを検索",
+    "clearSearch": "検索をクリア",
     "notifications": "通知",
     "calendar": "カレンダー",
     "settings": "設定",
@@ -23,42 +24,111 @@
     "language": "言語"
   },
   "accountSettings": {
-    "sectionLabel": "アカウント設定",
-    "configSubtitle": "設定",
+    "sectionLabel": "ユーザー設定",
+    "personalAccount": "個人アカウント",
     "close": "設定を閉じる",
-    "tabs": {
-      "appearance": "外観と言語",
-      "profile": "アカウントプロフィール"
+    "backToSpace": "スペースに戻る",
+    "groups": {
+      "preferences": "環境設定",
+      "subscription": "サブスクリプション"
     },
-    "appearance": {
-      "title": "外観と言語",
-      "subtitle": "KeikakuFlow の表示テーマとインターフェース言語をカスタマイズします。",
-      "themeLabel": "インターフェーステーマ",
-      "themeHint": "KeikakuFlow の表示スタイルを選択します。変更は即座に反映されます。",
-      "lightTitle": "ライトモード",
-      "lightDesc": "明るい環境に最適なクリアで視認性の高い配色です。",
-      "darkTitle": "ダークモード",
-      "darkDesc": "目の疲れを抑えるダークなインク調の配色です。",
-      "activeBadge": "適用中",
-      "languageLabel": "言語",
-      "languageHint": "アプリケーションの表示言語を選択します。"
+    "tabs": {
+      "profile": "マイプロフィール",
+      "account": "マイアカウント",
+      "appearance": "外観",
+      "language": "言語",
+      "shortcuts": "キーボードショートカット",
+      "notifications": "通知",
+      "privacy": "プライバシー",
+      "billing": "プランと請求"
+    },
+    "header": {
+      "profileTitle": "プロフィールをカスタマイズ",
+      "profileSubtitle": "他のユーザーからの見え方やワークスペースの動作を設定します。",
+      "accountTitle": "マイアカウント",
+      "accountSubtitle": "メールアドレス、セキュリティ、現在のセッションを管理します。",
+      "notificationsTitle": "通知",
+      "notificationsSubtitle": "受け取りたい通知やリマインダーを設定します。",
+      "privacyTitle": "プライバシー",
+      "privacySubtitle": "プロジェクト内で共有する情報を管理します。",
+      "billingTitle": "プランと請求",
+      "billingSubtitle": "現在のプラン状況とワークスペースの上限を確認します。"
     },
     "profile": {
-      "title": "アカウントプロフィール",
-      "subtitle": "他のユーザーやコラボレーターに表示されるプロフィールをカスタマイズします。",
-      "nameLabel": "名前",
-      "handleLabel": "ユーザー名",
-      "avatarLabel": "プロフィール画像",
-      "avatarRecommended": "（推奨: 512 × 512 px）",
-      "changeAvatar": "アバターを変更",
-      "removeAvatar": "削除",
-      "avatarHint": "PNG・JPG・SVG 形式（最大 5 MB）に対応しています。",
+      "cardTitle": "公開プロフィール",
+      "defaultName": "KeikakuFlow ユーザー",
+      "defaultHandle": "user",
+      "avatarPrompt": "プロフィール画像をアップロードしてください（1:1 推奨）。",
+      "changeAvatar": "写真を変更",
+      "removeAvatar": "写真を削除",
+      "avatarErrorSize": "画像サイズが 5 MB の上限を超えています。",
+      "displayNameLabel": "表示名",
+      "displayNamePlaceholder": "氏名",
+      "usernameLabel": "ユーザー名",
+      "usernamePlaceholder": "username",
       "bioLabel": "自己紹介",
-      "bioPlaceholder": "チームに向けて自己紹介や担当役割を記入しましょう...",
-      "bioHint": "プロフィールや共有プロジェクトに表示されます。",
+      "bioPlaceholder": "前に進むチームのための明快な仕組みづくり...",
+      "bioHint": "共有プロジェクトやノートで他のメンバーに表示されます。"
+    },
+    "appearance": {
+      "title": "外観",
+      "subtitle": "ワークスペースの見た目を選択します。",
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "システム"
+    },
+    "language": {
+      "title": "言語と地域",
+      "subtitle": "アカウントの言語を選択します。",
+      "label": "言語",
+      "hint": "変更はワークスペース全体に即座に反映されます。"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "edit": "ショートカットを編集",
+      "done": "編集を完了",
+      "reset": "リセット",
+      "recording": "キーを押してください...",
+      "hint": "ショートカットをクリックして再設定するか、Esc でキャンセルします。",
+      "items": {
+        "search": "クイック検索",
+        "newNote": "新規ノート",
+        "newSprint": "新規スプリント"
+      }
+    },
+    "footer": {
+      "hint": "変更はアカウントに適用されます。",
+      "saved": "変更を保存しました。",
       "cancel": "キャンセル",
-      "save": "変更を保存",
-      "saved": "変更を保存しました"
+      "save": "変更を保存"
+    },
+    "account": {
+      "emailLabel": "メールアドレス",
+      "roleLabel": "アカウント種別",
+      "roleValue": "スタンダード",
+      "sessionTitle": "セッション",
+      "sessionHint": "作業が終わったらこのデバイスのセッションからログアウトできます。"
+    },
+    "notifications": {
+      "mentionsTitle": "メンションと返信",
+      "mentionsDesc": "ノートやチャンネルでメンションされた際に通知を受け取ります。",
+      "tasksTitle": "タスクリマインダー",
+      "tasksDesc": "期限が近づいたタスクの前に通知します。",
+      "digestTitle": "デイリーダイジェスト",
+      "digestDesc": "毎朝、未完了タスクの簡単なまとめを受け取ります。"
+    },
+    "privacy": {
+      "presenceTitle": "オンライン状態を表示",
+      "presenceDesc": "プロジェクトでアクティブな状態をチームメンバーに表示します。",
+      "profileTitle": "共有スペースでプロフィールを公開",
+      "profileDesc": "招待された共同編集者に自己紹介とアバターを表示します。"
+    },
+    "billing": {
+      "planBadge": "個人プラン",
+      "planTitle": "KeikakuFlow Free",
+      "planDesc": "個人プロジェクト、ノート、ボードの整理に最適です。",
+      "projectsLimit": "個人プロジェクト無制限",
+      "storageLimit": "アバターおよび標準添付ファイルは最大 5 MB"
     },
     "logout": "ログアウト"
   },
@@ -142,6 +212,110 @@
       "viewAllTasks": "すべてのタスクを見る",
       "nextDelivery": "次回の提出",
       "deliveryTag": "次回提出"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "機能",
+      "howItWorks": "使い方",
+      "preview": "プレビュー",
+      "login": "ログイン",
+      "createSpace": "スペースを作成",
+      "menuOpen": "メニューを開く",
+      "menuClose": "メニューを閉じる"
+    },
+    "hero": {
+      "eyebrow": "整理 · コラボレーション · フロー",
+      "tagline": "迷いを減らし、流れを生む。",
+      "subtitle": "ノート、ボード、タスク、カレンダーをひとつのスペースに。プロジェクトを整理し、チームとつながり、アイデアを動かし続けましょう。",
+      "primaryCta": "スペースを作成",
+      "secondaryCta": "機能を見る",
+      "note": "面倒な初期設定なし。数秒で始められます"
+    },
+    "preview": {
+      "caption": "リアルタイムにつながるワークスペース"
+    },
+    "valueStrip": {
+      "title": "最初のアイデアから、次の大きなプロジェクトへ。",
+      "items": [
+        {
+          "title": "あなたのペースで",
+          "desc": "ちょっとしたメモから本格的なプロジェクトまで。"
+        },
+        {
+          "title": "チームと一緒に",
+          "desc": "スペース、チャンネル、進捗をスムーズに共有。"
+        },
+        {
+          "title": "すべてがつながる",
+          "desc": "ノート、タスク、カレンダーがひとつの場所に。"
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "ワークスペース",
+      "titleLine1": "ひとつの空間。",
+      "titleLine2": "あらゆる働き方に。",
+      "subtitle": "ひらめきを形にし、日々の進行を見失わないための設計です。",
+      "cards": [
+        {
+          "number": "01",
+          "icon": "icon-file-text",
+          "title": "ノートとボード",
+          "desc": "意思決定を記録し、参考資料をまとめ、すっきりとした環境でアイデアを整理。",
+          "tags": "高速メモ · Wiki · アイデア"
+        },
+        {
+          "number": "02",
+          "icon": "icon-check",
+          "title": "タスクとスプリント",
+          "desc": "目標を明確なタスクに分解し、優先順位をつけて迷わず進捗を追跡。",
+          "tags": "ステータス · タグ · 集中"
+        },
+        {
+          "number": "03",
+          "icon": "icon-message-circle",
+          "title": "チームチャンネル",
+          "desc": "プロジェクトのすぐ隣で会話し、文脈を失わずにアップデートを共有。",
+          "tags": "メッセージ · メンション · 文脈"
+        },
+        {
+          "number": "04",
+          "icon": "icon-calendar",
+          "title": "カレンダーと提出",
+          "desc": "重要な日程をひと目で把握し、日々の予定を整えて締め切りに先回り。",
+          "tags": "今日の予定 · マイルストーン · リマインダー"
+        }
+      ]
+    },
+    "howItWorks": {
+      "title": "次のプロジェクトは、ここから始まる。",
+      "steps": [
+        {
+          "icon": "icon-plus",
+          "title": "スペースを作成",
+          "desc": "個人用または共有プロジェクトを数秒で立ち上げられます。"
+        },
+        {
+          "icon": "icon-users",
+          "title": "チームを招待",
+          "desc": "一緒に創るメンバーとボード、チャンネル、タスクを共有。"
+        },
+        {
+          "icon": "icon-rocket",
+          "title": "flow を見つける",
+          "desc": "毎日の優先順位を整え、迷いなく前に進めましょう。"
+        }
+      ]
+    },
+    "cta": {
+      "titleLine1": "アイデアに余白を。",
+      "titleLine2": "チームに流れを。",
+      "subtitle": "ワークスペースは今すぐ始められます。",
+      "button": "スペースを作成"
+    },
+    "footer": {
+      "copyright": "© 2026 KeikakuFlow. 迷いを減らし、流れを生む。"
     }
   }
 }
