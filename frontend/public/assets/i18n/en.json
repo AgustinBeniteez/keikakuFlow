@@ -158,9 +158,26 @@
       "registerFailed": "Could not register user. Please check your information.",
       "usernameRequired": "Username or email is required",
       "passwordRequired": "Password is required",
-      "usernameMinLength": "Username must have at least 3 characters",
-      "emailInvalid": "Please enter a valid email address",
-      "passwordMinLength": "Password must be at least 8 characters"
+      "usernameMinLength": "Username must have at least {{min}} characters.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordMinLength": "Password must be at least {{min}} characters."
+    },
+    "hints": {
+      "usernameOrEmail": "Enter your username or email address.",
+      "loginPassword": "Enter your account password.",
+      "username": "{{min}} to {{max}} characters without spaces.",
+      "email": "Example: name@domain.com",
+      "registerPassword": "At least {{min}} characters. Mix letters and numbers."
+    },
+    "validation": {
+      "usernameOrEmailValid": "Field completed.",
+      "loginPasswordValid": "Password ready.",
+      "usernameValid": "Valid username format.",
+      "usernameNoSpaces": "Username cannot contain spaces.",
+      "usernameMaxLength": "Username cannot exceed {{max}} characters.",
+      "emailValid": "Valid email address.",
+      "passwordStrong": "Strong password.",
+      "passwordWeakWarning": "Valid, but add a number for better security."
     },
     "session": {
       "activeBadge": "Signed in",
