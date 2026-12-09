@@ -1,0 +1,68 @@
+package com.agustin.keikakuflow.dto;
+
+import com.agustin.keikakuflow.exception.ValidacionNegocioException;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public final class AuthDtos {
+
+    private AuthDtos() {
+    }
+
+    public record RegistroRequest(
+            @NotBlank(message = "El nombre de usuario es obligatorio")
+            @Size(min = 3, max = 50, message = "El nombre de usuario debe tener entre 3 y 50 caracteres")
+            String username,
+
+            @NotBlank(message = "El email es obligatorio")
+            @Email(message = "Debe proporcionar un email válido")
+            @Size(max = 120, message = "El email no puede superar los 120 caracteres")
+            String email,
+
+            @NotBlank(message = "La contraseña es obligatoria")
+            @Size(min = 8, max = 120, message = "La contraseña debe tener al menos 8 caracteres")
+            String password
+    ) {
+    }
+
+    public record LoginRequest(
+            String email,
+            String username,
+            String identificador,
+
+            @NotBlank(message = "La contraseña es obligatoria")
+            String password
+    ) {
+        public String resolverIdentificador() {
+            if (identificador != null && !identificador.isBlank()) {
+                return identificador.trim();
+            }
+            if (email != null && !email.isBlank()) {
+                return email.trim();
+            }
+            if (username != null && !username.isBlank()) {
+                return username.trim();
+            }
+            throw new ValidacionNegocioException("Debe indicar su email o nombre de usuario");
+        }
+    }
+
+    public record PerfilUpdateRequest(
+            @NotBlank(message = "El nombre de usuario es obligatorio")
+            @Size(min = 3, max = 50, message = "El nombre de usuario debe tener entre 3 y 50 caracteres")
+            String username,
+
+            @NotBlank(message = "El email es obligatorio")
+            @Email(message = "Debe proporcionar un email válido")
+            @Size(max = 120, message = "El email no puede superar los 120 caracteres")
+            String email,
+
+            @Size(max = 255, message = "La URL del avatar no puede superar los 255 caracteres")
+            String avatarUrl,
+
+            @Size(min = 8, max = 120, message = "La contraseña debe tener al menos 8 caracteres")
+            String password
+    ) {
+    }
+}
