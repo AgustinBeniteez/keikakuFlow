@@ -160,7 +160,17 @@
       "passwordRequired": "パスワードは必須です",
       "usernameMinLength": "ユーザー名は3文字以上である必要があります",
       "emailInvalid": "有効なメールアドレスを入力してください",
-      "passwordMinLength": "パスワードは6文字以上である必要があります"
+      "passwordMinLength": "パスワードは8文字以上である必要があります"
+    },
+    "session": {
+      "activeBadge": "ログイン中",
+      "title": "ようこそ KeikakuFlow へ、{{name}}",
+      "subtitle": "アカウントは有効で、JWT バックエンドと連携しています。",
+      "usernameLabel": "ユーザー名",
+      "emailLabel": "メールアドレス",
+      "roleLabel": "ロール",
+      "settingsButton": "アカウント設定",
+      "logoutButton": "ログアウト"
     },
     "forgotModal": {
       "title": "パスワード再設定",

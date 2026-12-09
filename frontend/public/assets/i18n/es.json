@@ -160,7 +160,17 @@
       "passwordRequired": "La contraseña es obligatoria",
       "usernameMinLength": "El usuario debe tener al menos 3 caracteres",
       "emailInvalid": "Introduce un correo electrónico válido",
-      "passwordMinLength": "La contraseña debe tener al menos 6 caracteres"
+      "passwordMinLength": "La contraseña debe tener al menos 8 caracteres"
+    },
+    "session": {
+      "activeBadge": "Sesión iniciada",
+      "title": "Bienvenido a KeikakuFlow, {{name}}",
+      "subtitle": "Tu cuenta está activa y conectada con el backend JWT.",
+      "usernameLabel": "Usuario",
+      "emailLabel": "Correo electrónico",
+      "roleLabel": "Rol",
+      "settingsButton": "Ajustes de cuenta",
+      "logoutButton": "Cerrar sesión"
     },
     "forgotModal": {
       "title": "Recuperar contraseña",

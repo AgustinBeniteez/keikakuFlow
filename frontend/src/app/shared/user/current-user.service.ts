@@ -7,6 +7,7 @@ export interface CurrentUser {
   displayName?: string | null;
   bio?: string | null;
   avatarUrl?: string | null;
+  systemRole?: string | null;
 }
 
 const PROFILE_STORAGE_KEY = 'keikakuflow_user_profile';
@@ -94,6 +95,7 @@ export class CurrentUserService {
           displayName: parsed.displayName ?? null,
           bio: parsed.bio ?? null,
           avatarUrl: parsed.avatarUrl ?? null,
+          systemRole: parsed.systemRole ?? null,
         };
       }
     } catch {

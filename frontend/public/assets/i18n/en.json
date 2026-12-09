@@ -160,7 +160,17 @@
       "passwordRequired": "Password is required",
       "usernameMinLength": "Username must have at least 3 characters",
       "emailInvalid": "Please enter a valid email address",
-      "passwordMinLength": "Password must be at least 6 characters"
+      "passwordMinLength": "Password must be at least 8 characters"
+    },
+    "session": {
+      "activeBadge": "Signed in",
+      "title": "Welcome to KeikakuFlow, {{name}}",
+      "subtitle": "Your account is active and connected to the JWT backend.",
+      "usernameLabel": "Username",
+      "emailLabel": "Email",
+      "roleLabel": "Role",
+      "settingsButton": "Account settings",
+      "logoutButton": "Log out"
     },
     "forgotModal": {
       "title": "Reset password",
