@@ -20,5 +20,10 @@ describe('ThemeService', () => {
     TestBed.flushEffects();
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(document.documentElement.getAttribute('data-theme')).toBe('keikaku-dark');
+
+    service.setTheme('system');
+    TestBed.flushEffects();
+    expect(service.preference()).toBe('system');
+    expect(localStorage.getItem('keikakuflow_theme')).toBe('system');
   });
 });

@@ -10,13 +10,26 @@ export interface ShortcutBinding {
 
 export interface AppShortcuts {
   search: ShortcutBinding;
+  newNote: ShortcutBinding;
+  newSprint: ShortcutBinding;
 }
+
+export type ShortcutAction = keyof AppShortcuts;
 
 const STORAGE_KEY = 'keikakuflow_shortcuts';
 
 const DEFAULT_SHORTCUTS: AppShortcuts = {
   search: {
     key: 'k',
+    ctrl: true,
+  },
+  newNote: {
+    key: 'n',
+    ctrl: true,
+    alt: true,
+  },
+  newSprint: {
+    key: 'n',
     ctrl: true,
   },
 };
@@ -29,6 +42,8 @@ export class KeyboardShortcutsService {
   readonly shortcuts = signal<AppShortcuts>(this.loadInitialShortcuts());
 
   readonly searchShortcut = computed(() => this.shortcuts().search);
+  readonly newNoteShortcut = computed(() => this.shortcuts().newNote);
+  readonly newSprintShortcut = computed(() => this.shortcuts().newSprint);
   readonly searchLabel = computed(() => this.formatBinding(this.searchShortcut()));
 
   constructor() {
@@ -40,14 +55,18 @@ export class KeyboardShortcutsService {
     });
   }
 
-  setSearchShortcut(binding: ShortcutBinding): void {
+  setShortcut(action: ShortcutAction, binding: ShortcutBinding): void {
     this.shortcuts.update((current) => ({
       ...current,
-      search: {
+      [action]: {
         ...binding,
         key: binding.key.trim().toLowerCase(),
       },
     }));
+  }
+
+  setSearchShortcut(binding: ShortcutBinding): void {
+    this.setShortcut('search', binding);
   }
 
   resetShortcuts(): void {
@@ -64,7 +83,7 @@ export class KeyboardShortcutsService {
     );
   }
 
-  formatBinding(binding: ShortcutBinding): string {
+  formatBinding(binding: ShortcutBinding, separator = ' '): string {
     const parts: string[] = [];
     if (binding.ctrl) parts.push('Ctrl');
     if (binding.meta) parts.push('Cmd');
@@ -73,7 +92,7 @@ export class KeyboardShortcutsService {
 
     const keyLabel = binding.key.length === 1 ? binding.key.toUpperCase() : binding.key;
     parts.push(keyLabel);
-    return parts.join(' ');
+    return parts.join(separator);
   }
 
   private loadInitialShortcuts(): AppShortcuts {
@@ -88,21 +107,28 @@ export class KeyboardShortcutsService {
 
     try {
       const parsed = JSON.parse(raw) as Partial<AppShortcuts>;
-      if (parsed.search?.key) {
-        return {
-          search: {
-            key: String(parsed.search.key).toLowerCase(),
-            ctrl: Boolean(parsed.search.ctrl),
-            alt: Boolean(parsed.search.alt),
-            shift: Boolean(parsed.search.shift),
-            meta: Boolean(parsed.search.meta),
-          },
-        };
-      }
+      return {
+        search: this.normalizeBinding(parsed.search) ?? DEFAULT_SHORTCUTS.search,
+        newNote: this.normalizeBinding(parsed.newNote) ?? DEFAULT_SHORTCUTS.newNote,
+        newSprint: this.normalizeBinding(parsed.newSprint) ?? DEFAULT_SHORTCUTS.newSprint,
+      };
     } catch {
       // Ignora JSON inválido y usa los valores por defecto.
     }
 
     return DEFAULT_SHORTCUTS;
+  }
+
+  private normalizeBinding(raw: Partial<ShortcutBinding> | undefined): ShortcutBinding | null {
+    if (!raw?.key) {
+      return null;
+    }
+    return {
+      key: String(raw.key).toLowerCase(),
+      ctrl: Boolean(raw.ctrl),
+      alt: Boolean(raw.alt),
+      shift: Boolean(raw.shift),
+      meta: Boolean(raw.meta),
+    };
   }
 }
