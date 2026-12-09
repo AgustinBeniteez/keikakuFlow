@@ -158,9 +158,36 @@
       "registerFailed": "ユーザー登録に失敗しました。入力内容をご確認ください。",
       "usernameRequired": "ユーザー名またはメールアドレスは必須です",
       "passwordRequired": "パスワードは必須です",
-      "usernameMinLength": "ユーザー名は3文字以上である必要があります",
-      "emailInvalid": "有効なメールアドレスを入力してください",
-      "passwordMinLength": "パスワードは6文字以上である必要があります"
+      "usernameMinLength": "ユーザー名は{{min}}文字以上である必要があります。",
+      "emailInvalid": "有効なメールアドレスを入力してください。",
+      "passwordMinLength": "パスワードは{{min}}文字以上である必要があります。"
+    },
+    "hints": {
+      "usernameOrEmail": "ユーザー名またはメールアドレスを入力してください。",
+      "loginPassword": "アカウントのパスワードを入力してください。",
+      "username": "スペースなしの{{min}}〜{{max}}文字。",
+      "email": "例: name@domain.com",
+      "registerPassword": "{{min}}文字以上。英字と数字の組み合わせを推奨します。"
+    },
+    "validation": {
+      "usernameOrEmailValid": "入力済みです。",
+      "loginPasswordValid": "パスワード入力済みです。",
+      "usernameValid": "有効なユーザー名形式です。",
+      "usernameNoSpaces": "ユーザー名にスペースは使用できません。",
+      "usernameMaxLength": "ユーザー名は{{max}}文字以内で入力してください。",
+      "emailValid": "有効なメールアドレスです。",
+      "passwordStrong": "安全なパスワードです。",
+      "passwordWeakWarning": "利用可能ですが、数字を含めるとより安全になります。"
+    },
+    "session": {
+      "activeBadge": "ログイン中",
+      "title": "ようこそ KeikakuFlow へ、{{name}}",
+      "subtitle": "アカウントは有効で、JWT バックエンドと連携しています。",
+      "usernameLabel": "ユーザー名",
+      "emailLabel": "メールアドレス",
+      "roleLabel": "ロール",
+      "settingsButton": "アカウント設定",
+      "logoutButton": "ログアウト"
     },
     "forgotModal": {
       "title": "パスワード再設定",

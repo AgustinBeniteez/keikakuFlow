@@ -8,6 +8,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
+import { AuthService } from '../../shared/auth/auth.service';
 import { AppLanguage, LanguageService } from '../../shared/language/language.service';
 import {
   KeyboardShortcutsService,
@@ -59,6 +60,7 @@ const DEFAULT_PREFS: AccountPreferences = {
 export class SettingsPageComponent {
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
+  private readonly authService = inject(AuthService);
   protected readonly userService = inject(CurrentUserService);
   protected readonly themeService = inject(ThemeService);
   protected readonly languageService = inject(LanguageService);
@@ -189,9 +191,9 @@ export class SettingsPageComponent {
     void this.router.navigate(['/app']);
   }
 
-  protected logout(): void {
-    this.userService.clearSession();
-    void this.router.navigate(['/login']);
+  protected async logout(): Promise<void> {
+    await this.authService.logout();
+    await this.router.navigate(['/login']);
   }
 
   protected setThemePreference(mode: ThemePreference): void {

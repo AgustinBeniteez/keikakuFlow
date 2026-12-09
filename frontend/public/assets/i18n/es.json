@@ -158,9 +158,36 @@
       "registerFailed": "No se pudo registrar el usuario. Comprueba los datos.",
       "usernameRequired": "El usuario o email es obligatorio",
       "passwordRequired": "La contraseña es obligatoria",
-      "usernameMinLength": "El usuario debe tener al menos 3 caracteres",
-      "emailInvalid": "Introduce un correo electrónico válido",
-      "passwordMinLength": "La contraseña debe tener al menos 6 caracteres"
+      "usernameMinLength": "El usuario debe tener al menos {{min}} caracteres.",
+      "emailInvalid": "Introduce un correo electrónico válido.",
+      "passwordMinLength": "La contraseña debe tener al menos {{min}} caracteres."
+    },
+    "hints": {
+      "usernameOrEmail": "Escribe tu nombre de usuario o correo electrónico.",
+      "loginPassword": "Introduce la contraseña de tu cuenta.",
+      "username": "Entre {{min}} y {{max}} caracteres sin espacios.",
+      "email": "Ejemplo: nombre@dominio.com",
+      "registerPassword": "Mínimo {{min}} caracteres. Combina letras y números."
+    },
+    "validation": {
+      "usernameOrEmailValid": "Campo completado.",
+      "loginPasswordValid": "Contraseña lista.",
+      "usernameValid": "Formato de usuario válido.",
+      "usernameNoSpaces": "El nombre de usuario no puede contener espacios.",
+      "usernameMaxLength": "El usuario no puede superar los {{max}} caracteres.",
+      "emailValid": "Correo electrónico válido.",
+      "passwordStrong": "Contraseña segura.",
+      "passwordWeakWarning": "Válida, pero añade algún número para hacerla más segura."
+    },
+    "session": {
+      "activeBadge": "Sesión iniciada",
+      "title": "Bienvenido a KeikakuFlow, {{name}}",
+      "subtitle": "Tu cuenta está activa y conectada con el backend JWT.",
+      "usernameLabel": "Usuario",
+      "emailLabel": "Correo electrónico",
+      "roleLabel": "Rol",
+      "settingsButton": "Ajustes de cuenta",
+      "logoutButton": "Cerrar sesión"
     },
     "forgotModal": {
       "title": "Recuperar contraseña",

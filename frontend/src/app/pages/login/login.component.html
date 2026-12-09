@@ -19,7 +19,7 @@
 
   <!-- Tarjeta principal -->
   <section
-    class="card relative z-10 w-full flex-1 md:flex-initial md:max-w-[440px] bg-base-100 rounded-none md:rounded-2xl md:border md:border-neutral-200/70 md:dark:border-brand-300/40 md:shadow-sm px-6 pt-7 pb-10 md:px-10 md:pt-12 md:pb-24 transition-colors duration-200">
+    class="card relative z-10 w-full flex-1 md:flex-initial md:max-w-[440px] bg-base-100 rounded-none md:rounded-2xl md:border md:border-neutral-200/70 md:dark:border-brand-300/40 md:shadow-sm px-6 pt-7 pb-10 md:px-10 md:pt-12 md:pb-16 transition-colors duration-200">
     <!-- Logo escritorio -->
     <div class="hidden md:flex md:justify-center mb-8">
       <a routerLink="/" [attr.aria-label]="'nav.homeAria' | translate">
@@ -39,51 +39,125 @@
       </button>
     </div>
 
-    <!-- Formulario básico -->
-    <form (submit)="onSubmit($event)" class="flex flex-col gap-3.5" novalidate>
-      @if (activeTab() === 'login') {
-      <label class="input kf-input">
-        <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
-        <input type="text" name="usernameOrEmail" autocomplete="username"
-          [placeholder]="'auth.fields.usernameOrEmail' | translate"
-          [attr.aria-label]="'auth.fields.usernameOrEmail' | translate" />
-      </label>
-      } @else {
-      <label class="input kf-input">
-        <kf-icon name="icon-user" class="w-4 h-4 text-text-muted shrink-0" />
-        <input type="text" name="username" autocomplete="username"
-          [placeholder]="'auth.fields.username' | translate"
-          [attr.aria-label]="'auth.fields.username' | translate" />
-      </label>
+    @if (serverErrorText() || serverErrorKey()) {
+    <div role="alert" class="alert alert-error alert-soft mb-5 rounded-xl text-xs sm:text-sm py-2.5 px-3.5">
+      <kf-icon name="icon-x" class="w-4 h-4 shrink-0" />
+      <span>{{ serverErrorText() || (serverErrorKey()! | translate) }}</span>
+    </div>
+    }
 
-      <label class="input kf-input">
-        <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
-        <input type="email" name="email" autocomplete="email"
-          [placeholder]="'auth.fields.email' | translate"
-          [attr.aria-label]="'auth.fields.email' | translate" />
-      </label>
+    <!-- Formulario con etiquetas persistentes y validación por campo -->
+    <form (submit)="onSubmit($event)" class="flex flex-col gap-4" novalidate>
+      @if (activeTab() === 'login') {
+        @let loginUserFb = usernameOrEmailFeedback();
+        <div>
+          <div [class]="inputClasses(loginUserFb.status)">
+            <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
+            <input id="kf-login-identificador" type="text" name="usernameOrEmail" autocomplete="username"
+              [value]="usernameOrEmail()"
+              (input)="onInput('usernameOrEmail', $event)"
+              (blur)="onBlur('usernameOrEmail')"
+              [attr.aria-invalid]="loginUserFb.status === 'error'"
+              [attr.aria-label]="'auth.fields.usernameOrEmail' | translate"
+              [placeholder]="'auth.fields.usernameOrEmail' | translate" />
+            @if (loginUserFb.status === 'success') {
+              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
+            } @else if (loginUserFb.status === 'error') {
+              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
+            }
+          </div>
+          <p [class]="hintClasses(loginUserFb.status)">
+            {{ loginUserFb.messageKey | translate: loginUserFb.params }}
+          </p>
+        </div>
+      } @else {
+        @let usernameFb = usernameFeedback();
+        <div>
+          <div [class]="inputClasses(usernameFb.status)">
+            <kf-icon name="icon-user" class="w-4 h-4 text-text-muted shrink-0" />
+            <input id="kf-reg-username" type="text" name="username" autocomplete="username"
+              [value]="username()"
+              (input)="onInput('username', $event)"
+              (blur)="onBlur('username')"
+              [attr.aria-invalid]="usernameFb.status === 'error'"
+              [attr.aria-label]="'auth.fields.username' | translate"
+              [placeholder]="'auth.fields.username' | translate" />
+            @if (usernameFb.status === 'success') {
+              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
+            } @else if (usernameFb.status === 'error') {
+              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
+            }
+          </div>
+          <p [class]="hintClasses(usernameFb.status)">
+            {{ usernameFb.messageKey | translate: usernameFb.params }}
+          </p>
+        </div>
+
+        @let emailFb = emailFeedback();
+        <div>
+          <div [class]="inputClasses(emailFb.status)">
+            <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
+            <input id="kf-reg-email" type="email" name="email" autocomplete="email"
+              [value]="email()"
+              (input)="onInput('email', $event)"
+              (blur)="onBlur('email')"
+              [attr.aria-invalid]="emailFb.status === 'error'"
+              [attr.aria-label]="'auth.fields.email' | translate"
+              [placeholder]="'auth.fields.email' | translate" />
+            @if (emailFb.status === 'success') {
+              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
+            } @else if (emailFb.status === 'error') {
+              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
+            }
+          </div>
+          <p [class]="hintClasses(emailFb.status)">
+            {{ emailFb.messageKey | translate: emailFb.params }}
+          </p>
+        </div>
       }
 
-      <label class="input kf-input">
-        <kf-icon name="icon-lock" class="w-4 h-4 text-text-muted shrink-0" />
-        <input [type]="showPassword() ? 'text' : 'password'" name="password"
-          [autocomplete]="activeTab() === 'login' ? 'current-password' : 'new-password'"
-          [placeholder]="'auth.fields.passwordPlaceholder' | translate"
-          [attr.aria-label]="'auth.fields.password' | translate" />
-        <button type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="
-            (showPassword() ? 'auth.actions.hidePassword' : 'auth.actions.showPassword')
-              | translate
-          " class="btn btn-ghost btn-xs btn-circle text-text-muted hover:text-base-content shrink-0">
-          <kf-icon [name]="showPassword() ? 'icon-eye-off' : 'icon-eye'" class="w-4 h-4" />
-        </button>
-      </label>
+      @let passwordFb = passwordFeedback();
+      <div>
+        <div [class]="inputClasses(passwordFb.status)">
+          <kf-icon name="icon-lock" class="w-4 h-4 text-text-muted shrink-0" />
+          <input id="kf-auth-password" [type]="showPassword() ? 'text' : 'password'" name="password"
+            [value]="password()"
+            (input)="onInput('password', $event)"
+            (blur)="onBlur('password')"
+            [attr.aria-invalid]="passwordFb.status === 'error'"
+            [attr.aria-label]="'auth.fields.password' | translate"
+            [autocomplete]="activeTab() === 'login' ? 'current-password' : 'new-password'"
+            [placeholder]="'auth.fields.passwordPlaceholder' | translate" />
+          @if (passwordFb.status === 'success') {
+            <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
+          } @else if (passwordFb.status === 'warning') {
+            <kf-icon name="icon-help-circle" class="w-4 h-4 text-warning shrink-0" />
+          } @else if (passwordFb.status === 'error') {
+            <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
+          }
+          <button type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="
+              (showPassword() ? 'auth.actions.hidePassword' : 'auth.actions.showPassword')
+                | translate
+            " class="btn btn-ghost btn-xs btn-circle text-text-muted hover:text-base-content shrink-0">
+            <kf-icon [name]="showPassword() ? 'icon-eye-off' : 'icon-eye'" class="w-4 h-4" />
+          </button>
+        </div>
+        <p [class]="hintClasses(passwordFb.status)">
+          {{ passwordFb.messageKey | translate: passwordFb.params }}
+        </p>
+      </div>
 
-      <button type="submit"
-        class="btn btn-primary w-full h-11 mt-2 rounded-full! text-sm font-semibold active:scale-[0.99]">
-        {{
-        (activeTab() === 'login' ? 'auth.actions.loginSubmit' : 'auth.actions.registerSubmit')
-        | translate
-        }}
+      <button type="submit" [disabled]="isSubmitting()"
+        class="btn btn-primary w-full h-12 mt-2 rounded-full! text-sm font-semibold active:scale-[0.99]">
+        @if (isSubmitting()) {
+          <span class="loading loading-spinner loading-xs"></span>
+          <span>{{ 'auth.actions.submitting' | translate }}</span>
+        } @else {
+          {{
+          (activeTab() === 'login' ? 'auth.actions.loginSubmit' : 'auth.actions.registerSubmit')
+          | translate
+          }}
+        }
       </button>
     </form>
 
