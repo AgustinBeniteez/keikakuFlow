@@ -159,6 +159,9 @@ public class UserService {
         if (datos.bio() != null) {
             existente.setBio(normalizarTextoOpcional(datos.bio()));
         }
+        if (datos.avatarUrl() != null) {
+            existente.setAvatarUrl(normalizarTextoOpcional(datos.avatarUrl()));
+        }
         return userRepository.save(existente);
     }
 

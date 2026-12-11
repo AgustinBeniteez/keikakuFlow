@@ -61,7 +61,10 @@ public final class AuthDtos {
             String displayName,
 
             @Size(max = 500, message = "La descripción no puede superar los 500 caracteres")
-            String bio
+            String bio,
+
+            @Size(max = 255, message = "La URL del avatar no puede superar los 255 caracteres")
+            String avatarUrl
     ) {
     }
 
