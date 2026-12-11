@@ -31,6 +31,12 @@ public class User {
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
+    @Column(name = "display_name", length = 80)
+    private String displayName;
+
+    @Column(length = 500)
+    private String bio;
+
     @Column(name = "avatar_url", length = 255)
     private String avatarUrl;
 
