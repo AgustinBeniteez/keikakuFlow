@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  OnInit,
   computed,
   inject,
   signal,
@@ -8,7 +9,13 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
-import { AuthService } from '../../shared/auth/auth.service';
+import {
+  AccountNotificationPrivacyPrefs,
+  AuthService,
+  PREFS_STORAGE_KEY,
+  UserPlanDto,
+  UserSettingsUpdateDto,
+} from '../../shared/auth/auth.service';
 import { AppLanguage, LanguageService } from '../../shared/language/language.service';
 import {
   KeyboardShortcutsService,
@@ -27,18 +34,7 @@ export type SettingsNavId =
   | 'privacy'
   | 'billing';
 
-interface AccountPreferences {
-  notifyMentions: boolean;
-  notifyTasks: boolean;
-  notifyDigest: boolean;
-  showOnlineStatus: boolean;
-  publicProfileInSpaces: boolean;
-}
-
-const PREFS_STORAGE_KEY = 'keikakuflow_account_prefs';
-const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
-
-const DEFAULT_PREFS: AccountPreferences = {
+const DEFAULT_PREFS: AccountNotificationPrivacyPrefs = {
   notifyMentions: true,
   notifyTasks: true,
   notifyDigest: false,
@@ -46,7 +42,12 @@ const DEFAULT_PREFS: AccountPreferences = {
   publicProfileInSpaces: true,
 };
 
-/** Pantalla de ajustes de usuario accesible desde la barra superior. */
+const USERNAME_MIN_LENGTH = 3;
+const USERNAME_MAX_LENGTH = 50;
+const PASSWORD_MIN_LENGTH = 8;
+const AVATAR_MAX_MB = 5;
+
+/** Pantalla de ajustes de usuario conectada al backend Spring Boot. */
 @Component({
   selector: 'app-settings-page',
   standalone: true,
@@ -57,7 +58,7 @@ const DEFAULT_PREFS: AccountPreferences = {
     '(window:keydown)': 'onWindowKeydown($event)',
   },
 })
-export class SettingsPageComponent {
+export class SettingsPageComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
   private readonly authService = inject(AuthService);
@@ -83,19 +84,45 @@ export class SettingsPageComponent {
     { id: 'system', labelKey: 'accountSettings.appearance.system' },
   ];
 
+  protected readonly usernameParams = {
+    min: USERNAME_MIN_LENGTH,
+    max: USERNAME_MAX_LENGTH,
+  };
+  protected readonly passwordParams = { min: PASSWORD_MIN_LENGTH };
+  protected readonly storageParams = { maxMb: AVATAR_MAX_MB };
+
   protected readonly activeNav = signal<SettingsNavId>('profile');
   protected readonly highlightedSection = signal<'appearance' | 'language' | 'shortcuts' | null>(null);
 
   protected readonly draftDisplayName = signal(this.readInitialDisplayName());
   protected readonly draftUsername = signal(this.readInitialUsername());
   protected readonly draftBio = signal(this.userService.user()?.bio ?? '');
-  protected readonly draftAvatar = signal<string | null>(this.userService.user()?.avatarUrl ?? null);
-  protected readonly avatarError = signal<string | null>(null);
+  protected readonly draftEmail = signal(this.userService.user()?.email ?? '');
+
+  protected readonly isSavingProfile = signal(false);
   protected readonly savedFeedback = signal(false);
+  protected readonly profileErrorKey = signal<string | null>(null);
+  protected readonly profileErrorText = signal<string | null>(null);
+
+  protected readonly settingsErrorKey = signal<string | null>(null);
+  protected readonly settingsErrorText = signal<string | null>(null);
+
+  protected readonly isSavingAccount = signal(false);
+  protected readonly accountSavedFeedback = signal(false);
+  protected readonly accountErrorKey = signal<string | null>(null);
+  protected readonly accountErrorText = signal<string | null>(null);
+
+  protected readonly currentPassword = signal('');
+  protected readonly newPassword = signal('');
+  protected readonly isChangingPassword = signal(false);
+  protected readonly passwordSavedFeedback = signal(false);
+  protected readonly passwordErrorKey = signal<string | null>(null);
+  protected readonly passwordErrorText = signal<string | null>(null);
 
   protected readonly editingShortcuts = signal(false);
   protected readonly recordingAction = signal<ShortcutAction | null>(null);
-  protected readonly prefs = signal<AccountPreferences>(this.loadPrefs());
+  protected readonly prefs = signal<AccountNotificationPrivacyPrefs>(this.loadPrefs());
+  protected readonly planInfo = signal<UserPlanDto | null>(null);
 
   protected readonly isProfileView = computed(() => {
     const nav = this.activeNav();
@@ -117,6 +144,28 @@ export class SettingsPageComponent {
   protected readonly draftInitial = computed(() => {
     const source = this.draftDisplayName().trim() || this.draftUsername().trim();
     return source ? source.charAt(0).toUpperCase() : 'K';
+  });
+
+  protected readonly accountRoleKey = computed(() =>
+    this.userService.user()?.systemRole === 'ROLE_ADMIN'
+      ? 'accountSettings.account.roleAdmin'
+      : 'accountSettings.account.roleUser',
+  );
+
+  protected readonly formattedCreatedAt = computed(() => {
+    const raw = this.userService.user()?.createdAt;
+    if (!raw) {
+      return '—';
+    }
+    const date = new Date(raw);
+    if (Number.isNaN(date.getTime())) {
+      return '—';
+    }
+    return date.toLocaleDateString(this.languageService.currentLang(), {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
   });
 
   protected readonly headerTitleKey = computed(() => {
@@ -167,6 +216,10 @@ export class SettingsPageComponent {
     },
   ]);
 
+  ngOnInit(): void {
+    void this.loadRemoteData();
+  }
+
   protected selectNav(id: SettingsNavId): void {
     this.activeNav.set(id);
     if (id === 'appearance' || id === 'language' || id === 'shortcuts') {
@@ -198,75 +251,171 @@ export class SettingsPageComponent {
 
   protected setThemePreference(mode: ThemePreference): void {
     this.themeService.setTheme(mode);
+    void this.persistSettings({ themePreference: mode });
   }
 
   protected onLanguageChange(event: Event): void {
     const lang = (event.target as HTMLSelectElement).value as AppLanguage;
     this.languageService.setLanguage(lang);
+    void this.persistSettings({ language: lang });
   }
 
   protected onDisplayNameInput(event: Event): void {
     this.draftDisplayName.set((event.target as HTMLInputElement).value);
-    this.savedFeedback.set(false);
+    this.clearProfileFeedback();
   }
 
   protected onUsernameInput(event: Event): void {
     this.draftUsername.set((event.target as HTMLInputElement).value);
-    this.savedFeedback.set(false);
+    this.clearProfileFeedback();
   }
 
   protected onBioInput(event: Event): void {
     this.draftBio.set((event.target as HTMLTextAreaElement).value);
-    this.savedFeedback.set(false);
+    this.clearProfileFeedback();
   }
 
-  protected onAvatarSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) {
+  protected onEmailInput(event: Event): void {
+    this.draftEmail.set((event.target as HTMLInputElement).value);
+    this.accountSavedFeedback.set(false);
+    this.accountErrorKey.set(null);
+    this.accountErrorText.set(null);
+  }
+
+  protected onCurrentPasswordInput(event: Event): void {
+    this.currentPassword.set((event.target as HTMLInputElement).value);
+    this.passwordSavedFeedback.set(false);
+    this.passwordErrorKey.set(null);
+    this.passwordErrorText.set(null);
+  }
+
+  protected onNewPasswordInput(event: Event): void {
+    this.newPassword.set((event.target as HTMLInputElement).value);
+    this.passwordSavedFeedback.set(false);
+    this.passwordErrorKey.set(null);
+    this.passwordErrorText.set(null);
+  }
+
+  protected async saveProfileChanges(): Promise<void> {
+    if (this.isSavingProfile()) {
       return;
     }
-    if (file.size > MAX_AVATAR_BYTES) {
-      this.avatarError.set('accountSettings.profile.avatarErrorSize');
+
+    const username = this.draftUsername().trim();
+    if (username.length < USERNAME_MIN_LENGTH || username.length > USERNAME_MAX_LENGTH) {
+      this.profileErrorKey.set('accountSettings.profile.usernameInvalid');
+      this.profileErrorText.set(null);
+      this.savedFeedback.set(false);
       return;
     }
-    this.avatarError.set(null);
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        this.draftAvatar.set(reader.result);
-        this.savedFeedback.set(false);
-      }
-    };
-    reader.readAsDataURL(file);
-  }
 
-  protected removeAvatar(): void {
-    this.draftAvatar.set(null);
-    this.avatarError.set(null);
-    this.savedFeedback.set(false);
-  }
-
-  protected saveProfileChanges(): void {
-    const username = this.draftUsername().trim() || this.readInitialUsername();
     const displayName = this.draftDisplayName().trim();
-    this.userService.updateProfile({
-      displayName: displayName || username,
-      username,
-      bio: this.draftBio().trim(),
-      avatarUrl: this.draftAvatar(),
-    });
-    this.savedFeedback.set(true);
+    const bio = this.draftBio().trim();
+
+    this.isSavingProfile.set(true);
+    this.clearProfileFeedback();
+
+    try {
+      const updated = await this.authService.updateProfile({
+        username,
+        email: this.userService.user()?.email ?? this.draftEmail(),
+        displayName: displayName || null,
+        bio: bio || null,
+      });
+      this.draftUsername.set(updated.username);
+      this.draftDisplayName.set(updated.displayName ?? updated.username);
+      this.draftBio.set(updated.bio ?? '');
+      this.draftEmail.set(updated.email);
+      this.savedFeedback.set(true);
+    } catch (error) {
+      const serverMsg = this.authService.extractErrorMessage(error);
+      if (serverMsg) {
+        this.profileErrorText.set(serverMsg);
+      } else {
+        this.profileErrorKey.set('accountSettings.footer.saveError');
+      }
+    } finally {
+      this.isSavingProfile.set(false);
+    }
   }
 
   protected cancelProfileChanges(): void {
     this.draftDisplayName.set(this.readInitialDisplayName());
     this.draftUsername.set(this.readInitialUsername());
     this.draftBio.set(this.userService.user()?.bio ?? '');
-    this.draftAvatar.set(this.userService.user()?.avatarUrl ?? null);
-    this.avatarError.set(null);
-    this.savedFeedback.set(false);
+    this.clearProfileFeedback();
+  }
+
+  protected async saveEmail(): Promise<void> {
+    if (this.isSavingAccount()) {
+      return;
+    }
+    const current = this.userService.user();
+    const nextEmail = this.draftEmail().trim();
+    if (!current || !nextEmail) {
+      return;
+    }
+
+    this.isSavingAccount.set(true);
+    this.accountSavedFeedback.set(false);
+    this.accountErrorKey.set(null);
+    this.accountErrorText.set(null);
+
+    try {
+      const updated = await this.authService.updateProfile({
+        username: current.username,
+        email: nextEmail,
+        displayName: current.displayName ?? null,
+        bio: current.bio ?? null,
+      });
+      this.draftEmail.set(updated.email);
+      this.accountSavedFeedback.set(true);
+    } catch (error) {
+      const serverMsg = this.authService.extractErrorMessage(error);
+      if (serverMsg) {
+        this.accountErrorText.set(serverMsg);
+      } else {
+        this.accountErrorKey.set('accountSettings.footer.saveError');
+      }
+    } finally {
+      this.isSavingAccount.set(false);
+    }
+  }
+
+  protected async changePassword(event: Event): Promise<void> {
+    event.preventDefault();
+    if (this.isChangingPassword()) {
+      return;
+    }
+
+    const currentPass = this.currentPassword();
+    const nextPass = this.newPassword();
+
+    this.passwordSavedFeedback.set(false);
+    this.passwordErrorKey.set(null);
+    this.passwordErrorText.set(null);
+
+    if (nextPass.length < PASSWORD_MIN_LENGTH) {
+      this.passwordErrorKey.set('accountSettings.account.passwordMinError');
+      return;
+    }
+
+    this.isChangingPassword.set(true);
+    try {
+      await this.authService.changePassword(currentPass, nextPass);
+      this.currentPassword.set('');
+      this.newPassword.set('');
+      this.passwordSavedFeedback.set(true);
+    } catch (error) {
+      const serverMsg = this.authService.extractErrorMessage(error);
+      if (serverMsg) {
+        this.passwordErrorText.set(serverMsg);
+      } else {
+        this.passwordErrorKey.set('accountSettings.account.passwordError');
+      }
+    } finally {
+      this.isChangingPassword.set(false);
+    }
   }
 
   protected toggleEditShortcuts(): void {
@@ -279,6 +428,7 @@ export class SettingsPageComponent {
   protected resetShortcuts(): void {
     this.shortcutsService.resetShortcuts();
     this.recordingAction.set(null);
+    void this.persistSettings({ shortcuts: this.shortcutsService.shortcuts() });
   }
 
   protected startRecordingShortcut(action: ShortcutAction): void {
@@ -314,16 +464,24 @@ export class SettingsPageComponent {
       meta: event.metaKey,
     });
     this.recordingAction.set(null);
+    void this.persistSettings({ shortcuts: this.shortcutsService.shortcuts() });
   }
 
-  protected togglePref(key: keyof AccountPreferences): void {
-    this.prefs.update((current) => {
-      const next = { ...current, [key]: !current[key] };
+  protected async togglePref(key: keyof AccountNotificationPrivacyPrefs): Promise<void> {
+    const previous = this.prefs();
+    const next = { ...previous, [key]: !previous[key] };
+    this.prefs.set(next);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+    }
+
+    const ok = await this.persistSettings({ [key]: next[key] });
+    if (!ok) {
+      this.prefs.set(previous);
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(previous));
       }
-      return next;
-    });
+    }
   }
 
   protected navItemClasses(id: SettingsNavId): string {
@@ -362,6 +520,65 @@ export class SettingsPageComponent {
     return 'border-border-subtle hover:border-secondary bg-lilac-50/50 dark:bg-surface-elevated/60 cursor-pointer';
   }
 
+  private async loadRemoteData(): Promise<void> {
+    const [profile, settings, plan] = await Promise.all([
+      this.authService.fetchProfile(),
+      this.authService.fetchSettings(),
+      this.authService.fetchPlan(),
+    ]);
+
+    if (profile) {
+      this.draftDisplayName.set(profile.displayName ?? profile.username);
+      this.draftUsername.set(profile.username);
+      this.draftBio.set(profile.bio ?? '');
+      this.draftEmail.set(profile.email);
+    }
+
+    if (settings) {
+      this.prefs.set({
+        notifyMentions: settings.notifyMentions,
+        notifyTasks: settings.notifyTasks,
+        notifyDigest: settings.notifyDigest,
+        showOnlineStatus: settings.showOnlineStatus,
+        publicProfileInSpaces: settings.publicProfileInSpaces,
+      });
+    }
+
+    if (plan) {
+      this.planInfo.set(plan);
+    }
+  }
+
+  private async persistSettings(patch: UserSettingsUpdateDto): Promise<boolean> {
+    this.settingsErrorKey.set(null);
+    this.settingsErrorText.set(null);
+    try {
+      const updated = await this.authService.updateSettings(patch);
+      this.prefs.set({
+        notifyMentions: updated.notifyMentions,
+        notifyTasks: updated.notifyTasks,
+        notifyDigest: updated.notifyDigest,
+        showOnlineStatus: updated.showOnlineStatus,
+        publicProfileInSpaces: updated.publicProfileInSpaces,
+      });
+      return true;
+    } catch (error) {
+      const serverMsg = this.authService.extractErrorMessage(error);
+      if (serverMsg) {
+        this.settingsErrorText.set(serverMsg);
+      } else {
+        this.settingsErrorKey.set('accountSettings.settingsSyncError');
+      }
+      return false;
+    }
+  }
+
+  private clearProfileFeedback(): void {
+    this.savedFeedback.set(false);
+    this.profileErrorKey.set(null);
+    this.profileErrorText.set(null);
+  }
+
   private readInitialDisplayName(): string {
     return this.userService.user()?.displayName ?? this.userService.user()?.username ?? '';
   }
@@ -370,7 +587,7 @@ export class SettingsPageComponent {
     return this.userService.user()?.username ?? '';
   }
 
-  private loadPrefs(): AccountPreferences {
+  private loadPrefs(): AccountNotificationPrivacyPrefs {
     if (typeof window === 'undefined') {
       return DEFAULT_PREFS;
     }
@@ -379,7 +596,7 @@ export class SettingsPageComponent {
       return DEFAULT_PREFS;
     }
     try {
-      return { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<AccountPreferences>) };
+      return { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<AccountNotificationPrivacyPrefs>) };
     } catch {
       return DEFAULT_PREFS;
     }

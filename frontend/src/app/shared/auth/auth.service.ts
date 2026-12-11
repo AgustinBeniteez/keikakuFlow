@@ -1,30 +1,83 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, Injector, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { AppLanguage, LanguageService } from '../language/language.service';
+import { AppShortcuts, KeyboardShortcutsService } from '../shortcuts/keyboard-shortcuts.service';
+import { ThemePreference, ThemeService } from '../theme/theme.service';
 import { CurrentUser, CurrentUserService } from '../user/current-user.service';
 
 export const AUTH_API_URL = 'http://localhost:8081/api/auth';
 const TOKEN_STORAGE_KEY = 'keikakuflow_auth_token';
+export const PREFS_STORAGE_KEY = 'keikakuflow_account_prefs';
+
+export interface AccountNotificationPrivacyPrefs {
+  notifyMentions: boolean;
+  notifyTasks: boolean;
+  notifyDigest: boolean;
+  showOnlineStatus: boolean;
+  publicProfileInSpaces: boolean;
+}
+
+export interface UserSettingsDto extends AccountNotificationPrivacyPrefs {
+  themePreference: ThemePreference;
+  language: AppLanguage;
+  shortcuts: AppShortcuts;
+  updatedAt?: string | null;
+}
+
+export type UserSettingsUpdateDto = Partial<
+  Pick<
+    UserSettingsDto,
+    | 'themePreference'
+    | 'language'
+    | 'shortcuts'
+    | 'notifyMentions'
+    | 'notifyTasks'
+    | 'notifyDigest'
+    | 'showOnlineStatus'
+    | 'publicProfileInSpaces'
+  >
+>;
+
+export interface UserPlanDto {
+  planType: 'FREE' | 'PRO';
+  planName: string;
+  status: string;
+  amount?: number | null;
+  cardLast4?: string | null;
+  nextBillingDate?: string | null;
+  activeSubscriptionsCount: number;
+}
+
+export interface PerfilUpdateDto {
+  username: string;
+  email?: string;
+  displayName?: string | null;
+  bio?: string | null;
+}
 
 interface LoginResponse {
   mensaje: string;
   id: number;
   username: string;
   email: string;
+  displayName?: string | null;
+  bio?: string | null;
   avatarUrl?: string | null;
   systemRole?: string | null;
+  createdAt?: string | null;
   token: string;
 }
 
 interface RegisterResponse {
   mensaje: string;
-  usuario: {
-    id: number;
-    username: string;
-    email: string;
-    avatarUrl?: string | null;
-    systemRole?: string | null;
-  };
+  usuario: CurrentUser;
+  token: string;
+}
+
+interface UpdateProfileResponse {
+  mensaje: string;
+  usuario: CurrentUser;
   token: string;
 }
 
@@ -34,7 +87,10 @@ interface RegisterResponse {
 })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly injector = inject(Injector);
   private readonly currentUserService = inject(CurrentUserService);
+  private readonly themeService = inject(ThemeService);
+  private readonly shortcutsService = inject(KeyboardShortcutsService);
 
   readonly token = signal<string | null>(this.loadSavedToken());
   readonly isAuthenticated = computed(
@@ -52,10 +108,14 @@ export class AuthService {
       id: response.id,
       username: response.username,
       email: response.email,
+      displayName: response.displayName ?? null,
+      bio: response.bio ?? null,
       avatarUrl: response.avatarUrl ?? null,
       systemRole: response.systemRole ?? null,
+      createdAt: response.createdAt ?? null,
     };
     this.saveSession(response.token, user);
+    await this.fetchSettings();
     return user;
   }
 
@@ -71,10 +131,14 @@ export class AuthService {
       id: response.usuario.id,
       username: response.usuario.username,
       email: response.usuario.email,
+      displayName: response.usuario.displayName ?? null,
+      bio: response.usuario.bio ?? null,
       avatarUrl: response.usuario.avatarUrl ?? null,
       systemRole: response.usuario.systemRole ?? null,
+      createdAt: response.usuario.createdAt ?? null,
     };
     this.saveSession(response.token, user);
+    await this.fetchSettings();
     return user;
   }
 
@@ -86,6 +150,63 @@ export class AuthService {
       const profile = await firstValueFrom(this.http.get<CurrentUser>(`${AUTH_API_URL}/perfil`));
       this.currentUserService.setUser(profile);
       return profile;
+    } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 401) {
+        this.clearLocalSession();
+      }
+      return null;
+    }
+  }
+
+  async updateProfile(payload: PerfilUpdateDto): Promise<CurrentUser> {
+    const response = await firstValueFrom(
+      this.http.put<UpdateProfileResponse>(`${AUTH_API_URL}/perfil`, payload),
+    );
+    this.saveSession(response.token, response.usuario);
+    return response.usuario;
+  }
+
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await firstValueFrom(
+      this.http.put(`${AUTH_API_URL}/password`, {
+        currentPassword,
+        newPassword,
+      }),
+    );
+  }
+
+  async fetchSettings(): Promise<UserSettingsDto | null> {
+    if (!this.token()) {
+      return null;
+    }
+    try {
+      const settings = await firstValueFrom(
+        this.http.get<UserSettingsDto>(`${AUTH_API_URL}/settings`),
+      );
+      this.applyRemoteSettings(settings);
+      return settings;
+    } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 401) {
+        this.clearLocalSession();
+      }
+      return null;
+    }
+  }
+
+  async updateSettings(patch: UserSettingsUpdateDto): Promise<UserSettingsDto> {
+    const updated = await firstValueFrom(
+      this.http.put<UserSettingsDto>(`${AUTH_API_URL}/settings`, patch),
+    );
+    this.applyRemoteSettings(updated);
+    return updated;
+  }
+
+  async fetchPlan(): Promise<UserPlanDto | null> {
+    if (!this.token()) {
+      return null;
+    }
+    try {
+      return await firstValueFrom(this.http.get<UserPlanDto>(`${AUTH_API_URL}/plan`));
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 401) {
         this.clearLocalSession();
@@ -108,10 +229,41 @@ export class AuthService {
 
   extractErrorMessage(error: unknown): string | null {
     if (error instanceof HttpErrorResponse) {
-      const body = error.error as { message?: string; mensaje?: string } | null;
-      return body?.message || body?.mensaje || null;
+      const body = error.error as {
+        message?: string;
+        mensaje?: string;
+        errors?: Array<{ defaultMessage?: string }>;
+      } | null;
+      const firstValidation = body?.errors?.[0]?.defaultMessage;
+      return firstValidation || body?.message || body?.mensaje || null;
     }
     return null;
+  }
+
+  private applyRemoteSettings(settings: UserSettingsDto): void {
+    if (
+      settings.themePreference === 'light' ||
+      settings.themePreference === 'dark' ||
+      settings.themePreference === 'system'
+    ) {
+      this.themeService.setTheme(settings.themePreference);
+    }
+    if (settings.language === 'es' || settings.language === 'en' || settings.language === 'ja') {
+      this.injector.get(LanguageService).setLanguage(settings.language);
+    }
+    if (settings.shortcuts) {
+      this.shortcutsService.applyRemoteShortcuts(settings.shortcuts);
+    }
+    if (typeof localStorage !== 'undefined') {
+      const prefs: AccountNotificationPrivacyPrefs = {
+        notifyMentions: settings.notifyMentions,
+        notifyTasks: settings.notifyTasks,
+        notifyDigest: settings.notifyDigest,
+        showOnlineStatus: settings.showOnlineStatus,
+        publicProfileInSpaces: settings.publicProfileInSpaces,
+      };
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+    }
   }
 
   private saveSession(token: string, user: CurrentUser): void {
@@ -126,7 +278,9 @@ export class AuthService {
     this.token.set(null);
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(TOKEN_STORAGE_KEY);
+      localStorage.removeItem(PREFS_STORAGE_KEY);
     }
+    this.shortcutsService.resetShortcuts();
     this.currentUserService.clearSession();
   }
 

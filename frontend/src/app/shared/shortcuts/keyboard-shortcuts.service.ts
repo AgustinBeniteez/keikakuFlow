@@ -73,6 +73,17 @@ export class KeyboardShortcutsService {
     this.shortcuts.set(DEFAULT_SHORTCUTS);
   }
 
+  applyRemoteShortcuts(raw: Partial<AppShortcuts> | null | undefined): void {
+    if (!raw) {
+      return;
+    }
+    this.shortcuts.set({
+      search: this.normalizeBinding(raw.search) ?? DEFAULT_SHORTCUTS.search,
+      newNote: this.normalizeBinding(raw.newNote) ?? DEFAULT_SHORTCUTS.newNote,
+      newSprint: this.normalizeBinding(raw.newSprint) ?? DEFAULT_SHORTCUTS.newSprint,
+    });
+  }
+
   matches(event: KeyboardEvent, binding: ShortcutBinding): boolean {
     return (
       event.key.toLowerCase() === binding.key.toLowerCase() &&

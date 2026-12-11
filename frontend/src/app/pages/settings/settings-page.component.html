@@ -197,13 +197,13 @@
               {{ 'accountSettings.profile.cardTitle' | translate }}
             </h2>
 
-            <!-- Bloque de avatar -->
+            <!-- Bloque de avatar (solo visualización; subida deshabilitada por ahora) -->
             <div class="mt-4 flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left">
               <div
                 class="size-16 rounded-full sm:rounded-2xl overflow-hidden border border-border-subtle/80 shrink-0 bg-surface-subtle"
               >
-                @if (draftAvatar()) {
-                  <img [src]="draftAvatar()" [alt]="draftDisplayName() || draftUsername()" class="size-full object-cover" />
+                @if (activeAvatar()) {
+                  <img [src]="activeAvatar()" [alt]="draftDisplayName() || draftUsername()" class="size-full object-cover" />
                 } @else {
                   <span
                     class="size-full inline-flex items-center justify-center bg-brand-gradient text-white text-xl font-bold select-none"
@@ -221,36 +221,27 @@
                   {{ 'accountSettings.profile.avatarPrompt' | translate }}
                 </p>
 
-                <input
-                  #avatarFileInput
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                  class="hidden"
-                  (change)="onAvatarSelected($event)"
-                />
-
                 <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <button
                     type="button"
-                    (click)="avatarFileInput.click()"
-                    class="btn btn-sm h-9 px-4 rounded-full! bg-secondary hover:bg-brand-400 border-0 text-xs font-semibold text-white"
+                    disabled
+                    class="btn btn-sm h-9 px-4 rounded-full! bg-secondary/40 border-0 text-xs font-semibold text-white/75 cursor-not-allowed"
                   >
                     {{ 'accountSettings.profile.changeAvatar' | translate }}
                   </button>
 
                   <button
                     type="button"
-                    (click)="removeAvatar()"
-                    [disabled]="!draftAvatar()"
-                    class="btn btn-sm h-9 px-4 rounded-full! border border-border-subtle bg-surface-card hover:bg-surface-subtle text-xs font-medium text-text-main disabled:opacity-45"
+                    disabled
+                    class="btn btn-sm h-9 px-4 rounded-full! border border-border-subtle bg-surface-card text-xs font-medium text-text-muted opacity-45 cursor-not-allowed"
                   >
                     {{ 'accountSettings.profile.removeAvatar' | translate }}
                   </button>
                 </div>
 
-                @if (avatarError()) {
-                  <p class="mt-2 text-xs text-error">{{ avatarError()! | translate }}</p>
-                }
+                <p class="mt-1.5 text-[11px] text-text-muted">
+                  {{ 'accountSettings.profile.avatarSoon' | translate }}
+                </p>
               </div>
             </div>
 
@@ -450,32 +441,56 @@
             </div>
           </section>
 
+          @if (settingsErrorText() || settingsErrorKey()) {
+            <p class="text-xs text-error px-1">
+              {{ settingsErrorText() || (settingsErrorKey()! | translate) }}
+            </p>
+          }
+
           <!-- Barra inferior de acciones -->
           <section
             class="rounded-2xl border border-border-subtle/80 bg-surface-card px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           >
-            <p class="text-xs" [class]="savedFeedback() ? 'text-success font-medium' : 'text-text-muted'">
-              {{
-                (savedFeedback()
-                  ? 'accountSettings.footer.saved'
-                  : 'accountSettings.footer.hint') | translate
-              }}
+            <p
+              class="text-xs"
+              [class]="
+                profileErrorText() || profileErrorKey()
+                  ? 'text-error font-medium'
+                  : savedFeedback()
+                    ? 'text-success font-medium'
+                    : 'text-text-muted'
+              "
+            >
+              @if (profileErrorText() || profileErrorKey()) {
+                {{ profileErrorText() || (profileErrorKey()! | translate: usernameParams) }}
+              } @else if (isSavingProfile()) {
+                {{ 'accountSettings.footer.saving' | translate }}
+              } @else if (savedFeedback()) {
+                {{ 'accountSettings.footer.saved' | translate }}
+              } @else {
+                {{ 'accountSettings.footer.hint' | translate }}
+              }
             </p>
 
             <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
                 (click)="cancelProfileChanges()"
-                class="btn btn-sm h-9 px-5 rounded-full! border border-border-subtle bg-surface-card hover:bg-surface-subtle text-xs font-medium text-text-main"
+                [disabled]="isSavingProfile()"
+                class="btn btn-sm h-9 px-5 rounded-full! border border-border-subtle bg-surface-card hover:bg-surface-subtle text-xs font-medium text-text-main disabled:opacity-50"
               >
                 {{ 'accountSettings.footer.cancel' | translate }}
               </button>
               <button
                 type="button"
                 (click)="saveProfileChanges()"
-                class="btn btn-sm h-9 px-5 rounded-full! bg-secondary hover:bg-brand-400 border-0 text-xs font-semibold text-white"
+                [disabled]="isSavingProfile()"
+                class="btn btn-sm h-9 px-5 rounded-full! bg-secondary hover:bg-brand-400 border-0 text-xs font-semibold text-white disabled:opacity-60"
               >
-                {{ 'accountSettings.footer.save' | translate }}
+                @if (isSavingProfile()) {
+                  <span class="loading loading-spinner loading-xs"></span>
+                }
+                <span>{{ 'accountSettings.footer.save' | translate }}</span>
               </button>
             </div>
           </section>
@@ -486,13 +501,13 @@
       @if (activeNav() === 'account') {
         <div class="mt-6 flex flex-col gap-4">
           <section class="rounded-2xl border border-border-subtle/80 bg-surface-card p-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="flex flex-col gap-1.5">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-                  {{ 'accountSettings.account.emailLabel' | translate }}
+                  {{ 'accountSettings.account.usernameLabel' | translate }}
                 </span>
                 <p class="text-sm font-medium text-text-main">
-                  {{ userService.user()?.email || 'usuario@keikakuflow.dev' }}
+                  &#64;{{ userService.user()?.username || 'usuario' }}
                 </p>
               </div>
 
@@ -501,10 +516,133 @@
                   {{ 'accountSettings.account.roleLabel' | translate }}
                 </span>
                 <p class="text-sm font-medium text-text-main">
-                  {{ 'accountSettings.account.roleValue' | translate }}
+                  {{ accountRoleKey() | translate }}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                  {{ 'accountSettings.account.createdAtLabel' | translate }}
+                </span>
+                <p class="text-sm font-medium text-text-main">
+                  {{ formattedCreatedAt() }}
                 </p>
               </div>
             </div>
+
+            <div class="mt-5 pt-5 border-t border-border-subtle/60 flex flex-col gap-2">
+              <label
+                for="kf-settings-account-email"
+                class="text-[11px] font-semibold uppercase tracking-wider text-text-muted"
+              >
+                {{ 'accountSettings.account.emailLabel' | translate }}
+              </label>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <input
+                  id="kf-settings-account-email"
+                  type="email"
+                  [value]="draftEmail()"
+                  (input)="onEmailInput($event)"
+                  [placeholder]="'accountSettings.account.emailPlaceholder' | translate"
+                  class="input kf-input h-10! text-xs sm:text-sm text-text-main flex-1"
+                />
+                <button
+                  type="button"
+                  (click)="saveEmail()"
+                  [disabled]="isSavingAccount()"
+                  class="btn btn-sm h-10 px-5 rounded-full! bg-secondary hover:bg-brand-400 border-0 text-xs font-semibold text-white shrink-0 disabled:opacity-60"
+                >
+                  @if (isSavingAccount()) {
+                    <span class="loading loading-spinner loading-xs"></span>
+                  }
+                  <span>{{ 'accountSettings.account.saveAccount' | translate }}</span>
+                </button>
+              </div>
+
+              @if (accountErrorText() || accountErrorKey()) {
+                <p class="text-xs text-error">
+                  {{ accountErrorText() || (accountErrorKey()! | translate) }}
+                </p>
+              } @else if (accountSavedFeedback()) {
+                <p class="text-xs text-success font-medium">
+                  {{ 'accountSettings.account.accountSaved' | translate }}
+                </p>
+              }
+            </div>
+          </section>
+
+          <section class="rounded-2xl border border-border-subtle/80 bg-surface-card p-5 sm:p-6">
+            <h2 class="text-sm font-semibold text-text-main">
+              {{ 'accountSettings.account.passwordTitle' | translate }}
+            </h2>
+            <p class="mt-1 text-xs text-text-muted">
+              {{ 'accountSettings.account.passwordHint' | translate: passwordParams }}
+            </p>
+
+            <form (submit)="changePassword($event)" class="mt-4 flex flex-col gap-3">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    for="kf-settings-current-password"
+                    class="text-[11px] font-semibold uppercase tracking-wider text-text-muted"
+                  >
+                    {{ 'accountSettings.account.currentPasswordLabel' | translate }}
+                  </label>
+                  <input
+                    id="kf-settings-current-password"
+                    type="password"
+                    autocomplete="current-password"
+                    [value]="currentPassword()"
+                    (input)="onCurrentPasswordInput($event)"
+                    class="input kf-input h-10! text-xs sm:text-sm text-text-main"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    for="kf-settings-new-password"
+                    class="text-[11px] font-semibold uppercase tracking-wider text-text-muted"
+                  >
+                    {{ 'accountSettings.account.newPasswordLabel' | translate }}
+                  </label>
+                  <input
+                    id="kf-settings-new-password"
+                    type="password"
+                    autocomplete="new-password"
+                    [value]="newPassword()"
+                    (input)="onNewPasswordInput($event)"
+                    [placeholder]="'accountSettings.account.newPasswordPlaceholder' | translate: passwordParams"
+                    class="input kf-input h-10! text-xs sm:text-sm text-text-main"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-1">
+                <div>
+                  @if (passwordErrorText() || passwordErrorKey()) {
+                    <p class="text-xs text-error">
+                      {{ passwordErrorText() || (passwordErrorKey()! | translate: passwordParams) }}
+                    </p>
+                  } @else if (passwordSavedFeedback()) {
+                    <p class="text-xs text-success font-medium">
+                      {{ 'accountSettings.account.passwordSaved' | translate }}
+                    </p>
+                  }
+                </div>
+
+                <button
+                  type="submit"
+                  [disabled]="isChangingPassword() || !currentPassword() || !newPassword()"
+                  class="btn btn-sm h-9 px-5 rounded-full! border border-border-subtle bg-surface-card hover:bg-surface-subtle text-xs font-semibold text-text-main disabled:opacity-50"
+                >
+                  @if (isChangingPassword()) {
+                    <span class="loading loading-spinner loading-xs"></span>
+                  }
+                  <span>{{ 'accountSettings.account.changePasswordBtn' | translate }}</span>
+                </button>
+              </div>
+            </form>
           </section>
 
           <section
@@ -533,126 +671,168 @@
 
       <!-- Vista: Notificaciones -->
       @if (activeNav() === 'notifications') {
-        <section class="mt-6 rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
-          <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.notifications.mentionsTitle' | translate }}
-              </p>
-              <p class="text-xs text-text-muted mt-0.5">
-                {{ 'accountSettings.notifications.mentionsDesc' | translate }}
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              class="toggle toggle-secondary toggle-sm"
-              [checked]="prefs().notifyMentions"
-              (change)="togglePref('notifyMentions')"
-            />
-          </label>
+        <div class="mt-6 flex flex-col gap-3">
+          @if (settingsErrorText() || settingsErrorKey()) {
+            <p class="text-xs text-error px-1">
+              {{ settingsErrorText() || (settingsErrorKey()! | translate) }}
+            </p>
+          }
+          <section class="rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
+            <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-text-main">
+                  {{ 'accountSettings.notifications.mentionsTitle' | translate }}
+                </p>
+                <p class="text-xs text-text-muted mt-0.5">
+                  {{ 'accountSettings.notifications.mentionsDesc' | translate }}
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                class="toggle toggle-secondary toggle-sm"
+                [checked]="prefs().notifyMentions"
+                (change)="togglePref('notifyMentions')"
+              />
+            </label>
 
-          <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.notifications.tasksTitle' | translate }}
-              </p>
-              <p class="text-xs text-text-muted mt-0.5">
-                {{ 'accountSettings.notifications.tasksDesc' | translate }}
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              class="toggle toggle-secondary toggle-sm"
-              [checked]="prefs().notifyTasks"
-              (change)="togglePref('notifyTasks')"
-            />
-          </label>
+            <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-text-main">
+                  {{ 'accountSettings.notifications.tasksTitle' | translate }}
+                </p>
+                <p class="text-xs text-text-muted mt-0.5">
+                  {{ 'accountSettings.notifications.tasksDesc' | translate }}
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                class="toggle toggle-secondary toggle-sm"
+                [checked]="prefs().notifyTasks"
+                (change)="togglePref('notifyTasks')"
+              />
+            </label>
 
-          <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.notifications.digestTitle' | translate }}
-              </p>
-              <p class="text-xs text-text-muted mt-0.5">
-                {{ 'accountSettings.notifications.digestDesc' | translate }}
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              class="toggle toggle-secondary toggle-sm"
-              [checked]="prefs().notifyDigest"
-              (change)="togglePref('notifyDigest')"
-            />
-          </label>
-        </section>
+            <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-text-main">
+                  {{ 'accountSettings.notifications.digestTitle' | translate }}
+                </p>
+                <p class="text-xs text-text-muted mt-0.5">
+                  {{ 'accountSettings.notifications.digestDesc' | translate }}
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                class="toggle toggle-secondary toggle-sm"
+                [checked]="prefs().notifyDigest"
+                (change)="togglePref('notifyDigest')"
+              />
+            </label>
+          </section>
+        </div>
       }
 
       <!-- Vista: Privacidad -->
       @if (activeNav() === 'privacy') {
-        <section class="mt-6 rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
-          <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.privacy.presenceTitle' | translate }}
-              </p>
-              <p class="text-xs text-text-muted mt-0.5">
-                {{ 'accountSettings.privacy.presenceDesc' | translate }}
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              class="toggle toggle-secondary toggle-sm"
-              [checked]="prefs().showOnlineStatus"
-              (change)="togglePref('showOnlineStatus')"
-            />
-          </label>
+        <div class="mt-6 flex flex-col gap-3">
+          @if (settingsErrorText() || settingsErrorKey()) {
+            <p class="text-xs text-error px-1">
+              {{ settingsErrorText() || (settingsErrorKey()! | translate) }}
+            </p>
+          }
+          <section class="rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
+            <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-text-main">
+                  {{ 'accountSettings.privacy.presenceTitle' | translate }}
+                </p>
+                <p class="text-xs text-text-muted mt-0.5">
+                  {{ 'accountSettings.privacy.presenceDesc' | translate }}
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                class="toggle toggle-secondary toggle-sm"
+                [checked]="prefs().showOnlineStatus"
+                (change)="togglePref('showOnlineStatus')"
+              />
+            </label>
 
-          <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-            <div>
-              <p class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.privacy.profileTitle' | translate }}
-              </p>
-              <p class="text-xs text-text-muted mt-0.5">
-                {{ 'accountSettings.privacy.profileDesc' | translate }}
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              class="toggle toggle-secondary toggle-sm"
-              [checked]="prefs().publicProfileInSpaces"
-              (change)="togglePref('publicProfileInSpaces')"
-            />
-          </label>
-        </section>
+            <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
+              <div>
+                <p class="text-sm font-semibold text-text-main">
+                  {{ 'accountSettings.privacy.profileTitle' | translate }}
+                </p>
+                <p class="text-xs text-text-muted mt-0.5">
+                  {{ 'accountSettings.privacy.profileDesc' | translate }}
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                class="toggle toggle-secondary toggle-sm"
+                [checked]="prefs().publicProfileInSpaces"
+                (change)="togglePref('publicProfileInSpaces')"
+              />
+            </label>
+          </section>
+        </div>
       }
 
       <!-- Vista: Mi plan y facturación -->
       @if (activeNav() === 'billing') {
+        @let plan = planInfo();
         <section class="mt-6 rounded-2xl border border-border-subtle/80 bg-surface-card p-5 sm:p-6">
-          <span
-            class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-surface-elevated px-3 py-1 text-[11px] font-semibold text-brand-link"
-          >
-            <kf-icon name="icon-premium" class="w-3.5 h-3.5" />
-            {{ 'accountSettings.billing.planBadge' | translate }}
-          </span>
+          @if (plan?.planType === 'PRO') {
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-surface-elevated px-3 py-1 text-[11px] font-semibold text-brand-link"
+            >
+              <kf-icon name="icon-premium" class="w-3.5 h-3.5" />
+              {{ 'accountSettings.billing.proBadge' | translate }}
+            </span>
 
-          <h2 class="mt-3 text-lg font-bold text-text-main">
-            {{ 'accountSettings.billing.planTitle' | translate }}
-          </h2>
-          <p class="mt-1 text-sm text-text-muted">
-            {{ 'accountSettings.billing.planDesc' | translate }}
-          </p>
+            <h2 class="mt-3 text-lg font-bold text-text-main">
+              {{ 'accountSettings.billing.proTitle' | translate }} ({{ plan!.planName }})
+            </h2>
+            <p class="mt-1 text-sm text-text-muted">
+              {{ 'accountSettings.billing.proDesc' | translate }}
+            </p>
 
-          <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
-            <li class="flex items-center gap-2">
-              <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
-              <span>{{ 'accountSettings.billing.projectsLimit' | translate }}</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
-              <span>{{ 'accountSettings.billing.storageLimit' | translate }}</span>
-            </li>
-          </ul>
+            <div class="mt-4 flex flex-wrap gap-4 text-xs text-text-main">
+              <span>
+                <strong>{{ 'accountSettings.billing.statusLabel' | translate }}:</strong> {{ plan!.status }}
+              </span>
+              @if (plan!.cardLast4) {
+                <span>
+                  <strong>{{ 'accountSettings.billing.cardLabel' | translate }}:</strong> •••• {{ plan!.cardLast4 }}
+                </span>
+              }
+            </div>
+          } @else {
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-surface-elevated px-3 py-1 text-[11px] font-semibold text-brand-link"
+            >
+              <kf-icon name="icon-premium" class="w-3.5 h-3.5" />
+              {{ 'accountSettings.billing.planBadge' | translate }}
+            </span>
+
+            <h2 class="mt-3 text-lg font-bold text-text-main">
+              {{ 'accountSettings.billing.planTitle' | translate }}
+            </h2>
+            <p class="mt-1 text-sm text-text-muted">
+              {{ 'accountSettings.billing.planDesc' | translate }}
+            </p>
+
+            <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.projectsLimit' | translate }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.storageLimit' | translate: storageParams }}</span>
+              </li>
+            </ul>
+          }
         </section>
       }
     </div>

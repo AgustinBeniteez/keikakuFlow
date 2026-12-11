@@ -8,6 +8,7 @@ export interface CurrentUser {
   bio?: string | null;
   avatarUrl?: string | null;
   systemRole?: string | null;
+  createdAt?: string | null;
 }
 
 const PROFILE_STORAGE_KEY = 'keikakuflow_user_profile';
@@ -49,6 +50,8 @@ export class CurrentUserService {
       displayName: patch.displayName !== undefined ? patch.displayName : current?.displayName,
       bio: patch.bio !== undefined ? patch.bio : current?.bio,
       avatarUrl: patch.avatarUrl !== undefined ? patch.avatarUrl : current?.avatarUrl,
+      systemRole: current?.systemRole ?? null,
+      createdAt: current?.createdAt ?? null,
     };
     this.user.set(next);
     this.persistProfile(next);
@@ -96,6 +99,7 @@ export class CurrentUserService {
           bio: parsed.bio ?? null,
           avatarUrl: parsed.avatarUrl ?? null,
           systemRole: parsed.systemRole ?? null,
+          createdAt: parsed.createdAt ?? null,
         };
       }
     } catch {

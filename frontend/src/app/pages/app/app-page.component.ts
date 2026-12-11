@@ -33,6 +33,7 @@ export class AppPageComponent implements OnInit {
   ngOnInit(): void {
     if (this.authService.token()) {
       void this.authService.fetchProfile();
+      void this.authService.fetchSettings();
     }
   }
 
