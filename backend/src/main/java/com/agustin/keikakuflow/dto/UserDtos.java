@@ -17,6 +17,8 @@ public final class UserDtos {
             Long id,
             String username,
             String email,
+            String displayName,
+            String bio,
             String avatarUrl,
             SystemRole systemRole,
             OffsetDateTime createdAt
@@ -26,6 +28,8 @@ public final class UserDtos {
                     user.getId(),
                     user.getUsername(),
                     user.getEmail(),
+                    user.getDisplayName(),
+                    user.getBio(),
                     user.getAvatarUrl(),
                     user.getSystemRole(),
                     user.getCreatedAt()

@@ -7,6 +7,7 @@ import com.agustin.keikakuflow.entity.enums.SystemRole;
 import com.agustin.keikakuflow.exception.AutenticacionException;
 import com.agustin.keikakuflow.exception.ConflictoException;
 import com.agustin.keikakuflow.exception.RecursoNoEncontradoException;
+import com.agustin.keikakuflow.exception.ValidacionNegocioException;
 import com.agustin.keikakuflow.repository.UserRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,10 +26,15 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UserSettingsService userSettingsService;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder,
+            UserSettingsService userSettingsService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.userSettingsService = userSettingsService;
     }
 
     public User registrar(RegistroRequest datos) {
@@ -43,7 +49,9 @@ public class UserService {
                 .passwordHash(passwordEncoder.encode(datos.password()))
                 .systemRole(SystemRole.ROLE_USER)
                 .build();
-        return userRepository.save(usuario);
+        User guardado = userRepository.save(usuario);
+        userSettingsService.asegurarAjustesPorDefecto(guardado);
+        return guardado;
     }
 
     @Transactional(readOnly = true)
@@ -104,7 +112,9 @@ public class UserService {
                 .avatarUrl(PaginacionHelper.normalizarFiltro(datos.avatarUrl()))
                 .systemRole(datos.systemRole() != null ? datos.systemRole() : SystemRole.ROLE_USER)
                 .build();
-        return UserResponse.from(userRepository.save(usuario));
+        User guardado = userRepository.save(usuario);
+        userSettingsService.asegurarAjustesPorDefecto(guardado);
+        return UserResponse.from(guardado);
     }
 
     public UserResponse actualizar(Long id, UserUpdateRequest datos) {
@@ -129,26 +139,47 @@ public class UserService {
     }
 
     public UserResponse actualizarPerfil(Long id, PerfilUpdateRequest datos) {
+        return UserResponse.from(actualizarPerfilUsuario(id, datos));
+    }
+
+    public User actualizarPerfilUsuario(Long id, PerfilUpdateRequest datos) {
         User existente = buscarEntidadPorId(id);
         String usernameLimpio = limpiarUsername(datos.username());
-        String emailLimpio = datos.email().trim().toLowerCase();
+        String emailLimpio = (datos.email() != null && !datos.email().isBlank())
+                ? datos.email().trim().toLowerCase()
+                : existente.getEmail();
 
         validarUnicidadUsuario(usernameLimpio, emailLimpio, existente);
 
         existente.setUsername(usernameLimpio);
         existente.setEmail(emailLimpio);
-        if (datos.avatarUrl() != null) {
-            existente.setAvatarUrl(PaginacionHelper.normalizarFiltro(datos.avatarUrl()));
+        if (datos.displayName() != null) {
+            existente.setDisplayName(normalizarTextoOpcional(datos.displayName()));
         }
-        if (datos.password() != null && !datos.password().isBlank()) {
-            existente.setPasswordHash(passwordEncoder.encode(datos.password()));
+        if (datos.bio() != null) {
+            existente.setBio(normalizarTextoOpcional(datos.bio()));
         }
-        return UserResponse.from(userRepository.save(existente));
+        return userRepository.save(existente);
+    }
+
+    public void cambiarPassword(Long id, ChangePasswordRequest datos) {
+        User existente = buscarEntidadPorId(id);
+        if (!passwordEncoder.matches(datos.currentPassword(), existente.getPasswordHash())) {
+            throw new ValidacionNegocioException("La contraseña actual es incorrecta");
+        }
+        existente.setPasswordHash(passwordEncoder.encode(datos.newPassword()));
+        userRepository.save(existente);
     }
 
     public void eliminar(Long id) {
         User usuario = buscarEntidadPorId(id);
+        userSettingsService.eliminarPorUsuarioId(id);
         userRepository.delete(usuario);
+    }
+
+    private String normalizarTextoOpcional(String valor) {
+        String trimmed = valor.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     private User buscarEntidadPorId(Long id) {

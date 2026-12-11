@@ -53,16 +53,25 @@ public final class AuthDtos {
             @Size(min = 3, max = 50, message = "El nombre de usuario debe tener entre 3 y 50 caracteres")
             String username,
 
-            @NotBlank(message = "El email es obligatorio")
             @Email(message = "Debe proporcionar un email válido")
             @Size(max = 120, message = "El email no puede superar los 120 caracteres")
             String email,
 
-            @Size(max = 255, message = "La URL del avatar no puede superar los 255 caracteres")
-            String avatarUrl,
+            @Size(max = 80, message = "El nombre visible no puede superar los 80 caracteres")
+            String displayName,
 
-            @Size(min = 8, max = 120, message = "La contraseña debe tener al menos 8 caracteres")
-            String password
+            @Size(max = 500, message = "La descripción no puede superar los 500 caracteres")
+            String bio
+    ) {
+    }
+
+    public record ChangePasswordRequest(
+            @NotBlank(message = "La contraseña actual es obligatoria")
+            String currentPassword,
+
+            @NotBlank(message = "La nueva contraseña es obligatoria")
+            @Size(min = 8, max = 120, message = "La nueva contraseña debe tener al menos 8 caracteres")
+            String newPassword
     ) {
     }
 }

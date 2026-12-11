@@ -2,9 +2,11 @@ package com.agustin.keikakuflow.controller;
 
 import com.agustin.keikakuflow.dto.AuthDtos.*;
 import com.agustin.keikakuflow.dto.UserDtos.UserResponse;
+import com.agustin.keikakuflow.dto.UserSettingsDtos.*;
 import com.agustin.keikakuflow.entity.User;
 import com.agustin.keikakuflow.service.JwtService;
 import com.agustin.keikakuflow.service.UserService;
+import com.agustin.keikakuflow.service.UserSettingsService;
 import io.jsonwebtoken.Claims;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,10 +24,15 @@ import java.util.Map;
 public class AuthController {
 
     private final UserService userService;
+    private final UserSettingsService userSettingsService;
     private final JwtService jwtService;
 
-    public AuthController(UserService userService, JwtService jwtService) {
+    public AuthController(
+            UserService userService,
+            UserSettingsService userSettingsService,
+            JwtService jwtService) {
         this.userService = userService;
+        this.userSettingsService = userSettingsService;
         this.jwtService = jwtService;
     }
 
@@ -51,8 +58,11 @@ public class AuthController {
         respuesta.put("id", usuario.getId());
         respuesta.put("username", usuario.getUsername());
         respuesta.put("email", usuario.getEmail());
+        respuesta.put("displayName", usuario.getDisplayName());
+        respuesta.put("bio", usuario.getBio());
         respuesta.put("avatarUrl", usuario.getAvatarUrl());
         respuesta.put("systemRole", usuario.getSystemRole());
+        respuesta.put("createdAt", usuario.getCreatedAt());
         respuesta.put("token", token);
         return respuesta;
     }
@@ -64,11 +74,49 @@ public class AuthController {
     }
 
     @PutMapping("/perfil")
-    public UserResponse actualizarPerfil(
+    public Map<String, Object> actualizarPerfil(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
             @Valid @RequestBody PerfilUpdateRequest datos) {
         Claims claims = jwtService.validarHeader(authHeader);
-        return userService.actualizarPerfil(jwtService.obtenerUsuarioId(claims), datos);
+        User actualizado = userService.actualizarPerfilUsuario(jwtService.obtenerUsuarioId(claims), datos);
+        String nuevoToken = jwtService.generarToken(actualizado);
+
+        Map<String, Object> respuesta = new LinkedHashMap<>();
+        respuesta.put("mensaje", "Perfil actualizado correctamente");
+        respuesta.put("usuario", UserResponse.from(actualizado));
+        respuesta.put("token", nuevoToken);
+        return respuesta;
+    }
+
+    @PutMapping("/password")
+    public Map<String, String> cambiarPassword(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @Valid @RequestBody ChangePasswordRequest datos) {
+        Claims claims = jwtService.validarHeader(authHeader);
+        userService.cambiarPassword(jwtService.obtenerUsuarioId(claims), datos);
+        return Map.of("mensaje", "Contraseña actualizada correctamente");
+    }
+
+    @GetMapping("/settings")
+    public UserSettingsResponse obtenerSettings(
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Claims claims = jwtService.validarHeader(authHeader);
+        return userSettingsService.obtenerPorUsuarioId(jwtService.obtenerUsuarioId(claims));
+    }
+
+    @PutMapping("/settings")
+    public UserSettingsResponse actualizarSettings(
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
+            @Valid @RequestBody UserSettingsUpdateRequest datos) {
+        Claims claims = jwtService.validarHeader(authHeader);
+        return userSettingsService.actualizar(jwtService.obtenerUsuarioId(claims), datos);
+    }
+
+    @GetMapping("/plan")
+    public UserPlanResponse obtenerPlan(
+            @RequestHeader(value = "Authorization", required = false) String authHeader) {
+        Claims claims = jwtService.validarHeader(authHeader);
+        return userSettingsService.obtenerPlanUsuario(jwtService.obtenerUsuarioId(claims));
     }
 
     @GetMapping("/admin")
