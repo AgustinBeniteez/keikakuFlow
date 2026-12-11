@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ThemeMode, ThemeService } from '../../theme/theme.service';
 import { CurrentUserService } from '../../user/current-user.service';
 import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
 import { SvgIconComponent } from '../svg-icon/svg-icon.component';
@@ -49,6 +50,30 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
         <li class="px-2 py-1.5">
           <div class="flex items-center justify-between gap-2 p-0 hover:bg-transparent active:bg-transparent cursor-default">
+            <span class="text-xs font-medium text-text-muted">{{ 'nav.theme.label' | translate }}</span>
+            <div
+              class="inline-flex items-center rounded-full border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card p-0.5 text-[11px] font-semibold"
+              role="group"
+              [attr.aria-label]="'nav.theme.label' | translate"
+            >
+              @for (option of themeOptions; track option.mode) {
+                <button
+                  type="button"
+                  (click)="setTheme(option.mode)"
+                  [class]="themeButtonClasses(themeService.theme() === option.mode)"
+                  [attr.aria-pressed]="themeService.theme() === option.mode"
+                  [title]="option.labelKey | translate"
+                >
+                  <kf-icon [name]="option.icon" class="w-3.5 h-3.5 shrink-0" />
+                  <span>{{ option.labelKey | translate }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        </li>
+
+        <li class="px-2 py-1.5">
+          <div class="flex items-center justify-between gap-2 p-0 hover:bg-transparent active:bg-transparent cursor-default">
             <span class="text-xs font-medium text-text-muted">{{ 'nav.language' | translate }}</span>
             <kf-language-selector size="sm" />
           </div>
@@ -83,9 +108,30 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 })
 export class NavbarUserMenuComponent {
   protected readonly userService = inject(CurrentUserService);
+  protected readonly themeService = inject(ThemeService);
+
+  protected readonly themeOptions: ReadonlyArray<{
+    mode: ThemeMode;
+    icon: 'icon-sun' | 'icon-moon';
+    labelKey: string;
+  }> = [
+    { mode: 'light', icon: 'icon-sun', labelKey: 'nav.theme.light' },
+    { mode: 'dark', icon: 'icon-moon', labelKey: 'nav.theme.dark' },
+  ];
 
   readonly accountSettingsClick = output<void>();
   readonly logoutClick = output<void>();
+
+  protected setTheme(mode: ThemeMode): void {
+    this.themeService.setTheme(mode);
+  }
+
+  protected themeButtonClasses(active: boolean): string {
+    const state = active
+      ? 'bg-surface-page dark:bg-ink-200 text-text-main shadow-2xs'
+      : 'text-text-muted hover:text-text-main';
+    return `inline-flex items-center gap-1 px-2 py-1 rounded-full transition-colors cursor-pointer ${state}`;
+  }
 
   protected onAccountSettings(): void {
     this.blurActiveElement();

@@ -16,6 +16,7 @@
     "userMenu": "Menú de usuario",
     "logout": "Cerrar sesión",
     "theme": {
+      "label": "Tema",
       "lightMode": "Modo claro",
       "darkMode": "Modo oscuro",
       "light": "Claro",
@@ -273,7 +274,7 @@
       "howItWorks": "Cómo funciona",
       "preview": "Vista previa",
       "login": "Iniciar sesión",
-      "createSpace": "Crear espacio",
+      "register": "Registrarse",
       "menuOpen": "Abrir menú",
       "menuClose": "Cerrar menú"
     },

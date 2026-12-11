@@ -1,8 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '../../../shared/auth/auth.service';
 import { LanguageSelectorComponent } from '../../../shared/components/language-selector/language-selector.component';
 import { LogoComponent } from '../../../shared/components/logo/logo.component';
+import { NavbarUserMenuComponent } from '../../../shared/components/navbar/navbar-user-menu.component';
 import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.component';
 import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/theme-toggle.component';
 
@@ -14,6 +16,7 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
     TranslatePipe,
     LanguageSelectorComponent,
     LogoComponent,
+    NavbarUserMenuComponent,
     SvgIconComponent,
     ThemeToggleComponent,
   ],
@@ -47,26 +50,42 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
 
         <!-- Acciones derecha -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Selector de idioma compacto -->
-          <kf-language-selector class="hidden sm:inline-flex" />
+          @if (!authService.isAuthenticated()) {
+            <!-- Selector de idioma compacto -->
+            <kf-language-selector class="hidden sm:inline-flex" />
 
-          <!-- Toggle tema claro / oscuro -->
-          <kf-theme-toggle />
+            <!-- Toggle tema claro / oscuro -->
+            <kf-theme-toggle />
+          }
 
-          <a
-            routerLink="/login"
-            class="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-text-main hover:text-brand-link transition-colors"
-          >
-            {{ 'landing.nav.login' | translate }}
-          </a>
+          @if (authService.isAuthenticated()) {
+            <a
+              routerLink="/app"
+              class="btn btn-primary btn-sm h-9 px-4 rounded-full! hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm active:scale-[0.99]"
+            >
+              <kf-icon name="icon-home" class="w-4 h-4 shrink-0" />
+              <span>{{ 'nav.home' | translate }}</span>
+            </a>
+            <kf-navbar-user-menu
+              (accountSettingsClick)="onAccountSettings()"
+              (logoutClick)="onLogout()"
+            />
+          } @else {
+            <a
+              routerLink="/login"
+              class="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-text-main hover:text-brand-link transition-colors"
+            >
+              {{ 'landing.nav.login' | translate }}
+            </a>
 
-          <a
-            routerLink="/login"
-            [queryParams]="{ tab: 'register' }"
-            class="btn btn-primary btn-sm h-9 px-4 rounded-full! hidden sm:inline-flex text-xs sm:text-sm active:scale-[0.99]"
-          >
-            {{ 'landing.nav.createSpace' | translate }}
-          </a>
+            <a
+              routerLink="/login"
+              [queryParams]="{ tab: 'register' }"
+              class="btn btn-primary btn-sm h-9 px-4 rounded-full! hidden sm:inline-flex text-xs sm:text-sm active:scale-[0.99]"
+            >
+              {{ 'landing.nav.register' | translate }}
+            </a>
+          }
 
           <!-- Botón menú móvil -->
           <button
@@ -100,27 +119,54 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
             </a>
           </nav>
 
-          <div class="flex items-center justify-between pt-2 border-t border-border-subtle/50">
-            <span class="text-xs font-medium text-text-muted">{{ 'nav.language' | translate }}</span>
-            <kf-language-selector size="md" />
-          </div>
+          @if (!authService.isAuthenticated()) {
+            <div class="flex items-center justify-between pt-2 border-t border-border-subtle/50">
+              <span class="text-xs font-medium text-text-muted">{{ 'nav.language' | translate }}</span>
+              <kf-language-selector size="md" />
+            </div>
+          }
 
           <div class="flex flex-col gap-2 pt-1">
-            <a
-              routerLink="/login"
-              [queryParams]="{ tab: 'register' }"
-              (click)="closeMobileMenu()"
-              class="btn btn-primary w-full rounded-full!"
-            >
-              {{ 'landing.nav.createSpace' | translate }}
-            </a>
-            <a
-              routerLink="/login"
-              (click)="closeMobileMenu()"
-              class="btn btn-ghost w-full rounded-full! border border-border-subtle font-medium text-text-main hover:bg-surface-subtle"
-            >
-              {{ 'landing.nav.login' | translate }}
-            </a>
+            @if (authService.isAuthenticated()) {
+              <a
+                routerLink="/app"
+                (click)="closeMobileMenu()"
+                class="btn btn-primary w-full rounded-full! gap-1.5"
+              >
+                <kf-icon name="icon-home" class="w-4 h-4 shrink-0" />
+                <span>{{ 'nav.home' | translate }}</span>
+              </a>
+              <a
+                routerLink="/settings"
+                (click)="closeMobileMenu()"
+                class="btn btn-ghost w-full rounded-full! border border-border-subtle font-medium text-text-main hover:bg-surface-subtle"
+              >
+                {{ 'nav.accountSettings' | translate }}
+              </a>
+              <button
+                type="button"
+                (click)="onLogoutFromMobile()"
+                class="btn btn-ghost w-full rounded-full! border border-border-subtle font-medium text-error hover:bg-error/10"
+              >
+                {{ 'nav.logout' | translate }}
+              </button>
+            } @else {
+              <a
+                routerLink="/login"
+                [queryParams]="{ tab: 'register' }"
+                (click)="closeMobileMenu()"
+                class="btn btn-primary w-full rounded-full!"
+              >
+                {{ 'landing.nav.register' | translate }}
+              </a>
+              <a
+                routerLink="/login"
+                (click)="closeMobileMenu()"
+                class="btn btn-ghost w-full rounded-full! border border-border-subtle font-medium text-text-main hover:bg-surface-subtle"
+              >
+                {{ 'landing.nav.login' | translate }}
+              </a>
+            }
           </div>
         </div>
       }
@@ -128,6 +174,8 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
   `,
 })
 export class LandingNavbarComponent {
+  private readonly router = inject(Router);
+  protected readonly authService = inject(AuthService);
   protected readonly mobileMenuOpen = signal(false);
 
   protected toggleMobileMenu(): void {
@@ -136,5 +184,18 @@ export class LandingNavbarComponent {
 
   protected closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+  }
+
+  protected onAccountSettings(): void {
+    void this.router.navigate(['/settings']);
+  }
+
+  protected onLogout(): void {
+    void this.authService.logout();
+  }
+
+  protected onLogoutFromMobile(): void {
+    this.closeMobileMenu();
+    this.onLogout();
   }
 }

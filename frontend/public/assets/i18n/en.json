@@ -16,6 +16,7 @@
     "userMenu": "User menu",
     "logout": "Log out",
     "theme": {
+      "label": "Theme",
       "lightMode": "Light mode",
       "darkMode": "Dark mode",
       "light": "Light",
@@ -273,7 +274,7 @@
       "howItWorks": "How it works",
       "preview": "Preview",
       "login": "Log in",
-      "createSpace": "Create space",
+      "register": "Sign up",
       "menuOpen": "Open menu",
       "menuClose": "Close menu"
     },

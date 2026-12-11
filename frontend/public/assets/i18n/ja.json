@@ -16,6 +16,7 @@
     "userMenu": "ユーザーメニュー",
     "logout": "ログアウト",
     "theme": {
+      "label": "テーマ",
       "lightMode": "ライトモード",
       "darkMode": "ダークモード",
       "light": "ライト",
@@ -273,7 +274,7 @@
       "howItWorks": "使い方",
       "preview": "プレビュー",
       "login": "ログイン",
-      "createSpace": "スペースを作成",
+      "register": "新規登録",
       "menuOpen": "メニューを開く",
       "menuClose": "メニューを閉じる"
     },
