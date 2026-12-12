@@ -160,6 +160,25 @@ export class SettingsPageComponent implements OnInit {
     return source ? source.charAt(0).toUpperCase() : 'K';
   });
 
+  protected readonly hasProfileChanges = computed(() => {
+    const initialDisplayName = this.readInitialDisplayName().trim();
+    const initialUsername = this.readInitialUsername().trim();
+    const initialBio = (this.userService.user()?.bio ?? '').trim();
+
+    return (
+      this.draftDisplayName().trim() !== initialDisplayName ||
+      this.draftUsername().trim() !== initialUsername ||
+      this.draftBio().trim() !== initialBio
+    );
+  });
+
+  protected readonly showProfileActionBar = computed(
+    () =>
+      this.hasProfileChanges() ||
+      this.isSavingProfile() ||
+      Boolean(this.profileErrorText() || this.profileErrorKey()),
+  );
+
   protected readonly accountRoleKey = computed(() =>
     this.userService.user()?.systemRole === 'ROLE_ADMIN'
       ? 'accountSettings.account.roleAdmin'
@@ -311,7 +330,7 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected async saveProfileChanges(): Promise<void> {
-    if (this.isSavingProfile()) {
+    if (this.isSavingProfile() || !this.hasProfileChanges()) {
       return;
     }
 
