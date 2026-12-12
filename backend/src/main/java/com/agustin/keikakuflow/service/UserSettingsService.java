@@ -93,7 +93,9 @@ public class UserSettingsService {
     @Transactional(readOnly = true)
     public UserPlanResponse obtenerPlanUsuario(Long userId) {
         if (!userRepository.existsById(userId)) {
-            throw new RecursoNoEncontradoException("Usuario no encontrado con id: " + userId);
+            throw new RecursoNoEncontradoException(
+                    "apiErrors.user.notFound",
+                    "Usuario no encontrado con id: " + userId);
         }
 
         List<Subscription> activas = subscriptionRepository.findByUserIdAndStatusOrderByStartDateDesc(
@@ -152,7 +154,9 @@ public class UserSettingsService {
         }
         Optional<User> user = userRepository.findById(userId);
         if (user.isEmpty()) {
-            throw new RecursoNoEncontradoException("Usuario no encontrado con id: " + userId);
+            throw new RecursoNoEncontradoException(
+                    "apiErrors.user.notFound",
+                    "Usuario no encontrado con id: " + userId);
         }
         return asegurarAjustesPorDefecto(user.get());
     }
@@ -181,7 +185,9 @@ public class UserSettingsService {
 
     private ShortcutBindingDto normalizarBinding(ShortcutBindingDto binding) {
         if (binding == null || binding.key() == null || binding.key().trim().isEmpty()) {
-            throw new ValidacionNegocioException("Cada atajo debe tener una tecla válida");
+            throw new ValidacionNegocioException(
+                    "apiErrors.settings.invalidShortcutKey",
+                    "Cada atajo debe tener una tecla válida");
         }
         return new ShortcutBindingDto(
                 binding.key().trim().toLowerCase(),
@@ -196,7 +202,9 @@ public class UserSettingsService {
         try {
             return objectMapper.writeValueAsString(shortcuts);
         } catch (JsonProcessingException ex) {
-            throw new ValidacionNegocioException("No se pudieron guardar los atajos de teclado");
+            throw new ValidacionNegocioException(
+                    "apiErrors.settings.shortcutsSaveError",
+                    "No se pudieron guardar los atajos de teclado");
         }
     }
 

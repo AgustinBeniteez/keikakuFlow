@@ -84,7 +84,9 @@ public class JwtService {
      */
     public Claims validarYObtenerClaims(String token) {
         if (tokensInvalidados.contains(token)) {
-            throw new AutenticacionException("Token invalidado. Debe iniciar sesión de nuevo.");
+            throw new AutenticacionException(
+                    "apiErrors.auth.tokenInvalidated",
+                    "Token invalidado. Debe iniciar sesión de nuevo.");
         }
         try {
             return Jwts.parser()
@@ -93,9 +95,13 @@ public class JwtService {
                     .parseSignedClaims(token)
                     .getPayload();
         } catch (ExpiredJwtException ex) {
-            throw new AutenticacionException("Token expirado. Debe iniciar sesión de nuevo.");
+            throw new AutenticacionException(
+                    "apiErrors.auth.tokenExpired",
+                    "Token expirado. Debe iniciar sesión de nuevo.");
         } catch (Exception ex) {
-            throw new AutenticacionException("Token inválido: " + ex.getMessage());
+            throw new AutenticacionException(
+                    "apiErrors.auth.tokenInvalid",
+                    "Token inválido: " + ex.getMessage());
         }
     }
 
@@ -104,11 +110,15 @@ public class JwtService {
      */
     public String extraerToken(String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            throw new AutenticacionException("Token no proporcionado. Use el header Authorization: Bearer <token>");
+            throw new AutenticacionException(
+                    "apiErrors.auth.tokenMissing",
+                    "Token no proporcionado. Use el header Authorization: Bearer <token>");
         }
         String token = authHeader.substring(7).trim();
         if (token.isEmpty()) {
-            throw new AutenticacionException("Token vacío en la cabecera Authorization");
+            throw new AutenticacionException(
+                    "apiErrors.auth.tokenEmpty",
+                    "Token vacío en la cabecera Authorization");
         }
         return token;
     }
@@ -143,7 +153,9 @@ public class JwtService {
     public Claims requerirAdmin(String authHeader) {
         Claims claims = validarHeader(authHeader);
         if (!esAdmin(claims)) {
-            throw new AccesoDenegadoException("Acceso denegado. Se requiere rol ROLE_ADMIN para esta operación.");
+            throw new AccesoDenegadoException(
+                    "apiErrors.auth.adminRequired",
+                    "Acceso denegado. Se requiere rol ROLE_ADMIN para esta operación.");
         }
         return claims;
     }

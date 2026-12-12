@@ -485,5 +485,52 @@
       "projectsQ": "¿Puedo mover mi mejora o cambiar de plan?",
       "projectsA": "Sí, puedes reasignar tu Boost a otro proyecto o ajustar tu suscripción en cualquier momento sin perder tus datos."
     }
+  },
+  "apiErrors": {
+    "common": {
+      "badRequest": "La petición no es válida.",
+      "forbidden": "No tienes permisos para realizar esta acción.",
+      "notFound": "El recurso solicitado no existe.",
+      "conflict": "Existe un conflicto con los datos actuales.",
+      "validationFailed": "Los datos enviados no son válidos.",
+      "invalidJson": "El formato de la petición no es válido.",
+      "invalidParameter": "El parámetro «{{param}}» tiene un valor no válido.",
+      "missingParameter": "Falta el parámetro obligatorio «{{param}}».",
+      "methodNotAllowed": "Método HTTP no permitido ({{method}}).",
+      "dataIntegrityConflict": "Conflicto con los datos existentes.",
+      "internalError": "Ha ocurrido un error interno en el servidor."
+    },
+    "auth": {
+      "unauthorized": "Debes iniciar sesión para continuar.",
+      "invalidCredentials": "Credenciales incorrectas.",
+      "identifierRequired": "Debes indicar tu correo electrónico o nombre de usuario.",
+      "currentPasswordIncorrect": "La contraseña actual es incorrecta.",
+      "tokenMissing": "Tu sesión no es válida. Inicia sesión de nuevo.",
+      "tokenEmpty": "Tu sesión no es válida. Inicia sesión de nuevo.",
+      "tokenExpired": "Tu sesión ha expirado. Inicia sesión de nuevo.",
+      "tokenInvalidated": "La sesión se ha cerrado. Inicia sesión de nuevo.",
+      "tokenInvalid": "Tu sesión no es válida. Inicia sesión de nuevo.",
+      "adminRequired": "Acceso denegado. Se requieren permisos de administrador."
+    },
+    "user": {
+      "notFound": "No se encontró el usuario solicitado.",
+      "forbiddenProfile": "No tienes permiso para consultar otro usuario.",
+      "usernameAlreadyExists": "El nombre de usuario «{{username}}» ya está en uso.",
+      "emailAlreadyExists": "El correo electrónico «{{email}}» ya está registrado."
+    },
+    "settings": {
+      "invalidTheme": "El tema seleccionado no es válido.",
+      "invalidLanguage": "El idioma seleccionado no es válido.",
+      "invalidShortcutKey": "Cada atajo debe tener una tecla válida.",
+      "shortcutsSaveError": "No se pudieron guardar los atajos de teclado."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio.",
+      "usernameRequired": "El nombre de usuario es obligatorio.",
+      "emailRequired": "El correo electrónico es obligatorio.",
+      "displayNameMax": "El nombre visible no puede superar los {{max}} caracteres.",
+      "emailMax": "El correo electrónico no puede superar los {{max}} caracteres.",
+      "avatarUrlMax": "La URL del avatar no puede superar los {{max}} caracteres."
+    }
   }
 }

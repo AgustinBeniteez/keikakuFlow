@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, Injector, computed, inject, signal } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { AppLanguage, LanguageService } from '../language/language.service';
 import { AppShortcuts, KeyboardShortcutsService } from '../shortcuts/keyboard-shortcuts.service';
@@ -254,14 +255,42 @@ export class AuthService {
   extractErrorMessage(error: unknown): string | null {
     if (error instanceof HttpErrorResponse) {
       const body = error.error as {
+        code?: string;
+        params?: Record<string, string | number | undefined>;
         message?: string;
         mensaje?: string;
-        errors?: Array<{ defaultMessage?: string }>;
+        errors?: Array<{
+          code?: string;
+          params?: Record<string, string | number | undefined>;
+          defaultMessage?: string;
+        }>;
       } | null;
-      const firstValidation = body?.errors?.[0]?.defaultMessage;
-      return firstValidation || body?.message || body?.mensaje || null;
+
+      const firstError = body?.errors?.[0];
+      const translatedFirst = this.translateErrorCode(firstError?.code, firstError?.params);
+      if (translatedFirst) {
+        return translatedFirst;
+      }
+
+      const translatedTop = this.translateErrorCode(body?.code, body?.params);
+      if (translatedTop) {
+        return translatedTop;
+      }
+
+      return firstError?.defaultMessage || body?.message || body?.mensaje || null;
     }
     return null;
+  }
+
+  private translateErrorCode(
+    code: string | undefined,
+    params?: Record<string, string | number | undefined>,
+  ): string | null {
+    if (!code) {
+      return null;
+    }
+    const translated = this.injector.get(TranslateService).instant(code, params);
+    return typeof translated === 'string' && translated && translated !== code ? translated : null;
   }
 
   private applyRemoteSettings(settings: UserSettingsDto): void {

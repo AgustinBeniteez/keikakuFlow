@@ -44,7 +44,9 @@ public final class AuthDtos {
             if (username != null && !username.isBlank()) {
                 return username.trim();
             }
-            throw new ValidacionNegocioException("Debe indicar su email o nombre de usuario");
+            throw new ValidacionNegocioException(
+                    "apiErrors.auth.identifierRequired",
+                    "Debe indicar su email o nombre de usuario");
         }
     }
 

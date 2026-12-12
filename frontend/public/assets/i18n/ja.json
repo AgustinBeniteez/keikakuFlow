@@ -485,5 +485,52 @@
       "projectsQ": "ブースト先やプランを変更できますか？",
       "projectsA": "はい。データを失うことなく、いつでもブースト先プロジェクトの切り替えやプラン調整が可能です。"
     }
+  },
+  "apiErrors": {
+    "common": {
+      "badRequest": "無効なリクエストです。",
+      "forbidden": "この操作を実行する権限がありません。",
+      "notFound": "要求されたリソースが見つかりません。",
+      "conflict": "現在のデータと競合しています。",
+      "validationFailed": "入力内容が正しくありません。",
+      "invalidJson": "リクエストのJSON形式が正しくありません。",
+      "invalidParameter": "パラメータ「{{param}}」の値が無効です。",
+      "missingParameter": "必須パラメータ「{{param}}」が不足しています。",
+      "methodNotAllowed": "許可されていないHTTPメソッドです（{{method}}）。",
+      "dataIntegrityConflict": "既存のデータと競合が発生しました。",
+      "internalError": "サーバーで予期しないエラーが発生しました。"
+    },
+    "auth": {
+      "unauthorized": "続行するにはログインしてください。",
+      "invalidCredentials": "認証情報が正しくありません。",
+      "identifierRequired": "メールアドレスまたはユーザー名を入力してください。",
+      "currentPasswordIncorrect": "現在のパスワードが正しくありません。",
+      "tokenMissing": "セッションが無効です。再度ログインしてください。",
+      "tokenEmpty": "セッションが無効です。再度ログインしてください。",
+      "tokenExpired": "セッションの有効期限が切れました。再度ログインしてください。",
+      "tokenInvalidated": "セッションは終了しています。再度ログインしてください。",
+      "tokenInvalid": "セッションが無効です。再度ログインしてください。",
+      "adminRequired": "アクセスが拒否されました。管理者権限が必要です。"
+    },
+    "user": {
+      "notFound": "指定されたユーザーが見つかりません。",
+      "forbiddenProfile": "他のユーザー情報を参照する権限がありません。",
+      "usernameAlreadyExists": "ユーザー名「{{username}}」は既に使用されています。",
+      "emailAlreadyExists": "メールアドレス「{{email}}」は既に登録されています。"
+    },
+    "settings": {
+      "invalidTheme": "選択されたテーマは有効ではありません。",
+      "invalidLanguage": "選択された言語は有効ではありません。",
+      "invalidShortcutKey": "各ショートカットには有効なキーを設定してください。",
+      "shortcutsSaveError": "キーボードショートカットを保存できませんでした。"
+    },
+    "validation": {
+      "required": "この項目は必須です。",
+      "usernameRequired": "ユーザー名は必須です。",
+      "emailRequired": "メールアドレスは必須です。",
+      "displayNameMax": "表示名は{{max}}文字以内で入力してください。",
+      "emailMax": "メールアドレスは{{max}}文字以内で入力してください。",
+      "avatarUrlMax": "アバターURLは{{max}}文字以内で入力してください。"
+    }
   }
 }

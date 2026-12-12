@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -62,7 +63,7 @@ public class UserService {
                 : userRepository.findByUsernameIgnoreCase(limpiarUsername(idLimpio));
 
         if (usuario.isEmpty() || !passwordEncoder.matches(password, usuario.get().getPasswordHash())) {
-            throw new AutenticacionException("Credenciales incorrectas");
+            throw new AutenticacionException("apiErrors.auth.invalidCredentials", "Credenciales incorrectas");
         }
         return usuario.get();
     }
@@ -94,7 +95,10 @@ public class UserService {
     public UserResponse obtenerPorUsername(String username) {
         Optional<User> user = userRepository.findByUsernameIgnoreCase(limpiarUsername(username));
         if (user.isEmpty()) {
-            throw new RecursoNoEncontradoException("Usuario no encontrado con username: " + username);
+            throw new RecursoNoEncontradoException(
+                    "apiErrors.user.notFound",
+                    "Usuario no encontrado con username: " + username,
+                    Map.of("username", username));
         }
         return UserResponse.from(user.get());
     }
@@ -168,7 +172,9 @@ public class UserService {
     public void cambiarPassword(Long id, ChangePasswordRequest datos) {
         User existente = buscarEntidadPorId(id);
         if (!passwordEncoder.matches(datos.currentPassword(), existente.getPasswordHash())) {
-            throw new ValidacionNegocioException("La contraseña actual es incorrecta");
+            throw new ValidacionNegocioException(
+                    "apiErrors.auth.currentPasswordIncorrect",
+                    "La contraseña actual es incorrecta");
         }
         existente.setPasswordHash(passwordEncoder.encode(datos.newPassword()));
         userRepository.save(existente);
@@ -188,7 +194,9 @@ public class UserService {
     private User buscarEntidadPorId(Long id) {
         Optional<User> user = userRepository.findById(id);
         if (user.isEmpty()) {
-            throw new RecursoNoEncontradoException("Usuario no encontrado con id: " + id);
+            throw new RecursoNoEncontradoException(
+                    "apiErrors.user.notFound",
+                    "Usuario no encontrado con id: " + id);
         }
         return user.get();
     }
@@ -196,11 +204,17 @@ public class UserService {
     private void validarUnicidadUsuario(String username, String email, User existente) {
         if ((existente == null || !existente.getUsername().equalsIgnoreCase(username))
                 && userRepository.existsByUsernameIgnoreCase(username)) {
-            throw new ConflictoException("Ya existe un usuario con el nombre de usuario: " + username);
+            throw new ConflictoException(
+                    "apiErrors.user.usernameAlreadyExists",
+                    "Ya existe un usuario con el nombre de usuario: " + username,
+                    Map.of("username", username));
         }
         if ((existente == null || !existente.getEmail().equalsIgnoreCase(email))
                 && userRepository.existsByEmailIgnoreCase(email)) {
-            throw new ConflictoException("Ya existe un usuario registrado con el email: " + email);
+            throw new ConflictoException(
+                    "apiErrors.user.emailAlreadyExists",
+                    "Ya existe un usuario registrado con el email: " + email,
+                    Map.of("email", email));
         }
     }
 

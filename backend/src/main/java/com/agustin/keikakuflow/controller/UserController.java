@@ -60,7 +60,9 @@ public class UserController {
             @RequestHeader(value = "Authorization", required = false) String authHeader) {
         Claims claims = jwtService.validarHeader(authHeader);
         if (!jwtService.esAdmin(claims) && !jwtService.obtenerUsuarioId(claims).equals(id)) {
-            throw new AccesoDenegadoException("No tienes permiso para consultar otro usuario");
+            throw new AccesoDenegadoException(
+                    "apiErrors.user.forbiddenProfile",
+                    "No tienes permiso para consultar otro usuario");
         }
         return userService.obtenerPorId(id);
     }

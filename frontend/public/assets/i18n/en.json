@@ -485,5 +485,52 @@
       "projectsQ": "Can I move my Boost or switch plans?",
       "projectsA": "Yes, you can reassign your Boost to another project or adjust your subscription anytime without losing your data."
     }
+  },
+  "apiErrors": {
+    "common": {
+      "badRequest": "Invalid request.",
+      "forbidden": "You do not have permission to perform this action.",
+      "notFound": "The requested resource was not found.",
+      "conflict": "There is a conflict with the current data.",
+      "validationFailed": "The submitted data is not valid.",
+      "invalidJson": "The request payload is not valid JSON.",
+      "invalidParameter": "Parameter '{{param}}' has an invalid value.",
+      "missingParameter": "Missing required parameter '{{param}}'.",
+      "methodNotAllowed": "HTTP method not allowed ({{method}}).",
+      "dataIntegrityConflict": "Conflict with existing data.",
+      "internalError": "An unexpected server error occurred."
+    },
+    "auth": {
+      "unauthorized": "Please sign in to continue.",
+      "invalidCredentials": "Invalid credentials.",
+      "identifierRequired": "Please enter your email address or username.",
+      "currentPasswordIncorrect": "Your current password is incorrect.",
+      "tokenMissing": "Your session is invalid. Please sign in again.",
+      "tokenEmpty": "Your session is invalid. Please sign in again.",
+      "tokenExpired": "Your session has expired. Please sign in again.",
+      "tokenInvalidated": "Your session has ended. Please sign in again.",
+      "tokenInvalid": "Your session is invalid. Please sign in again.",
+      "adminRequired": "Access denied. Administrator role is required."
+    },
+    "user": {
+      "notFound": "The requested user was not found.",
+      "forbiddenProfile": "You do not have permission to view another user.",
+      "usernameAlreadyExists": "The username '{{username}}' is already taken.",
+      "emailAlreadyExists": "The email '{{email}}' is already registered."
+    },
+    "settings": {
+      "invalidTheme": "The selected theme is not valid.",
+      "invalidLanguage": "The selected language is not valid.",
+      "invalidShortcutKey": "Each shortcut must have a valid key.",
+      "shortcutsSaveError": "Could not save keyboard shortcuts."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "usernameRequired": "Username is required.",
+      "emailRequired": "Email address is required.",
+      "displayNameMax": "Display name cannot exceed {{max}} characters.",
+      "emailMax": "Email address cannot exceed {{max}} characters.",
+      "avatarUrlMax": "Avatar URL cannot exceed {{max}} characters."
+    }
   }
 }
