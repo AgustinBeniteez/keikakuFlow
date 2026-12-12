@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../../shared/auth/auth.service';
 import { LanguageSelectorComponent } from '../../../shared/components/language-selector/language-selector.component';
@@ -13,6 +13,7 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
   standalone: true,
   imports: [
     RouterLink,
+    RouterLinkActive,
     TranslatePipe,
     LanguageSelectorComponent,
     LogoComponent,
@@ -28,7 +29,8 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <!-- Logo -->
         <a
-          href="#top"
+          routerLink="/"
+          fragment="top"
           class="inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
           [attr.aria-label]="'nav.homeAria' | translate"
         >
@@ -37,14 +39,21 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
 
         <!-- Navegación desktop -->
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-text-muted">
-          <a href="#features" class="hover:text-text-main transition-colors">
+          <a routerLink="/" fragment="features" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.features' | translate }}
           </a>
-          <a href="#how-it-works" class="hover:text-text-main transition-colors">
+          <a routerLink="/" fragment="how-it-works" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.howItWorks' | translate }}
           </a>
-          <a href="#preview" class="hover:text-text-main transition-colors">
+          <a routerLink="/" fragment="preview" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.preview' | translate }}
+          </a>
+          <a
+            routerLink="/subscription"
+            routerLinkActive="text-brand-link font-semibold"
+            class="hover:text-text-main transition-colors"
+          >
+            {{ 'landing.nav.subscription' | translate }}
           </a>
         </nav>
 
@@ -108,14 +117,22 @@ import { ThemeToggleComponent } from '../../../shared/components/theme-toggle/th
           class="md:hidden border-t border-border-subtle/60 bg-surface-page px-4 py-4 space-y-4"
         >
           <nav class="flex flex-col gap-3 text-sm font-medium text-text-muted">
-            <a href="#features" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
+            <a routerLink="/" fragment="features" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
               {{ 'landing.nav.features' | translate }}
             </a>
-            <a href="#how-it-works" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
+            <a routerLink="/" fragment="how-it-works" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
               {{ 'landing.nav.howItWorks' | translate }}
             </a>
-            <a href="#preview" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
+            <a routerLink="/" fragment="preview" (click)="closeMobileMenu()" class="hover:text-text-main py-1">
               {{ 'landing.nav.preview' | translate }}
+            </a>
+            <a
+              routerLink="/subscription"
+              routerLinkActive="text-brand-link font-semibold"
+              (click)="closeMobileMenu()"
+              class="hover:text-text-main py-1"
+            >
+              {{ 'landing.nav.subscription' | translate }}
             </a>
           </nav>
 

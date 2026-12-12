@@ -22,6 +22,11 @@ import {
   ShortcutAction,
 } from '../../shared/shortcuts/keyboard-shortcuts.service';
 import { ThemePreference, ThemeService } from '../../shared/theme/theme.service';
+import {
+  FREE_MEMBERS_LIMIT,
+  FREE_PROJECTS_LIMIT,
+  FREE_STORAGE_MB,
+} from '../../shared/plans/plan-limits';
 import { CurrentUserService } from '../../shared/user/current-user.service';
 
 export type SettingsNavId =
@@ -89,7 +94,9 @@ export class SettingsPageComponent implements OnInit {
     max: USERNAME_MAX_LENGTH,
   };
   protected readonly passwordParams = { min: PASSWORD_MIN_LENGTH };
-  protected readonly storageParams = { maxMb: AVATAR_MAX_MB };
+  protected readonly freeProjectsParams = { count: FREE_PROJECTS_LIMIT };
+  protected readonly freeMembersParams = { count: FREE_MEMBERS_LIMIT };
+  protected readonly freeStorageParams = { size: FREE_STORAGE_MB };
 
   protected readonly activeNav = signal<SettingsNavId>('profile');
   protected readonly highlightedSection = signal<'appearance' | 'language' | 'shortcuts' | null>(null);

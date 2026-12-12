@@ -154,8 +154,10 @@
       "proDesc": "高度な機能と優先サポートを備えたアップグレードプロジェクトが含まれます。",
       "statusLabel": "ステータス",
       "cardLabel": "カード下4桁",
-      "projectsLimit": "個人プロジェクト無制限",
-      "storageLimit": "アバターおよび標準添付ファイルは最大 {{maxMb}} MB"
+      "projectsLimit": "個人プロジェクト最大 {{count}}件",
+      "membersLimit": "プロジェクトあたり最大 {{count}}名",
+      "storageLimit": "クラウドストレージ {{size}} MB",
+      "viewPlans": "プランを見る"
     },
     "logout": "ログアウト"
   },
@@ -273,6 +275,7 @@
       "features": "機能",
       "howItWorks": "使い方",
       "preview": "プレビュー",
+      "subscription": "サブスクリプション",
       "login": "ログイン",
       "register": "新規登録",
       "menuOpen": "メニューを開く",
@@ -370,6 +373,103 @@
     },
     "footer": {
       "copyright": "© 2026 KeikakuFlow. 迷いを減らし、流れを生む。"
+    }
+  },
+  "subscription": {
+    "hero": {
+      "title": "サブスクリプションプラン",
+      "subtitle": "まずは無料で。成長に合わせて柔軟に。プロジェクト、ボード、チームをひとつのスペースで整理できます。"
+    },
+    "billing": {
+      "monthly": "月払い",
+      "annual": "年払い",
+      "discountBadge": "-{{discount}}%",
+      "perMonth": "/ 月",
+      "perYear": "/ 年",
+      "perSeatMonth": "/ 人・月",
+      "perSeatYear": "/ 人・年",
+      "equivalentMonthly": "月額換算 {{price}}"
+    },
+    "plans": {
+      "currentBadge": "現在のプラン",
+      "free": {
+        "eyebrow": "まずはここから",
+        "name": "無料プラン",
+        "tagline": "アイデアをひとつの場所に。",
+        "cta": "無料で始める",
+        "note": "クレジットカード不要",
+        "features": {
+          "projects": "個人プロジェクト {{count}}件",
+          "members": "プロジェクトあたり最大 {{count}}名",
+          "boards": "ノート、ホワイトボード、カンバン",
+          "storage": "ストレージ {{size}} MB"
+        }
+      },
+      "pro": {
+        "eyebrow": "おすすめ",
+        "name": "Pro",
+        "tagline": "チームでの創造をさらに自由に。",
+        "cta": "Pro を選ぶ",
+        "note": "いつでも解約可能",
+        "features": {
+          "includesFree": "無料プランのすべて",
+          "unlimited": "プロジェクト・メンバー数無制限",
+          "automation": "自動化機能",
+          "storage": "ストレージ {{size}} GB"
+        }
+      },
+      "enterprise": {
+        "eyebrow": "法人・組織向け",
+        "name": "エンタープライズ",
+        "tagline": "組織全体をつなぐワークスペース。",
+        "cta": "エンタープライズを選ぶ",
+        "note": "最低 {{minSeats}}名から",
+        "features": {
+          "includesPro": "Pro のすべて",
+          "spaces": "複数チーム用スペース",
+          "roles": "高度なロールと権限管理",
+          "storage": "ストレージ {{size}} GB"
+        }
+      }
+    },
+    "compare": {
+      "eyebrow": "機能比較",
+      "title": "プランを選ぶ",
+      "subtitle": "各プランの機能を一覧で比較し、チームに最適なプランを選べます。",
+      "featureHeader": "機能",
+      "unlimited": "無制限",
+      "upToMembers": "最大 {{count}}名",
+      "storageMb": "{{size}} MB",
+      "storageGb": "{{size}} GB",
+      "groups": {
+        "workspace": "スペースとプロジェクト",
+        "control": "生産性と管理"
+      },
+      "rows": {
+        "projects": "個人プロジェクト",
+        "members": "プロジェクトごとのメンバー",
+        "boards": "ノート・ボード・カンバン",
+        "multiTeam": "複数チーム用スペース",
+        "storage": "クラウドストレージ",
+        "calendar": "カレンダー",
+        "automations": "自動化機能",
+        "roles": "高度なロールと権限管理",
+        "support": "優先サポート"
+      }
+    },
+    "trust": {
+      "noLockIn": "契約期間の縛りなし",
+      "noLockInDesc": "必要に応じていつでもプラン変更・解約できます。",
+      "securePayment": "安全な決済・リスクフリー",
+      "securePaymentDesc": "カード不要で始めて、チームの拡大に合わせて拡張可能。",
+      "support": "ご不明な点はお気軽にお問い合わせください",
+      "supportAction": "スペースへ移動"
+    },
+    "faq": {
+      "changePlanQ": "プランは変更できますか？",
+      "changePlanA": "はい。データを失うことなく、いつでも上位プランへの切り替えや調整が可能です。",
+      "projectsQ": "既存のプロジェクトはどうなりますか？",
+      "projectsA": "プランを変更しても、プロジェクト、ノート、ボードはすべてそのまま残ります。"
     }
   }
 }

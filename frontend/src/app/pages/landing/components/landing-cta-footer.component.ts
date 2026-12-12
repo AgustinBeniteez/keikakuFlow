@@ -40,7 +40,8 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
       >
         <div class="space-y-2">
           <a
-            href="#top"
+            routerLink="/"
+            fragment="top"
             class="inline-flex items-center"
             [attr.aria-label]="'nav.homeAria' | translate"
           >
@@ -52,11 +53,14 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
         </div>
 
         <nav class="flex flex-wrap items-center gap-5 text-xs font-medium text-text-muted">
-          <a href="#features" class="hover:text-text-main transition-colors">
+          <a routerLink="/" fragment="features" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.features' | translate }}
           </a>
-          <a href="#how-it-works" class="hover:text-text-main transition-colors">
+          <a routerLink="/" fragment="how-it-works" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.howItWorks' | translate }}
+          </a>
+          <a routerLink="/subscription" class="hover:text-text-main transition-colors">
+            {{ 'landing.nav.subscription' | translate }}
           </a>
           <a routerLink="/login" class="hover:text-text-main transition-colors">
             {{ 'landing.nav.login' | translate }}

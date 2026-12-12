@@ -1,0 +1,330 @@
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '../../shared/auth/auth.service';
+import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
+import {
+  FREE_MEMBERS_LIMIT,
+  FREE_PROJECTS_LIMIT,
+  FREE_STORAGE_MB,
+} from '../../shared/plans/plan-limits';
+import { LandingCtaFooterComponent } from '../landing/components/landing-cta-footer.component';
+import { LandingNavbarComponent } from '../landing/components/landing-navbar.component';
+
+type BillingCycle = 'monthly' | 'annual';
+type PlanId = 'free' | 'pro' | 'enterprise';
+type ComparisonCellValue =
+  | { kind: 'bool'; included: boolean }
+  | { kind: 'number'; value: number }
+  | { kind: 'text'; key: string; params?: Record<string, number> };
+
+interface PlanFeatureItem {
+  labelKey: string;
+  params?: Record<string, number>;
+}
+
+interface PlanDefinition {
+  id: PlanId;
+  eyebrowKey: string;
+  nameKey: string;
+  taglineKey: string;
+  monthlyPriceEur: number;
+  monthlyPeriodKey: string;
+  annualPeriodKey: string;
+  ctaKey: string;
+  noteKey: string;
+  noteParams?: Record<string, number>;
+  highlighted: boolean;
+  features: readonly PlanFeatureItem[];
+}
+
+interface ComparisonRow {
+  labelKey: string;
+  values: Record<PlanId, ComparisonCellValue>;
+}
+
+interface ComparisonGroup {
+  titleKey: string;
+  rows: readonly ComparisonRow[];
+}
+
+const ANNUAL_DISCOUNT_PERCENT = 20;
+const MONTHS_PER_YEAR = 12;
+const PRO_MONTHLY_PRICE_EUR = 8;
+const PRO_STORAGE_GB = 20;
+const ENTERPRISE_MONTHLY_PRICE_EUR = 15;
+const ENTERPRISE_STORAGE_GB = 100;
+const ENTERPRISE_MIN_SEATS = 5;
+
+const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
+  {
+    id: 'free',
+    eyebrowKey: 'subscription.plans.free.eyebrow',
+    nameKey: 'subscription.plans.free.name',
+    taglineKey: 'subscription.plans.free.tagline',
+    monthlyPriceEur: 0,
+    monthlyPeriodKey: 'subscription.billing.perMonth',
+    annualPeriodKey: 'subscription.billing.perYear',
+    ctaKey: 'subscription.plans.free.cta',
+    noteKey: 'subscription.plans.free.note',
+    highlighted: false,
+    features: [
+      { labelKey: 'subscription.plans.free.features.projects', params: { count: FREE_PROJECTS_LIMIT } },
+      { labelKey: 'subscription.plans.free.features.members', params: { count: FREE_MEMBERS_LIMIT } },
+      { labelKey: 'subscription.plans.free.features.boards' },
+      { labelKey: 'subscription.plans.free.features.storage', params: { size: FREE_STORAGE_MB } },
+    ],
+  },
+  {
+    id: 'pro',
+    eyebrowKey: 'subscription.plans.pro.eyebrow',
+    nameKey: 'subscription.plans.pro.name',
+    taglineKey: 'subscription.plans.pro.tagline',
+    monthlyPriceEur: PRO_MONTHLY_PRICE_EUR,
+    monthlyPeriodKey: 'subscription.billing.perSeatMonth',
+    annualPeriodKey: 'subscription.billing.perSeatYear',
+    ctaKey: 'subscription.plans.pro.cta',
+    noteKey: 'subscription.plans.pro.note',
+    highlighted: true,
+    features: [
+      { labelKey: 'subscription.plans.pro.features.includesFree' },
+      { labelKey: 'subscription.plans.pro.features.unlimited' },
+      { labelKey: 'subscription.plans.pro.features.automation' },
+      { labelKey: 'subscription.plans.pro.features.storage', params: { size: PRO_STORAGE_GB } },
+    ],
+  },
+  {
+    id: 'enterprise',
+    eyebrowKey: 'subscription.plans.enterprise.eyebrow',
+    nameKey: 'subscription.plans.enterprise.name',
+    taglineKey: 'subscription.plans.enterprise.tagline',
+    monthlyPriceEur: ENTERPRISE_MONTHLY_PRICE_EUR,
+    monthlyPeriodKey: 'subscription.billing.perSeatMonth',
+    annualPeriodKey: 'subscription.billing.perSeatYear',
+    ctaKey: 'subscription.plans.enterprise.cta',
+    noteKey: 'subscription.plans.enterprise.note',
+    noteParams: { minSeats: ENTERPRISE_MIN_SEATS },
+    highlighted: false,
+    features: [
+      { labelKey: 'subscription.plans.enterprise.features.includesPro' },
+      { labelKey: 'subscription.plans.enterprise.features.spaces' },
+      { labelKey: 'subscription.plans.enterprise.features.roles' },
+      { labelKey: 'subscription.plans.enterprise.features.storage', params: { size: ENTERPRISE_STORAGE_GB } },
+    ],
+  },
+];
+
+const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
+  {
+    titleKey: 'subscription.compare.groups.workspace',
+    rows: [
+      {
+        labelKey: 'subscription.compare.rows.projects',
+        values: {
+          free: { kind: 'number', value: FREE_PROJECTS_LIMIT },
+          pro: { kind: 'text', key: 'subscription.compare.unlimited' },
+          enterprise: { kind: 'text', key: 'subscription.compare.unlimited' },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.members',
+        values: {
+          free: {
+            kind: 'text',
+            key: 'subscription.compare.upToMembers',
+            params: { count: FREE_MEMBERS_LIMIT },
+          },
+          pro: { kind: 'text', key: 'subscription.compare.unlimited' },
+          enterprise: { kind: 'text', key: 'subscription.compare.unlimited' },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.boards',
+        values: {
+          free: { kind: 'bool', included: true },
+          pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.multiTeam',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: { kind: 'bool', included: false },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+    ],
+  },
+  {
+    titleKey: 'subscription.compare.groups.control',
+    rows: [
+      {
+        labelKey: 'subscription.compare.rows.storage',
+        values: {
+          free: {
+            kind: 'text',
+            key: 'subscription.compare.storageMb',
+            params: { size: FREE_STORAGE_MB },
+          },
+          pro: {
+            kind: 'text',
+            key: 'subscription.compare.storageGb',
+            params: { size: PRO_STORAGE_GB },
+          },
+          enterprise: {
+            kind: 'text',
+            key: 'subscription.compare.storageGb',
+            params: { size: ENTERPRISE_STORAGE_GB },
+          },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.calendar',
+        values: {
+          free: { kind: 'bool', included: true },
+          pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.automations',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.roles',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: { kind: 'bool', included: false },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.support',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+    ],
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    questionKey: 'subscription.faq.changePlanQ',
+    answerKey: 'subscription.faq.changePlanA',
+  },
+  {
+    questionKey: 'subscription.faq.projectsQ',
+    answerKey: 'subscription.faq.projectsA',
+  },
+] as const;
+
+/** Página pública de planes y suscripción enlazada desde la landing. */
+@Component({
+  selector: 'app-subscription-page',
+  standalone: true,
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    LandingNavbarComponent,
+    LandingCtaFooterComponent,
+    SvgIconComponent,
+  ],
+  templateUrl: './subscription-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SubscriptionPageComponent implements OnInit {
+  protected readonly authService = inject(AuthService);
+
+  protected readonly billingCycle = signal<BillingCycle>('monthly');
+  protected readonly activeUserPlan = signal<'FREE' | 'PRO' | null>(null);
+
+  protected readonly plans = SUBSCRIPTION_PLANS;
+  protected readonly comparisonGroups = COMPARISON_GROUPS;
+  protected readonly faqItems = FAQ_ITEMS;
+  protected readonly annualDiscountParams = { discount: ANNUAL_DISCOUNT_PERCENT };
+
+  ngOnInit(): void {
+    if (this.authService.isAuthenticated()) {
+      void this.loadActivePlan();
+    }
+  }
+
+  protected setBillingCycle(cycle: BillingCycle): void {
+    this.billingCycle.set(cycle);
+  }
+
+  protected cycleButtonClasses(active: boolean): string {
+    const state = active
+      ? 'bg-surface-page dark:bg-ink-200 text-text-main shadow-2xs'
+      : 'text-text-muted hover:text-text-main';
+    return `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${state}`;
+  }
+
+  protected periodKeyFor(plan: PlanDefinition): string {
+    return this.billingCycle() === 'annual' ? plan.annualPeriodKey : plan.monthlyPeriodKey;
+  }
+
+  protected formatPlanPrice(monthlyPriceEur: number): string {
+    if (monthlyPriceEur <= 0) {
+      return this.formatEuro(0);
+    }
+    const effective =
+      this.billingCycle() === 'annual'
+        ? monthlyPriceEur * MONTHS_PER_YEAR * (1 - ANNUAL_DISCOUNT_PERCENT / 100)
+        : monthlyPriceEur;
+    return this.formatEuro(effective);
+  }
+
+  protected formatEquivalentMonthly(monthlyPriceEur: number): string {
+    const discountedMonthly = monthlyPriceEur * (1 - ANNUAL_DISCOUNT_PERCENT / 100);
+    return this.formatEuro(discountedMonthly);
+  }
+
+  private formatEuro(amount: number): string {
+    if (amount <= 0) {
+      return '0 €';
+    }
+    const rounded = Math.round(amount * 100) / 100;
+    const formatted = Number.isInteger(rounded)
+      ? String(rounded)
+      : rounded.toFixed(2).replace('.', ',');
+    return `${formatted} €`;
+  }
+
+  protected isCurrentPlan(planId: PlanId): boolean {
+    const active = this.activeUserPlan();
+    if (!active) {
+      return false;
+    }
+    if (planId === 'free') {
+      return active === 'FREE';
+    }
+    if (planId === 'pro') {
+      return active === 'PRO';
+    }
+    return false;
+  }
+
+  protected planActionRoute(): string {
+    return this.authService.isAuthenticated() ? '/settings' : '/login';
+  }
+
+  protected planQueryParams(): Record<string, string> | null {
+    return this.authService.isAuthenticated() ? null : { tab: 'register' };
+  }
+
+  private async loadActivePlan(): Promise<void> {
+    const plan = await this.authService.fetchPlan();
+    if (plan?.planType) {
+      this.activeUserPlan.set(plan.planType);
+    }
+  }
+}

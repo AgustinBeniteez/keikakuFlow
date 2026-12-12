@@ -825,14 +825,28 @@
             <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
               <li class="flex items-center gap-2">
                 <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
-                <span>{{ 'accountSettings.billing.projectsLimit' | translate }}</span>
+                <span>{{ 'accountSettings.billing.projectsLimit' | translate: freeProjectsParams }}</span>
               </li>
               <li class="flex items-center gap-2">
                 <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
-                <span>{{ 'accountSettings.billing.storageLimit' | translate: storageParams }}</span>
+                <span>{{ 'accountSettings.billing.membersLimit' | translate: freeMembersParams }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.storageLimit' | translate: freeStorageParams }}</span>
               </li>
             </ul>
           }
+
+          <div class="mt-6 pt-5 border-t border-border-subtle/60 flex items-center justify-end">
+            <a
+              routerLink="/subscription"
+              class="btn btn-primary btn-sm h-9 px-5 rounded-full! gap-1.5 shadow-xs active:scale-[0.99]"
+            >
+              <span>{{ 'accountSettings.billing.viewPlans' | translate }}</span>
+              <kf-icon name="icon-arrow-up-right" class="w-4 h-4" />
+            </a>
+          </div>
         </section>
       }
     </div>

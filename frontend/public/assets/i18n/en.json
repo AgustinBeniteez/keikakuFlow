@@ -154,8 +154,10 @@
       "proDesc": "Includes upgraded projects with advanced capabilities and priority support.",
       "statusLabel": "Status",
       "cardLabel": "Card ending in",
-      "projectsLimit": "Unlimited personal projects",
-      "storageLimit": "Up to {{maxMb}} MB per avatar and standard attachments"
+      "projectsLimit": "Up to {{count}} personal projects",
+      "membersLimit": "Up to {{count}} members per project",
+      "storageLimit": "{{size}} MB cloud storage",
+      "viewPlans": "View plans"
     },
     "logout": "Log out"
   },
@@ -273,6 +275,7 @@
       "features": "Features",
       "howItWorks": "How it works",
       "preview": "Preview",
+      "subscription": "Subscription",
       "login": "Log in",
       "register": "Sign up",
       "menuOpen": "Open menu",
@@ -370,6 +373,103 @@
     },
     "footer": {
       "copyright": "© 2026 KeikakuFlow. Less chaos. More flow."
+    }
+  },
+  "subscription": {
+    "hero": {
+      "title": "Subscription Plans",
+      "subtitle": "Start free. Grow at your own pace. Organize projects, boards, and your team in one workspace."
+    },
+    "billing": {
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "discountBadge": "-{{discount}}%",
+      "perMonth": "per month",
+      "perYear": "per year",
+      "perSeatMonth": "per person / month",
+      "perSeatYear": "per person / year",
+      "equivalentMonthly": "Equivalent to {{price}} / mo"
+    },
+    "plans": {
+      "currentBadge": "Your current plan",
+      "free": {
+        "eyebrow": "TO GET STARTED",
+        "name": "Free",
+        "tagline": "Your ideas, in one place.",
+        "cta": "Start for free",
+        "note": "No credit card required",
+        "features": {
+          "projects": "{{count}} personal projects",
+          "members": "Up to {{count}} members per project",
+          "boards": "Notes, whiteboards, and Kanban boards",
+          "storage": "{{size}} MB storage"
+        }
+      },
+      "pro": {
+        "eyebrow": "RECOMMENDED",
+        "name": "Pro",
+        "tagline": "More freedom to create together.",
+        "cta": "Choose Pro",
+        "note": "Cancel anytime",
+        "features": {
+          "includesFree": "Everything in Free",
+          "unlimited": "Unlimited projects and members",
+          "automation": "Automations",
+          "storage": "{{size}} GB storage"
+        }
+      },
+      "enterprise": {
+        "eyebrow": "FOR ORGANIZATIONS",
+        "name": "Enterprise",
+        "tagline": "Your entire organization, connected.",
+        "cta": "Choose Enterprise",
+        "note": "Minimum {{minSeats}} seats",
+        "features": {
+          "includesPro": "Everything in Pro",
+          "spaces": "Multi-team spaces",
+          "roles": "Advanced roles and permissions",
+          "storage": "{{size}} GB storage"
+        }
+      }
+    },
+    "compare": {
+      "eyebrow": "COMPARISON",
+      "title": "Choose your plan",
+      "subtitle": "Compare every capability at a glance and pick the pace that fits your team.",
+      "featureHeader": "Features",
+      "unlimited": "Unlimited",
+      "upToMembers": "Up to {{count}}",
+      "storageMb": "{{size}} MB",
+      "storageGb": "{{size}} GB",
+      "groups": {
+        "workspace": "Workspace & projects",
+        "control": "Productivity & control"
+      },
+      "rows": {
+        "projects": "Personal projects",
+        "members": "Members per project",
+        "boards": "Notes, whiteboards, and Kanban boards",
+        "multiTeam": "Multi-team spaces",
+        "storage": "Cloud storage",
+        "calendar": "Calendar",
+        "automations": "Automations",
+        "roles": "Advanced roles and permissions",
+        "support": "Priority support"
+      }
+    },
+    "trust": {
+      "noLockIn": "No lock-in",
+      "noLockInDesc": "Upgrade, downgrade, or cancel whenever you need.",
+      "securePayment": "Secure checkout · Risk-free trial",
+      "securePaymentDesc": "Start without a card and scale as your team grows.",
+      "support": "Questions? Reach out to us",
+      "supportAction": "Go to my workspace"
+    },
+    "faq": {
+      "changePlanQ": "Can I switch plans?",
+      "changePlanA": "Yes, you can upgrade or adjust your subscription at any time without losing your work.",
+      "projectsQ": "What happens to my projects?",
+      "projectsA": "Your projects, notes, and boards always stay with you whenever you change plans."
     }
   }
 }

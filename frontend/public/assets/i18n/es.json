@@ -154,8 +154,10 @@
       "proDesc": "Incluye proyectos mejorados con capacidades avanzadas y soporte prioritario.",
       "statusLabel": "Estado",
       "cardLabel": "Tarjeta terminada en",
-      "projectsLimit": "Proyectos ilimitados personales",
-      "storageLimit": "Hasta {{maxMb}} MB por avatar y archivos adjuntos estándar"
+      "projectsLimit": "Hasta {{count}} proyectos personales",
+      "membersLimit": "Hasta {{count}} miembros por proyecto",
+      "storageLimit": "{{size}} MB de almacenamiento en la nube",
+      "viewPlans": "Ver planes"
     },
     "logout": "Cerrar sesión"
   },
@@ -273,6 +275,7 @@
       "features": "Funciones",
       "howItWorks": "Cómo funciona",
       "preview": "Vista previa",
+      "subscription": "Suscripción",
       "login": "Iniciar sesión",
       "register": "Registrarse",
       "menuOpen": "Abrir menú",
@@ -370,6 +373,103 @@
     },
     "footer": {
       "copyright": "© 2026 KeikakuFlow. Menos caos. Más flow."
+    }
+  },
+  "subscription": {
+    "hero": {
+      "title": "Planes de Suscripción",
+      "subtitle": "Empieza gratis. Crece a tu ritmo. Organiza tus proyectos, tableros y equipo desde un solo lugar."
+    },
+    "billing": {
+      "monthly": "Mensual",
+      "annual": "Anual",
+      "discountBadge": "-{{discount}}%",
+      "perMonth": "por mes",
+      "perYear": "por año",
+      "perSeatMonth": "por persona / mes",
+      "perSeatYear": "por persona / año",
+      "equivalentMonthly": "Equivalente a {{price}} / mes"
+    },
+    "plans": {
+      "currentBadge": "Tu plan actual",
+      "free": {
+        "eyebrow": "PARA EMPEZAR",
+        "name": "Gratis",
+        "tagline": "Tus ideas, en un solo lugar.",
+        "cta": "Empezar gratis",
+        "note": "Sin tarjeta de crédito",
+        "features": {
+          "projects": "{{count}} proyectos personales",
+          "members": "Hasta {{count}} miembros por proyecto",
+          "boards": "Notas, pizarras y tableros Kanban",
+          "storage": "{{size}} MB de almacenamiento"
+        }
+      },
+      "pro": {
+        "eyebrow": "RECOMENDADO",
+        "name": "Pro",
+        "tagline": "Más libertad para crear en equipo.",
+        "cta": "Elegir Pro",
+        "note": "Cancela cuando quieras",
+        "features": {
+          "includesFree": "Todo lo de Gratis",
+          "unlimited": "Proyectos y miembros ilimitados",
+          "automation": "Automatizaciones",
+          "storage": "{{size}} GB de almacenamiento"
+        }
+      },
+      "enterprise": {
+        "eyebrow": "PARA ORGANIZACIONES",
+        "name": "Empresa",
+        "tagline": "Toda tu organización, conectada.",
+        "cta": "Elegir Empresa",
+        "note": "Mínimo {{minSeats}} personas",
+        "features": {
+          "includesPro": "Todo lo de Pro",
+          "spaces": "Espacios para varios equipos",
+          "roles": "Roles y permisos avanzados",
+          "storage": "{{size}} GB de almacenamiento"
+        }
+      }
+    },
+    "compare": {
+      "eyebrow": "COMPARATIVA",
+      "title": "Elige tu plan",
+      "subtitle": "Compara cada capacidad de un vistazo y escoge el ritmo que mejor encaja contigo.",
+      "featureHeader": "Características",
+      "unlimited": "Ilimitados",
+      "upToMembers": "Hasta {{count}}",
+      "storageMb": "{{size}} MB",
+      "storageGb": "{{size}} GB",
+      "groups": {
+        "workspace": "Espacio y proyectos",
+        "control": "Productividad y control"
+      },
+      "rows": {
+        "projects": "Proyectos personales",
+        "members": "Miembros por proyecto",
+        "boards": "Notas, pizarras y tableros Kanban",
+        "multiTeam": "Espacios para varios equipos",
+        "storage": "Almacenamiento en la nube",
+        "calendar": "Calendario",
+        "automations": "Automatizaciones",
+        "roles": "Roles y permisos avanzados",
+        "support": "Soporte prioritario"
+      }
+    },
+    "trust": {
+      "noLockIn": "Sin permanencia",
+      "noLockInDesc": "Cambia o cancela tu plan cuando lo necesites.",
+      "securePayment": "Pago seguro · Prueba sin riesgo",
+      "securePaymentDesc": "Empieza sin tarjeta y escala cuando tu equipo crezca.",
+      "support": "¿Tienes dudas? Habla con nosotros",
+      "supportAction": "Ir a mi espacio"
+    },
+    "faq": {
+      "changePlanQ": "¿Puedo cambiar de plan?",
+      "changePlanA": "Sí, puedes mejorar o ajustar tu suscripción en cualquier momento sin perder tus datos.",
+      "projectsQ": "¿Qué pasa con mis proyectos?",
+      "projectsA": "Tus proyectos, notas y tableros siguen contigo siempre que cambies de plan."
     }
   }
 }

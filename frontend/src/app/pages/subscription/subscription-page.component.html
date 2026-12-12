@@ -1,0 +1,313 @@
+<div id="top" class="min-h-screen bg-surface-page text-text-main transition-colors duration-200">
+  <kf-landing-navbar />
+
+  <main>
+    <!-- Header / Hero de suscripción -->
+    <section
+      class="relative overflow-hidden border-b border-border-subtle/50 pt-10 pb-10 sm:pt-12 sm:pb-12"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 -top-28 mx-auto h-64 max-w-4xl rounded-full bg-brand-300/15 dark:bg-brand-300/20 blur-3xl"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-40 w-96 rounded-full bg-accent/15 dark:bg-accent/10 blur-3xl"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 text-center">
+        <h1
+          class="font-serif italic font-normal text-4xl sm:text-6xl leading-[1.06] tracking-tight text-text-main mb-3 sm:mb-4"
+        >
+          {{ 'subscription.hero.title' | translate }}
+        </h1>
+
+        <p class="mx-auto max-w-xl text-sm sm:text-base leading-relaxed text-text-muted">
+          {{ 'subscription.hero.subtitle' | translate }}
+        </p>
+      </div>
+    </section>
+
+    <!-- Selector Mensual / Anual + Tarjetas de planes -->
+    <section id="plans" class="py-12 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-center mb-10 sm:mb-12">
+          <div
+            class="inline-flex items-center rounded-full border border-border-subtle/80 bg-surface-subtle/80 dark:bg-surface-card p-1"
+            role="group"
+            [attr.aria-label]="'subscription.hero.title' | translate"
+          >
+            <button
+              type="button"
+              (click)="setBillingCycle('monthly')"
+              [class]="cycleButtonClasses(billingCycle() === 'monthly')"
+              [attr.aria-pressed]="billingCycle() === 'monthly'"
+            >
+              <span>{{ 'subscription.billing.monthly' | translate }}</span>
+            </button>
+            <button
+              type="button"
+              (click)="setBillingCycle('annual')"
+              [class]="cycleButtonClasses(billingCycle() === 'annual')"
+              [attr.aria-pressed]="billingCycle() === 'annual'"
+            >
+              <span>{{ 'subscription.billing.annual' | translate }}</span>
+              <span
+                class="rounded-full bg-brand-50 dark:bg-brand-300/20 px-2 py-0.5 text-[10px] font-bold text-brand-link"
+              >
+                {{ 'subscription.billing.discountBadge' | translate: annualDiscountParams }}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          @for (plan of plans; track plan.id) {
+            <article
+              [class]="
+                plan.highlighted
+                  ? 'relative rounded-2xl border-2 border-brand-300 dark:border-brand-200 bg-surface-card p-6 sm:p-7 flex flex-col justify-between shadow-lg shadow-brand-300/10'
+                  : 'relative rounded-2xl border border-border-subtle/80 bg-surface-card p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-brand-300/45'
+              "
+            >
+              @if (plan.highlighted) {
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-2xl bg-linear-to-b from-brand-300/12 to-transparent"
+                ></div>
+              }
+
+              <div class="relative">
+                <p
+                  [class]="
+                    plan.highlighted
+                      ? 'text-[10px] font-bold uppercase tracking-[0.18em] text-brand-link mb-2'
+                      : 'text-[10px] font-semibold uppercase tracking-[0.18em] text-text-muted mb-2'
+                  "
+                >
+                  {{ plan.eyebrowKey | translate }}
+                </p>
+
+                <div class="flex items-center gap-2 mb-1.5">
+                  <h2 class="text-xl sm:text-2xl font-bold text-text-main">
+                    {{ plan.nameKey | translate }}
+                  </h2>
+                  @if (plan.highlighted) {
+                    <kf-icon name="icon-premium" class="w-4 h-4 text-brand-link" />
+                  }
+                </div>
+
+                <p class="text-xs sm:text-sm text-text-muted mb-6">
+                  {{ plan.taglineKey | translate }}
+                </p>
+
+                <div class="mb-6">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-main">
+                      {{ formatPlanPrice(plan.monthlyPriceEur) }}
+                    </span>
+                    <span class="text-xs text-text-muted">
+                      {{ periodKeyFor(plan) | translate }}
+                    </span>
+                  </div>
+                  @if (billingCycle() === 'annual' && plan.monthlyPriceEur > 0) {
+                    <p class="mt-1 text-[11px] font-medium text-brand-link">
+                      {{
+                        'subscription.billing.equivalentMonthly'
+                          | translate: { price: formatEquivalentMonthly(plan.monthlyPriceEur) }
+                      }}
+                    </p>
+                  }
+                </div>
+
+                @if (isCurrentPlan(plan.id)) {
+                  <button
+                    type="button"
+                    disabled
+                    class="btn w-full rounded-full! border border-border-subtle bg-surface-subtle/80 dark:bg-surface-elevated text-text-muted cursor-default mb-6"
+                  >
+                    {{ 'subscription.plans.currentBadge' | translate }}
+                  </button>
+                } @else {
+                  <a
+                    [routerLink]="planActionRoute()"
+                    [queryParams]="planQueryParams()"
+                    [class]="
+                      plan.highlighted
+                        ? 'btn btn-primary w-full rounded-full! mb-6 shadow-xs active:scale-[0.99]'
+                        : 'btn btn-ghost w-full rounded-full! border border-border-subtle bg-surface-subtle/60 dark:bg-surface-elevated/70 font-semibold text-text-main hover:border-brand-300/60 hover:bg-brand-50/50 dark:hover:bg-brand-300/15 mb-6'
+                    "
+                  >
+                    {{ plan.ctaKey | translate }}
+                  </a>
+                }
+
+                <ul class="space-y-3 border-t border-border-subtle/60 pt-5 text-xs sm:text-sm text-text-main">
+                  @for (feat of plan.features; track feat.labelKey) {
+                    <li class="flex items-start gap-2.5">
+                      <kf-icon name="icon-check" class="w-4 h-4 text-brand-link shrink-0 mt-0.5" />
+                      <span>{{ feat.labelKey | translate: feat.params }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <p class="relative mt-6 pt-4 border-t border-border-subtle/40 text-[11px] text-text-muted">
+                {{ plan.noteKey | translate: plan.noteParams }}
+              </p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla comparativa "Elige tu plan" -->
+    <section
+      id="compare"
+      class="border-y border-brand-300/20 bg-surface-elevated/35 dark:bg-surface-deep/30 py-14 sm:py-20 scroll-mt-20"
+    >
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-text-muted mb-3">
+            {{ 'subscription.compare.eyebrow' | translate }}
+          </p>
+          <h2 class="font-serif italic font-normal text-3xl sm:text-5xl text-text-main mb-3">
+            {{ 'subscription.compare.title' | translate }}
+          </h2>
+          <p class="text-xs sm:text-sm text-text-muted">
+            {{ 'subscription.compare.subtitle' | translate }}
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-border-subtle/80 bg-surface-card overflow-x-auto shadow-xs">
+          <table class="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-border-subtle/70">
+                <th class="py-5 px-5 sm:px-6 font-semibold text-text-muted w-[40%]">
+                  {{ 'subscription.compare.featureHeader' | translate }}
+                </th>
+                @for (plan of plans; track plan.id) {
+                  <th
+                    [class]="
+                      plan.highlighted
+                        ? 'py-5 px-4 text-center font-bold text-text-main bg-brand-50/70 dark:bg-brand-300/12 w-[20%]'
+                        : 'py-5 px-4 text-center font-bold text-text-main w-[20%]'
+                    "
+                  >
+                    <div class="flex flex-col items-center gap-1">
+                      @if (plan.highlighted) {
+                        <span
+                          class="rounded-full bg-brand-300 text-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider"
+                        >
+                          {{ plan.eyebrowKey | translate }}
+                        </span>
+                      }
+                      <span>{{ plan.nameKey | translate }}</span>
+                    </div>
+                  </th>
+                }
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (group of comparisonGroups; track group.titleKey) {
+                <tr class="bg-surface-subtle/60 dark:bg-surface-elevated/40 border-y border-border-subtle/60">
+                  <td
+                    colspan="4"
+                    class="py-3 px-5 sm:px-6 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-link"
+                  >
+                    {{ group.titleKey | translate }}
+                  </td>
+                </tr>
+
+                @for (row of group.rows; track row.labelKey) {
+                  <tr class="border-b border-border-subtle/40 last:border-b-0">
+                    <td class="py-3.5 px-5 sm:px-6 font-medium text-text-main">
+                      {{ row.labelKey | translate }}
+                    </td>
+
+                    @for (plan of plans; track plan.id) {
+                      @let cell = row.values[plan.id];
+                      <td
+                        [class]="
+                          plan.highlighted
+                            ? 'py-3.5 px-4 text-center bg-brand-50/45 dark:bg-brand-300/8'
+                            : 'py-3.5 px-4 text-center'
+                        "
+                      >
+                        @if (cell.kind === 'bool') {
+                          @if (cell.included) {
+                            <span class="inline-flex items-center justify-center text-brand-link">
+                              <kf-icon name="icon-check" class="w-4 h-4" />
+                            </span>
+                          } @else {
+                            <span class="inline-flex items-center justify-center text-text-muted/45">
+                              <kf-icon name="icon-x" class="w-4 h-4" />
+                            </span>
+                          }
+                        } @else if (cell.kind === 'number') {
+                          <span class="font-semibold text-text-main">
+                            {{ cell.value }}
+                          </span>
+                        } @else {
+                          <span class="font-semibold text-text-main">
+                            {{ cell.key | translate: cell.params }}
+                          </span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de confianza y preguntas frecuentes -->
+    <section class="py-14 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 space-y-10">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-6 rounded-2xl border border-border-subtle/70 bg-surface-card p-6 text-xs sm:text-sm"
+        >
+          <div>
+            <p class="font-bold text-text-main mb-1">{{ 'subscription.trust.noLockIn' | translate }}</p>
+            <p class="text-text-muted">{{ 'subscription.trust.noLockInDesc' | translate }}</p>
+          </div>
+          <div>
+            <p class="font-bold text-text-main mb-1">{{ 'subscription.trust.securePayment' | translate }}</p>
+            <p class="text-text-muted">{{ 'subscription.trust.securePaymentDesc' | translate }}</p>
+          </div>
+          <div class="sm:text-right flex flex-col justify-between gap-2">
+            <p class="font-semibold text-text-main">{{ 'subscription.trust.support' | translate }}</p>
+            <div>
+              <a
+                [routerLink]="planActionRoute()"
+                [queryParams]="planQueryParams()"
+                class="text-brand-link font-semibold hover:underline"
+              >
+                {{ 'subscription.trust.supportAction' | translate }} →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @for (item of faqItems; track item.questionKey) {
+            <div class="rounded-2xl border border-border-subtle/60 bg-surface-card/70 p-6">
+              <h3 class="text-sm sm:text-base font-bold text-text-main mb-1.5">
+                {{ item.questionKey | translate }}
+              </h3>
+              <p class="text-xs sm:text-sm leading-relaxed text-text-muted">
+                {{ item.answerKey | translate }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <kf-landing-cta-footer />
+</div>

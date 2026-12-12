@@ -14,6 +14,13 @@ export const routes: Routes = [
       import('./pages/login/login.component').then((m) => m.LoginComponent),
   },
   {
+    path: 'subscription',
+    loadComponent: () =>
+      import('./pages/subscription/subscription-page.component').then(
+        (m) => m.SubscriptionPageComponent,
+      ),
+  },
+  {
     path: 'app',
     canActivate: [authGuard],
     loadComponent: () =>
