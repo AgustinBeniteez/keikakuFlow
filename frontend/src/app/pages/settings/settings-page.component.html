@@ -159,7 +159,7 @@
         class="select w-full h-10 rounded-full border border-border-subtle bg-surface-card px-4 text-xs font-medium text-text-main focus:border-secondary focus:outline-none"
       >
         @for (item of navItems; track item.id) {
-          <option [value]="item.id">{{ item.labelKey | translate }}</option>
+          <option [value]="item.id" [selected]="item.id === activeNav()">{{ item.labelKey | translate }}</option>
         }
       </select>
     </div>
@@ -365,7 +365,9 @@
                   class="select w-full h-10 rounded-full border border-border-subtle bg-surface-page dark:bg-surface-deep px-4 text-xs sm:text-sm text-text-main focus:border-secondary focus:outline-none"
                 >
                   @for (lang of languageService.languages; track lang.code) {
-                    <option [value]="lang.code">{{ lang.label }}</option>
+                    <option [value]="lang.code" [selected]="lang.code === languageService.currentLang()">
+                      {{ lang.label }}
+                    </option>
                   }
                 </select>
                 <p class="mt-1 text-[11px] text-text-muted">
