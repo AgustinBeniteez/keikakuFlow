@@ -4,27 +4,34 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../shared/auth/auth.service';
 import { FloatingBgComponent } from '../../shared/components/floating-bg/floating-bg.component';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
+import {
+  FieldFeedback,
+  FieldStatus,
+  PasswordInputComponent,
+  evaluateNewPassword,
+} from '../../shared/components/password-input/password-input.component';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
 
 type AuthTab = 'login' | 'register';
-type FieldStatus = 'default' | 'success' | 'warning' | 'error';
-
-interface FieldFeedback {
-  status: FieldStatus;
-  messageKey: string;
-  params?: Record<string, string | number | undefined>;
-}
+type LoginFieldFeedback = FieldFeedback & { messageKey: string };
 
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 50;
-const PASSWORD_MIN_LENGTH = 8;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, LogoComponent, SvgIconComponent, ThemeToggleComponent, FloatingBgComponent],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    LogoComponent,
+    PasswordInputComponent,
+    SvgIconComponent,
+    ThemeToggleComponent,
+    FloatingBgComponent,
+  ],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,7 +60,7 @@ export class LoginComponent implements OnInit {
   protected readonly serverErrorKey = signal<string | null>(null);
   protected readonly serverErrorText = signal<string | null>(null);
 
-  protected readonly usernameOrEmailFeedback = computed<FieldFeedback>(() => {
+  protected readonly usernameOrEmailFeedback = computed<LoginFieldFeedback>(() => {
     const value = this.usernameOrEmail().trim();
     const show = this.touchedUsernameOrEmail() || this.submitted();
     if (!show) {
@@ -65,7 +72,7 @@ export class LoginComponent implements OnInit {
     return { status: 'success', messageKey: 'auth.validation.usernameOrEmailValid' };
   });
 
-  protected readonly usernameFeedback = computed<FieldFeedback>(() => {
+  protected readonly usernameFeedback = computed<LoginFieldFeedback>(() => {
     const value = this.username().trim();
     const show = this.touchedUsername() || this.submitted();
     if (!show) {
@@ -95,7 +102,7 @@ export class LoginComponent implements OnInit {
     return { status: 'success', messageKey: 'auth.validation.usernameValid' };
   });
 
-  protected readonly emailFeedback = computed<FieldFeedback>(() => {
+  protected readonly emailFeedback = computed<LoginFieldFeedback>(() => {
     const value = this.email().trim();
     const show = this.touchedEmail() || this.submitted();
     if (!show) {
@@ -110,34 +117,18 @@ export class LoginComponent implements OnInit {
   protected readonly passwordFeedback = computed<FieldFeedback>(() => {
     const value = this.password();
     const show = this.touchedPassword() || this.submitted();
-    const isRegister = this.activeTab() === 'register';
+
+    if (this.activeTab() === 'register') {
+      return evaluateNewPassword(value, show);
+    }
 
     if (!show) {
-      return {
-        status: 'default',
-        messageKey: isRegister ? 'auth.hints.registerPassword' : 'auth.hints.loginPassword',
-        params: isRegister ? { min: PASSWORD_MIN_LENGTH } : undefined,
-      };
+      return { status: 'default', messageKey: 'auth.hints.loginPassword' };
     }
-
-    if (!isRegister) {
-      if (!value) {
-        return { status: 'error', messageKey: 'auth.errors.passwordRequired' };
-      }
-      return { status: 'success', messageKey: 'auth.validation.loginPasswordValid' };
+    if (!value) {
+      return { status: 'error', messageKey: 'auth.errors.passwordRequired' };
     }
-
-    if (value.length < PASSWORD_MIN_LENGTH) {
-      return {
-        status: 'error',
-        messageKey: 'auth.errors.passwordMinLength',
-        params: { min: PASSWORD_MIN_LENGTH },
-      };
-    }
-    if (!/\d/.test(value) || !/[A-Za-z]/.test(value)) {
-      return { status: 'warning', messageKey: 'auth.validation.passwordWeakWarning' };
-    }
-    return { status: 'success', messageKey: 'auth.validation.passwordStrong' };
+    return { status: 'success', messageKey: 'auth.validation.loginPasswordValid' };
   });
 
   ngOnInit(): void {
@@ -157,11 +148,13 @@ export class LoginComponent implements OnInit {
     this.clearServerErrors();
   }
 
-  protected togglePasswordVisibility(): void {
-    this.showPassword.update((visible) => !visible);
+  protected onPasswordChange(value: string): void {
+    this.clearServerErrors();
+    this.password.set(value);
+    this.touchedPassword.set(true);
   }
 
-  protected onInput(target: 'usernameOrEmail' | 'username' | 'email' | 'password', event: Event): void {
+  protected onInput(target: 'usernameOrEmail' | 'username' | 'email', event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.clearServerErrors();
     if (target === 'usernameOrEmail') {
@@ -175,10 +168,6 @@ export class LoginComponent implements OnInit {
     if (target === 'email') {
       this.email.set(value);
       this.touchedEmail.set(true);
-    }
-    if (target === 'password') {
-      this.password.set(value);
-      this.touchedPassword.set(true);
     }
   }
 

@@ -116,36 +116,19 @@
         </div>
       }
 
-      @let passwordFb = passwordFeedback();
-      <div>
-        <div [class]="inputClasses(passwordFb.status)">
-          <kf-icon name="icon-lock" class="w-4 h-4 text-text-muted shrink-0" />
-          <input id="kf-auth-password" [type]="showPassword() ? 'text' : 'password'" name="password"
-            [value]="password()"
-            (input)="onInput('password', $event)"
-            (blur)="onBlur('password')"
-            [attr.aria-invalid]="passwordFb.status === 'error'"
-            [attr.aria-label]="'auth.fields.password' | translate"
-            [autocomplete]="activeTab() === 'login' ? 'current-password' : 'new-password'"
-            [placeholder]="'auth.fields.passwordPlaceholder' | translate" />
-          @if (passwordFb.status === 'success') {
-            <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
-          } @else if (passwordFb.status === 'warning') {
-            <kf-icon name="icon-help-circle" class="w-4 h-4 text-warning shrink-0" />
-          } @else if (passwordFb.status === 'error') {
-            <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
-          }
-          <button type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="
-              (showPassword() ? 'auth.actions.hidePassword' : 'auth.actions.showPassword')
-                | translate
-            " class="btn btn-ghost btn-xs btn-circle text-text-muted hover:text-base-content shrink-0">
-            <kf-icon [name]="showPassword() ? 'icon-eye-off' : 'icon-eye'" class="w-4 h-4" />
-          </button>
-        </div>
-        <p [class]="hintClasses(passwordFb.status)">
-          {{ passwordFb.messageKey | translate: passwordFb.params }}
-        </p>
-      </div>
+      <kf-password-input
+        inputId="kf-auth-password"
+        name="password"
+        size="lg"
+        [value]="password()"
+        (valueChange)="onPasswordChange($event)"
+        (blurred)="onBlur('password')"
+        [(showPassword)]="showPassword"
+        [feedback]="passwordFeedback()"
+        [ariaLabel]="'auth.fields.password' | translate"
+        [autocomplete]="activeTab() === 'login' ? 'current-password' : 'new-password'"
+        [placeholder]="'auth.fields.passwordPlaceholder' | translate"
+      />
 
       <button type="submit" [disabled]="isSubmitting()"
         class="btn btn-primary w-full h-12 mt-2 rounded-full! text-sm font-semibold active:scale-[0.99]">

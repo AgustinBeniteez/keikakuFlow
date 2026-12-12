@@ -8,6 +8,13 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import {
+  FieldFeedback,
+  PASSWORD_MIN_LENGTH,
+  PasswordInputComponent,
+  evaluateConfirmPassword,
+  evaluateNewPassword,
+} from '../../shared/components/password-input/password-input.component';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import {
   AccountNotificationPrivacyPrefs,
@@ -53,14 +60,13 @@ const DEFAULT_PREFS: AccountNotificationPrivacyPrefs = {
 
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 50;
-const PASSWORD_MIN_LENGTH = 8;
 const AVATAR_MAX_MB = 5;
 
 /** Pantalla de ajustes de usuario conectada al backend Spring Boot. */
 @Component({
   selector: 'app-settings-page',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, SvgIconComponent],
+  imports: [RouterLink, TranslatePipe, PasswordInputComponent, SvgIconComponent],
   templateUrl: './settings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -128,10 +134,43 @@ export class SettingsPageComponent implements OnInit {
 
   protected readonly currentPassword = signal('');
   protected readonly newPassword = signal('');
+  protected readonly confirmPassword = signal('');
+  protected readonly touchedCurrentPassword = signal(false);
+  protected readonly touchedNewPassword = signal(false);
+  protected readonly touchedConfirmPassword = signal(false);
+  protected readonly passwordSubmitted = signal(false);
   protected readonly isChangingPassword = signal(false);
   protected readonly passwordSavedFeedback = signal(false);
   protected readonly passwordErrorKey = signal<string | null>(null);
   protected readonly passwordErrorText = signal<string | null>(null);
+
+  protected readonly currentPasswordFeedback = computed<FieldFeedback>(() => {
+    const show = this.touchedCurrentPassword() || this.passwordSubmitted();
+    if (show && !this.currentPassword()) {
+      return { status: 'error', messageKey: 'auth.errors.passwordRequired' };
+    }
+    return { status: 'default', messageKey: null };
+  });
+
+  protected readonly newPasswordFeedback = computed<FieldFeedback>(() =>
+    evaluateNewPassword(this.newPassword(), this.touchedNewPassword() || this.passwordSubmitted()),
+  );
+
+  protected readonly confirmPasswordFeedback = computed<FieldFeedback>(() =>
+    evaluateConfirmPassword(
+      this.confirmPassword(),
+      this.newPassword(),
+      this.touchedConfirmPassword() || this.passwordSubmitted(),
+    ),
+  );
+
+  protected readonly canSubmitPassword = computed(
+    () =>
+      !this.isChangingPassword() &&
+      Boolean(this.currentPassword()) &&
+      this.newPassword().length >= PASSWORD_MIN_LENGTH &&
+      this.confirmPassword() === this.newPassword(),
+  );
 
   protected readonly editingShortcuts = signal(false);
   protected readonly recordingAction = signal<ShortcutAction | null>(null);
@@ -315,18 +354,28 @@ export class SettingsPageComponent implements OnInit {
     this.accountErrorText.set(null);
   }
 
-  protected onCurrentPasswordInput(event: Event): void {
-    this.currentPassword.set((event.target as HTMLInputElement).value);
-    this.passwordSavedFeedback.set(false);
-    this.passwordErrorKey.set(null);
-    this.passwordErrorText.set(null);
+  protected onCurrentPasswordChange(value: string): void {
+    this.currentPassword.set(value);
+    this.touchedCurrentPassword.set(true);
+    this.clearPasswordFeedback();
   }
 
-  protected onNewPasswordInput(event: Event): void {
-    this.newPassword.set((event.target as HTMLInputElement).value);
-    this.passwordSavedFeedback.set(false);
-    this.passwordErrorKey.set(null);
-    this.passwordErrorText.set(null);
+  protected onNewPasswordChange(value: string): void {
+    this.newPassword.set(value);
+    this.touchedNewPassword.set(true);
+    this.clearPasswordFeedback();
+  }
+
+  protected onConfirmPasswordChange(value: string): void {
+    this.confirmPassword.set(value);
+    this.touchedConfirmPassword.set(true);
+    this.clearPasswordFeedback();
+  }
+
+  protected onPasswordFieldBlur(field: 'current' | 'new' | 'confirm'): void {
+    if (field === 'current') this.touchedCurrentPassword.set(true);
+    if (field === 'new') this.touchedNewPassword.set(true);
+    if (field === 'confirm') this.touchedConfirmPassword.set(true);
   }
 
   protected async saveProfileChanges(): Promise<void> {
@@ -424,12 +473,14 @@ export class SettingsPageComponent implements OnInit {
     const currentPass = this.currentPassword();
     const nextPass = this.newPassword();
 
-    this.passwordSavedFeedback.set(false);
-    this.passwordErrorKey.set(null);
-    this.passwordErrorText.set(null);
+    this.passwordSubmitted.set(true);
+    this.clearPasswordFeedback();
 
-    if (nextPass.length < PASSWORD_MIN_LENGTH) {
-      this.passwordErrorKey.set('accountSettings.account.passwordMinError');
+    if (
+      !currentPass ||
+      this.newPasswordFeedback().status === 'error' ||
+      this.confirmPasswordFeedback().status === 'error'
+    ) {
       return;
     }
 
@@ -438,6 +489,11 @@ export class SettingsPageComponent implements OnInit {
       await this.authService.changePassword(currentPass, nextPass);
       this.currentPassword.set('');
       this.newPassword.set('');
+      this.confirmPassword.set('');
+      this.touchedCurrentPassword.set(false);
+      this.touchedNewPassword.set(false);
+      this.touchedConfirmPassword.set(false);
+      this.passwordSubmitted.set(false);
       this.passwordSavedFeedback.set(true);
     } catch (error) {
       const serverMsg = this.authService.extractErrorMessage(error);
@@ -610,6 +666,12 @@ export class SettingsPageComponent implements OnInit {
     this.savedFeedback.set(false);
     this.profileErrorKey.set(null);
     this.profileErrorText.set(null);
+  }
+
+  private clearPasswordFeedback(): void {
+    this.passwordSavedFeedback.set(false);
+    this.passwordErrorKey.set(null);
+    this.passwordErrorText.set(null);
   }
 
   private readInitialDisplayName(): string {
