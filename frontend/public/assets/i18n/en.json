@@ -148,15 +148,19 @@
     "billing": {
       "planBadge": "Personal Plan",
       "planTitle": "KeikakuFlow Free",
-      "planDesc": "Great for organizing personal projects, notes, and boards.",
+      "planDesc": "Free account for your first personal projects.",
       "proBadge": "Active Subscription",
       "proTitle": "KeikakuFlow Pro",
-      "proDesc": "Includes upgraded projects with advanced capabilities and priority support.",
+      "proDesc": "Includes personal account perks plus an assignable Project Boost.",
       "statusLabel": "Status",
       "cardLabel": "Card ending in",
       "projectsLimit": "Up to {{count}} personal projects",
-      "membersLimit": "Up to {{count}} members per project",
-      "storageLimit": "{{size}} MB cloud storage",
+      "attachmentsLimit": "Personal attachments and avatar up to {{maxMb}} MB",
+      "membersLimit": "Up to {{count}} members per Free project",
+      "storageLimit": "{{size}} MB storage per Free project",
+      "proUnlimitedProjects": "Unlimited personal projects",
+      "proAttachmentsLimit": "Personal attachments and avatar up to {{maxMb}} MB",
+      "proBoostLimit": "{{count}} assignable Project Boost: {{size}} GB storage, unlimited members, and automations",
       "viewPlans": "View plans"
     },
     "logout": "Log out"
@@ -378,7 +382,7 @@
   "subscription": {
     "hero": {
       "title": "Subscription Plans",
-      "subtitle": "Start free. Grow at your own pace. Organize projects, boards, and your team in one workspace."
+      "subtitle": "Perks for your personal account and Project Boosts to expand storage and capabilities for each workspace."
     },
     "billing": {
       "monthly": "Monthly",
@@ -393,83 +397,88 @@
     "plans": {
       "currentBadge": "Your current plan",
       "free": {
-        "eyebrow": "TO GET STARTED",
+        "eyebrow": "FREE ACCOUNT",
         "name": "Free",
-        "tagline": "Your ideas, in one place.",
+        "tagline": "To get started with personal projects.",
         "cta": "Start for free",
         "note": "No credit card required",
         "features": {
-          "projects": "{{count}} personal projects",
-          "members": "Up to {{count}} members per project",
-          "boards": "Notes, whiteboards, and Kanban boards",
-          "storage": "{{size}} MB storage"
+          "projects": "Account: up to {{count}} personal projects",
+          "attachments": "Account: attachments up to {{maxMb}} MB",
+          "members": "Project: up to {{count}} members",
+          "storage": "Project: {{size}} MB storage"
         }
       },
       "pro": {
-        "eyebrow": "RECOMMENDED",
+        "eyebrow": "RECOMMENDED · ACCOUNT + BOOST",
         "name": "Pro",
-        "tagline": "More freedom to create together.",
+        "tagline": "Unlimited personal account plus 1 boosted project.",
         "cta": "Choose Pro",
-        "note": "Cancel anytime",
+        "note": "Cancel or reassign your Boost anytime",
         "features": {
-          "includesFree": "Everything in Free",
-          "unlimited": "Unlimited projects and members",
-          "automation": "Automations",
-          "storage": "{{size}} GB storage"
+          "unlimitedProjects": "Account: unlimited personal projects",
+          "attachments": "Account: attachments up to {{maxMb}} MB",
+          "boost": "Includes {{count}} assignable Boost for any project",
+          "boostedProject": "Boosted project: {{size}} GB, unlimited members, and automations"
         }
       },
       "enterprise": {
         "eyebrow": "FOR ORGANIZATIONS",
         "name": "Enterprise",
-        "tagline": "Your entire organization, connected.",
+        "tagline": "Every company project upgraded.",
         "cta": "Choose Enterprise",
         "note": "Minimum {{minSeats}} seats",
         "features": {
-          "includesPro": "Everything in Pro",
-          "spaces": "Multi-team spaces",
-          "roles": "Advanced roles and permissions",
-          "storage": "{{size}} GB storage"
+          "includesPro": "Everything in Pro for your personal account",
+          "spaces": "Multi-team company spaces",
+          "roles": "Advanced organization roles and permissions",
+          "storage": "{{size}} GB storage per company project"
         }
       }
     },
     "compare": {
       "eyebrow": "COMPARISON",
       "title": "Choose your plan",
-      "subtitle": "Compare every capability at a glance and pick the pace that fits your team.",
+      "subtitle": "See clearly what upgrades your personal account versus what unlocks for each boosted project server.",
       "featureHeader": "Features",
       "unlimited": "Unlimited",
+      "unlimitedBoosted": "Unlimited (with Boost)",
+      "boostIncluded": "{{count}} Boost included",
+      "allCompanyProjects": "All company projects",
       "upToMembers": "Up to {{count}}",
       "storageMb": "{{size}} MB",
       "storageGb": "{{size}} GB",
       "groups": {
-        "workspace": "Workspace & projects",
-        "control": "Productivity & control"
+        "account": "Your personal account",
+        "project": "Per boosted project / server"
       },
       "rows": {
-        "projects": "Personal projects",
+        "projects": "Personal projects owned",
+        "attachments": "Max attachment / avatar size",
+        "boosts": "Project Boosts included",
         "members": "Members per project",
+        "storage": "Project storage",
         "boards": "Notes, whiteboards, and Kanban boards",
-        "multiTeam": "Multi-team spaces",
-        "storage": "Cloud storage",
         "calendar": "Calendar",
-        "automations": "Automations",
+        "automations": "Project automations",
+        "multiTeam": "Multi-team spaces",
         "roles": "Advanced roles and permissions",
         "support": "Priority support"
       }
     },
     "trust": {
       "noLockIn": "No lock-in",
-      "noLockInDesc": "Upgrade, downgrade, or cancel whenever you need.",
+      "noLockInDesc": "Switch plans or reassign your Boost to another project anytime.",
       "securePayment": "Secure checkout · Risk-free trial",
-      "securePaymentDesc": "Start without a card and scale as your team grows.",
+      "securePaymentDesc": "Start without a card and boost a project only when your team grows.",
       "support": "Questions? Reach out to us",
       "supportAction": "Go to my workspace"
     },
     "faq": {
-      "changePlanQ": "Can I switch plans?",
-      "changePlanA": "Yes, you can upgrade or adjust your subscription at any time without losing your work.",
-      "projectsQ": "What happens to my projects?",
-      "projectsA": "Your projects, notes, and boards always stay with you whenever you change plans."
+      "changePlanQ": "How does a Project Boost work?",
+      "changePlanA": "Your Pro account unlocks personal perks and includes 1 Boost you can assign to any project server. Everyone in that project enjoys 20 GB storage, unlimited members, and automations even on Free accounts.",
+      "projectsQ": "Can I move my Boost or switch plans?",
+      "projectsA": "Yes, you can reassign your Boost to another project or adjust your subscription anytime without losing your data."
     }
   }
 }

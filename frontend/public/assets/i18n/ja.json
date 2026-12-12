@@ -148,15 +148,19 @@
     "billing": {
       "planBadge": "個人プラン",
       "planTitle": "KeikakuFlow Free",
-      "planDesc": "個人プロジェクト、ノート、ボードの整理に最適です。",
+      "planDesc": "個人プロジェクトを始めるための無料アカウントです。",
       "proBadge": "有効なサブスクリプション",
       "proTitle": "KeikakuFlow Pro",
-      "proDesc": "高度な機能と優先サポートを備えたアップグレードプロジェクトが含まれます。",
+      "proDesc": "個人アカウント特典と、任意のプロジェクトに割り当てられるブーストが含まれます。",
       "statusLabel": "ステータス",
       "cardLabel": "カード下4桁",
       "projectsLimit": "個人プロジェクト最大 {{count}}件",
-      "membersLimit": "プロジェクトあたり最大 {{count}}名",
-      "storageLimit": "クラウドストレージ {{size}} MB",
+      "attachmentsLimit": "個人添付・アバター上限 {{maxMb}} MB",
+      "membersLimit": "Freeプロジェクトあたり最大 {{count}}名",
+      "storageLimit": "Freeプロジェクトあたりストレージ {{size}} MB",
+      "proUnlimitedProjects": "個人プロジェクト作成数無制限",
+      "proAttachmentsLimit": "個人添付・アバター上限 {{maxMb}} MB",
+      "proBoostLimit": "プロジェクトブースト {{count}}件付き：対象プロジェクトで {{size}} GB・メンバー無制限・自動化機能",
       "viewPlans": "プランを見る"
     },
     "logout": "ログアウト"
@@ -378,7 +382,7 @@
   "subscription": {
     "hero": {
       "title": "サブスクリプションプラン",
-      "subtitle": "まずは無料で。成長に合わせて柔軟に。プロジェクト、ボード、チームをひとつのスペースで整理できます。"
+      "subtitle": "個人アカウントの拡張特典と、各プロジェクトの容量や機能を引き上げるブースト機能。"
     },
     "billing": {
       "monthly": "月払い",
@@ -393,83 +397,88 @@
     "plans": {
       "currentBadge": "現在のプラン",
       "free": {
-        "eyebrow": "まずはここから",
+        "eyebrow": "無料アカウント",
         "name": "無料プラン",
-        "tagline": "アイデアをひとつの場所に。",
+        "tagline": "個人プロジェクトを手軽に始めるなら。",
         "cta": "無料で始める",
         "note": "クレジットカード不要",
         "features": {
-          "projects": "個人プロジェクト {{count}}件",
-          "members": "プロジェクトあたり最大 {{count}}名",
-          "boards": "ノート、ホワイトボード、カンバン",
-          "storage": "ストレージ {{size}} MB"
+          "projects": "アカウント：個人プロジェクト最大 {{count}}件",
+          "attachments": "アカウント：添付ファイル上限 {{maxMb}} MB",
+          "members": "プロジェクト：最大 {{count}}名",
+          "storage": "プロジェクト：ストレージ {{size}} MB"
         }
       },
       "pro": {
-        "eyebrow": "おすすめ",
+        "eyebrow": "おすすめ · アカウント + ブースト",
         "name": "Pro",
-        "tagline": "チームでの創造をさらに自由に。",
+        "tagline": "無制限の個人アカウント＋1プロジェクトを強化。",
         "cta": "Pro を選ぶ",
-        "note": "いつでも解約可能",
+        "note": "いつでも解約・ブースト変更可能",
         "features": {
-          "includesFree": "無料プランのすべて",
-          "unlimited": "プロジェクト・メンバー数無制限",
-          "automation": "自動化機能",
-          "storage": "ストレージ {{size}} GB"
+          "unlimitedProjects": "アカウント：個人プロジェクト無制限",
+          "attachments": "アカウント：添付ファイル上限 {{maxMb}} MB",
+          "boost": "好きなプロジェクトに使えるブースト {{count}}件付き",
+          "boostedProject": "ブースト済みプロジェクト：{{size}} GB・人数無制限・自動化"
         }
       },
       "enterprise": {
         "eyebrow": "法人・組織向け",
         "name": "エンタープライズ",
-        "tagline": "組織全体をつなぐワークスペース。",
+        "tagline": "すべての企業プロジェクトを自動強化。",
         "cta": "エンタープライズを選ぶ",
         "note": "最低 {{minSeats}}名から",
         "features": {
-          "includesPro": "Pro のすべて",
+          "includesPro": "個人アカウント向け Pro 特典をすべて収録",
           "spaces": "複数チーム用スペース",
-          "roles": "高度なロールと権限管理",
-          "storage": "ストレージ {{size}} GB"
+          "roles": "高度な組織ロールと権限管理",
+          "storage": "企業プロジェクトごとに {{size}} GB ストレージ"
         }
       }
     },
     "compare": {
       "eyebrow": "機能比較",
       "title": "プランを選ぶ",
-      "subtitle": "各プランの機能を一覧で比較し、チームに最適なプランを選べます。",
+      "subtitle": "個人アカウントの特典と、ブーストされたプロジェクトサーバーごとの特典を比較できます。",
       "featureHeader": "機能",
       "unlimited": "無制限",
+      "unlimitedBoosted": "無制限（ブースト時）",
+      "boostIncluded": "ブースト {{count}}件付属",
+      "allCompanyProjects": "企業内すべて",
       "upToMembers": "最大 {{count}}名",
       "storageMb": "{{size}} MB",
       "storageGb": "{{size}} GB",
       "groups": {
-        "workspace": "スペースとプロジェクト",
-        "control": "生産性と管理"
+        "account": "個人アカウント特典",
+        "project": "強化プロジェクト（サーバー）ごと"
       },
       "rows": {
-        "projects": "個人プロジェクト",
+        "projects": "所有できる個人プロジェクト数",
+        "attachments": "添付・アバター最大サイズ",
+        "boosts": "付属プロジェクトブースト",
         "members": "プロジェクトごとのメンバー",
+        "storage": "プロジェクトのストレージ",
         "boards": "ノート・ボード・カンバン",
-        "multiTeam": "複数チーム用スペース",
-        "storage": "クラウドストレージ",
         "calendar": "カレンダー",
-        "automations": "自動化機能",
+        "automations": "プロジェクト自動化機能",
+        "multiTeam": "複数チーム用スペース",
         "roles": "高度なロールと権限管理",
         "support": "優先サポート"
       }
     },
     "trust": {
       "noLockIn": "契約期間の縛りなし",
-      "noLockInDesc": "必要に応じていつでもプラン変更・解約できます。",
+      "noLockInDesc": "必要に応じていつでもプラン変更やブーストの付け替えができます。",
       "securePayment": "安全な決済・リスクフリー",
-      "securePaymentDesc": "カード不要で始めて、チームの拡大に合わせて拡張可能。",
+      "securePaymentDesc": "カード不要で始めて、チームの拡大に合わせてプロジェクトを強化可能。",
       "support": "ご不明な点はお気軽にお問い合わせください",
       "supportAction": "スペースへ移動"
     },
     "faq": {
-      "changePlanQ": "プランは変更できますか？",
-      "changePlanA": "はい。データを失うことなく、いつでも上位プランへの切り替えや調整が可能です。",
-      "projectsQ": "既存のプロジェクトはどうなりますか？",
-      "projectsA": "プランを変更しても、プロジェクト、ノート、ボードはすべてそのまま残ります。"
+      "changePlanQ": "プロジェクトブーストとは何ですか？",
+      "changePlanA": "Pro アカウントの個人特典に加えて、任意のプロジェクトに割り当てられるブーストが1件付きます。ブーストしたプロジェクト内のメンバーは無料アカウントでも 20 GB・人数無制限・自動化機能を利用できます。",
+      "projectsQ": "ブースト先やプランを変更できますか？",
+      "projectsA": "はい。データを失うことなく、いつでもブースト先プロジェクトの切り替えやプラン調整が可能です。"
     }
   }
 }

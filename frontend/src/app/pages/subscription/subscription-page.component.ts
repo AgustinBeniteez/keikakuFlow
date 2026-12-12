@@ -4,9 +4,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../shared/auth/auth.service';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import {
+  ENTERPRISE_ATTACHMENT_MB,
+  ENTERPRISE_MIN_SEATS,
+  ENTERPRISE_STORAGE_GB,
+  FREE_ATTACHMENT_MB,
   FREE_MEMBERS_LIMIT,
   FREE_PROJECTS_LIMIT,
   FREE_STORAGE_MB,
+  PRO_ATTACHMENT_MB,
+  PRO_INCLUDED_BOOSTS,
+  PRO_STORAGE_GB,
 } from '../../shared/plans/plan-limits';
 import { LandingCtaFooterComponent } from '../landing/components/landing-cta-footer.component';
 import { LandingNavbarComponent } from '../landing/components/landing-navbar.component';
@@ -51,10 +58,7 @@ interface ComparisonGroup {
 const ANNUAL_DISCOUNT_PERCENT = 20;
 const MONTHS_PER_YEAR = 12;
 const PRO_MONTHLY_PRICE_EUR = 8;
-const PRO_STORAGE_GB = 20;
 const ENTERPRISE_MONTHLY_PRICE_EUR = 15;
-const ENTERPRISE_STORAGE_GB = 100;
-const ENTERPRISE_MIN_SEATS = 5;
 
 const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
   {
@@ -70,8 +74,8 @@ const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
     highlighted: false,
     features: [
       { labelKey: 'subscription.plans.free.features.projects', params: { count: FREE_PROJECTS_LIMIT } },
+      { labelKey: 'subscription.plans.free.features.attachments', params: { maxMb: FREE_ATTACHMENT_MB } },
       { labelKey: 'subscription.plans.free.features.members', params: { count: FREE_MEMBERS_LIMIT } },
-      { labelKey: 'subscription.plans.free.features.boards' },
       { labelKey: 'subscription.plans.free.features.storage', params: { size: FREE_STORAGE_MB } },
     ],
   },
@@ -81,16 +85,16 @@ const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
     nameKey: 'subscription.plans.pro.name',
     taglineKey: 'subscription.plans.pro.tagline',
     monthlyPriceEur: PRO_MONTHLY_PRICE_EUR,
-    monthlyPeriodKey: 'subscription.billing.perSeatMonth',
-    annualPeriodKey: 'subscription.billing.perSeatYear',
+    monthlyPeriodKey: 'subscription.billing.perMonth',
+    annualPeriodKey: 'subscription.billing.perYear',
     ctaKey: 'subscription.plans.pro.cta',
     noteKey: 'subscription.plans.pro.note',
     highlighted: true,
     features: [
-      { labelKey: 'subscription.plans.pro.features.includesFree' },
-      { labelKey: 'subscription.plans.pro.features.unlimited' },
-      { labelKey: 'subscription.plans.pro.features.automation' },
-      { labelKey: 'subscription.plans.pro.features.storage', params: { size: PRO_STORAGE_GB } },
+      { labelKey: 'subscription.plans.pro.features.unlimitedProjects' },
+      { labelKey: 'subscription.plans.pro.features.attachments', params: { maxMb: PRO_ATTACHMENT_MB } },
+      { labelKey: 'subscription.plans.pro.features.boost', params: { count: PRO_INCLUDED_BOOSTS } },
+      { labelKey: 'subscription.plans.pro.features.boostedProject', params: { size: PRO_STORAGE_GB } },
     ],
   },
   {
@@ -116,7 +120,7 @@ const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
 
 const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
   {
-    titleKey: 'subscription.compare.groups.workspace',
+    titleKey: 'subscription.compare.groups.account',
     rows: [
       {
         labelKey: 'subscription.compare.rows.projects',
@@ -127,6 +131,43 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
         },
       },
       {
+        labelKey: 'subscription.compare.rows.attachments',
+        values: {
+          free: {
+            kind: 'text',
+            key: 'subscription.compare.storageMb',
+            params: { size: FREE_ATTACHMENT_MB },
+          },
+          pro: {
+            kind: 'text',
+            key: 'subscription.compare.storageMb',
+            params: { size: PRO_ATTACHMENT_MB },
+          },
+          enterprise: {
+            kind: 'text',
+            key: 'subscription.compare.storageMb',
+            params: { size: ENTERPRISE_ATTACHMENT_MB },
+          },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.boosts',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: {
+            kind: 'text',
+            key: 'subscription.compare.boostIncluded',
+            params: { count: PRO_INCLUDED_BOOSTS },
+          },
+          enterprise: { kind: 'text', key: 'subscription.compare.allCompanyProjects' },
+        },
+      },
+    ],
+  },
+  {
+    titleKey: 'subscription.compare.groups.project',
+    rows: [
+      {
         labelKey: 'subscription.compare.rows.members',
         values: {
           free: {
@@ -134,31 +175,10 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
             key: 'subscription.compare.upToMembers',
             params: { count: FREE_MEMBERS_LIMIT },
           },
-          pro: { kind: 'text', key: 'subscription.compare.unlimited' },
+          pro: { kind: 'text', key: 'subscription.compare.unlimitedBoosted' },
           enterprise: { kind: 'text', key: 'subscription.compare.unlimited' },
         },
       },
-      {
-        labelKey: 'subscription.compare.rows.boards',
-        values: {
-          free: { kind: 'bool', included: true },
-          pro: { kind: 'bool', included: true },
-          enterprise: { kind: 'bool', included: true },
-        },
-      },
-      {
-        labelKey: 'subscription.compare.rows.multiTeam',
-        values: {
-          free: { kind: 'bool', included: false },
-          pro: { kind: 'bool', included: false },
-          enterprise: { kind: 'bool', included: true },
-        },
-      },
-    ],
-  },
-  {
-    titleKey: 'subscription.compare.groups.control',
-    rows: [
       {
         labelKey: 'subscription.compare.rows.storage',
         values: {
@@ -180,6 +200,14 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
         },
       },
       {
+        labelKey: 'subscription.compare.rows.boards',
+        values: {
+          free: { kind: 'bool', included: true },
+          pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
         labelKey: 'subscription.compare.rows.calendar',
         values: {
           free: { kind: 'bool', included: true },
@@ -192,6 +220,14 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
         values: {
           free: { kind: 'bool', included: false },
           pro: { kind: 'bool', included: true },
+          enterprise: { kind: 'bool', included: true },
+        },
+      },
+      {
+        labelKey: 'subscription.compare.rows.multiTeam',
+        values: {
+          free: { kind: 'bool', included: false },
+          pro: { kind: 'bool', included: false },
           enterprise: { kind: 'bool', included: true },
         },
       },

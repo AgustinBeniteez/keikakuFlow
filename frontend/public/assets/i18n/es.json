@@ -148,15 +148,19 @@
     "billing": {
       "planBadge": "Plan Personal",
       "planTitle": "KeikakuFlow Free",
-      "planDesc": "Ideal para organizar tus proyectos personales, notas y tableros.",
+      "planDesc": "Cuenta gratuita para tus primeros proyectos personales.",
       "proBadge": "Suscripción Activa",
       "proTitle": "KeikakuFlow Pro",
-      "proDesc": "Incluye proyectos mejorados con capacidades avanzadas y soporte prioritario.",
+      "proDesc": "Incluye ventajas en tu cuenta personal y mejoras asignables a un proyecto (Boost).",
       "statusLabel": "Estado",
       "cardLabel": "Tarjeta terminada en",
-      "projectsLimit": "Hasta {{count}} proyectos personales",
-      "membersLimit": "Hasta {{count}} miembros por proyecto",
-      "storageLimit": "{{size}} MB de almacenamiento en la nube",
+      "projectsLimit": "Hasta {{count}} proyectos personales propios",
+      "attachmentsLimit": "Adjuntos personales y avatar de hasta {{maxMb}} MB",
+      "membersLimit": "Hasta {{count}} miembros por proyecto Free",
+      "storageLimit": "{{size}} MB de almacenamiento por proyecto Free",
+      "proUnlimitedProjects": "Proyectos personales propios ilimitados",
+      "proAttachmentsLimit": "Adjuntos personales y avatar de hasta {{maxMb}} MB",
+      "proBoostLimit": "{{count}} mejora de proyecto (Boost) asignable: {{size}} GB, miembros ilimitados y automatizaciones",
       "viewPlans": "Ver planes"
     },
     "logout": "Cerrar sesión"
@@ -378,7 +382,7 @@
   "subscription": {
     "hero": {
       "title": "Planes de Suscripción",
-      "subtitle": "Empieza gratis. Crece a tu ritmo. Organiza tus proyectos, tableros y equipo desde un solo lugar."
+      "subtitle": "Ventajas para tu cuenta personal y mejoras (Boosts) para ampliar el espacio y capacidades de cada proyecto."
     },
     "billing": {
       "monthly": "Mensual",
@@ -393,83 +397,88 @@
     "plans": {
       "currentBadge": "Tu plan actual",
       "free": {
-        "eyebrow": "PARA EMPEZAR",
+        "eyebrow": "CUENTA GRATUITA",
         "name": "Gratis",
-        "tagline": "Tus ideas, en un solo lugar.",
+        "tagline": "Para empezar con tus proyectos personales.",
         "cta": "Empezar gratis",
         "note": "Sin tarjeta de crédito",
         "features": {
-          "projects": "{{count}} proyectos personales",
-          "members": "Hasta {{count}} miembros por proyecto",
-          "boards": "Notas, pizarras y tableros Kanban",
-          "storage": "{{size}} MB de almacenamiento"
+          "projects": "Cuenta: hasta {{count}} proyectos personales",
+          "attachments": "Cuenta: adjuntos de hasta {{maxMb}} MB",
+          "members": "Proyecto: hasta {{count}} miembros",
+          "storage": "Proyecto: {{size}} MB de almacenamiento"
         }
       },
       "pro": {
-        "eyebrow": "RECOMENDADO",
+        "eyebrow": "RECOMENDADO · CUENTA + BOOST",
         "name": "Pro",
-        "tagline": "Más libertad para crear en equipo.",
+        "tagline": "Tu cuenta sin límites y 1 proyecto mejorado.",
         "cta": "Elegir Pro",
-        "note": "Cancela cuando quieras",
+        "note": "Cancela o reasigna tu Boost cuando quieras",
         "features": {
-          "includesFree": "Todo lo de Gratis",
-          "unlimited": "Proyectos y miembros ilimitados",
-          "automation": "Automatizaciones",
-          "storage": "{{size}} GB de almacenamiento"
+          "unlimitedProjects": "Cuenta: proyectos personales ilimitados",
+          "attachments": "Cuenta: adjuntos de hasta {{maxMb}} MB",
+          "boost": "Incluye {{count}} Boost asignable al proyecto que elijas",
+          "boostedProject": "Proyecto mejorado: {{size}} GB, miembros ilimitados y automatizaciones"
         }
       },
       "enterprise": {
         "eyebrow": "PARA ORGANIZACIONES",
         "name": "Empresa",
-        "tagline": "Toda tu organización, conectada.",
+        "tagline": "Todos tus proyectos corporativos mejorados.",
         "cta": "Elegir Empresa",
         "note": "Mínimo {{minSeats}} personas",
         "features": {
-          "includesPro": "Todo lo de Pro",
-          "spaces": "Espacios para varios equipos",
-          "roles": "Roles y permisos avanzados",
-          "storage": "{{size}} GB de almacenamiento"
+          "includesPro": "Todo lo de Pro en tu cuenta personal",
+          "spaces": "Espacios corporativos para varios equipos",
+          "roles": "Roles y permisos avanzados de empresa",
+          "storage": "{{size}} GB de almacenamiento por proyecto corporativo"
         }
       }
     },
     "compare": {
       "eyebrow": "COMPARATIVA",
       "title": "Elige tu plan",
-      "subtitle": "Compara cada capacidad de un vistazo y escoge el ritmo que mejor encaja contigo.",
+      "subtitle": "Distingue lo que mejora tu cuenta personal frente a lo que desbloquea cada servidor o proyecto mejorado.",
       "featureHeader": "Características",
       "unlimited": "Ilimitados",
+      "unlimitedBoosted": "Ilimitados (con Boost)",
+      "boostIncluded": "{{count}} Boost incluido",
+      "allCompanyProjects": "Todos los de la empresa",
       "upToMembers": "Hasta {{count}}",
       "storageMb": "{{size}} MB",
       "storageGb": "{{size}} GB",
       "groups": {
-        "workspace": "Espacio y proyectos",
-        "control": "Productividad y control"
+        "account": "Tu cuenta personal",
+        "project": "Por proyecto / servidor mejorado"
       },
       "rows": {
-        "projects": "Proyectos personales",
+        "projects": "Proyectos personales propios",
+        "attachments": "Tamaño máximo por adjunto / avatar",
+        "boosts": "Mejoras de proyecto (Boosts) incluidas",
         "members": "Miembros por proyecto",
+        "storage": "Almacenamiento del proyecto",
         "boards": "Notas, pizarras y tableros Kanban",
-        "multiTeam": "Espacios para varios equipos",
-        "storage": "Almacenamiento en la nube",
         "calendar": "Calendario",
-        "automations": "Automatizaciones",
+        "automations": "Automatizaciones del proyecto",
+        "multiTeam": "Espacios para varios equipos",
         "roles": "Roles y permisos avanzados",
         "support": "Soporte prioritario"
       }
     },
     "trust": {
       "noLockIn": "Sin permanencia",
-      "noLockInDesc": "Cambia o cancela tu plan cuando lo necesites.",
+      "noLockInDesc": "Cambia de plan o reasigna tu Boost a otro proyecto cuando lo necesites.",
       "securePayment": "Pago seguro · Prueba sin riesgo",
-      "securePaymentDesc": "Empieza sin tarjeta y escala cuando tu equipo crezca.",
+      "securePaymentDesc": "Empieza sin tarjeta y mejora un proyecto solo cuando el equipo crezca.",
       "support": "¿Tienes dudas? Habla con nosotros",
       "supportAction": "Ir a mi espacio"
     },
     "faq": {
-      "changePlanQ": "¿Puedo cambiar de plan?",
-      "changePlanA": "Sí, puedes mejorar o ajustar tu suscripción en cualquier momento sin perder tus datos.",
-      "projectsQ": "¿Qué pasa con mis proyectos?",
-      "projectsA": "Tus proyectos, notas y tableros siguen contigo siempre que cambies de plan."
+      "changePlanQ": "¿Cómo funciona la mejora de proyecto (Boost)?",
+      "changePlanA": "Tu cuenta Pro desbloquea ventajas personales e incluye 1 Boost para asignarlo al proyecto que elijas. Todos sus miembros disfrutan de sus 20 GB, miembros ilimitados y automatizaciones aunque usen cuenta Gratis.",
+      "projectsQ": "¿Puedo mover mi mejora o cambiar de plan?",
+      "projectsA": "Sí, puedes reasignar tu Boost a otro proyecto o ajustar tu suscripción en cualquier momento sin perder tus datos."
     }
   }
 }

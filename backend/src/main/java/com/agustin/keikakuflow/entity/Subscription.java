@@ -1,5 +1,6 @@
 package com.agustin.keikakuflow.entity;
 
+import com.agustin.keikakuflow.entity.enums.SubscriptionScope;
 import com.agustin.keikakuflow.entity.enums.SubscriptionStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -13,7 +14,8 @@ import java.time.OffsetDateTime;
     name = "subscriptions",
     indexes = {
         @Index(name = "idx_subscriptions_user", columnList = "user_id"),
-        @Index(name = "idx_subscriptions_project", columnList = "project_id")
+        @Index(name = "idx_subscriptions_project", columnList = "project_id"),
+        @Index(name = "idx_subscriptions_company", columnList = "company_id")
     }
 )
 @Getter
@@ -33,9 +35,18 @@ public class Subscription {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "project_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project_id")
     private Project project;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id")
+    private Company company;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private SubscriptionScope scope = SubscriptionScope.ACCOUNT;
 
     @Column(name = "plan_name", nullable = false, length = 50)
     private String planName;

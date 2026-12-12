@@ -100,51 +100,14 @@
         <kf-icon name="icon-calendar" class="w-4 h-4" />
       </button>
 
-      <!-- Ajustes -->
+      <!-- Ajustes del proyecto (solo cuando hay proyecto activo; ajustes de cuenta están en el menú de perfil) -->
       @if (projectsService.activeProject()) {
-        <div class="dropdown dropdown-end">
-          <button
-            type="button"
-            tabindex="0"
-            class="btn btn-ghost btn-circle btn-sm border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
-            [attr.aria-label]="'nav.settings' | translate"
-            [title]="'nav.settings' | translate"
-          >
-            <kf-icon name="icon-settings" class="w-4 h-4" />
-          </button>
-          <ul
-            tabindex="0"
-            class="dropdown-content menu mt-2 w-52 rounded-2xl border border-border-subtle bg-surface-card p-1.5 shadow-lg z-50 gap-0.5"
-          >
-            <li>
-              <button
-                type="button"
-                (click)="onAccountSettings()"
-                class="flex items-center gap-2 rounded-xl text-xs font-medium text-text-main"
-              >
-                <kf-icon name="icon-user" class="w-4 h-4 text-text-muted" />
-                <span>{{ 'nav.accountSettings' | translate }}</span>
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                (click)="onProjectSettings()"
-                class="flex items-center gap-2 rounded-xl text-xs font-medium text-text-main"
-              >
-                <kf-icon name="icon-settings" class="w-4 h-4 text-text-muted" />
-                <span>{{ 'nav.projectSettings' | translate }}</span>
-              </button>
-            </li>
-          </ul>
-        </div>
-      } @else {
         <button
           type="button"
-          (click)="onAccountSettings()"
+          (click)="onProjectSettings()"
           class="btn btn-ghost btn-circle btn-sm border border-border-subtle/80 bg-surface-subtle/70 dark:bg-surface-card text-text-muted hover:text-text-main"
-          [attr.aria-label]="'nav.accountSettings' | translate"
-          [title]="'nav.accountSettings' | translate"
+          [attr.aria-label]="'nav.projectSettings' | translate"
+          [title]="'nav.projectSettings' | translate"
         >
           <kf-icon name="icon-settings" class="w-4 h-4" />
         </button>

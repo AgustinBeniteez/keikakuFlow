@@ -797,6 +797,21 @@
               {{ 'accountSettings.billing.proDesc' | translate }}
             </p>
 
+            <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.proUnlimitedProjects' | translate }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.proAttachmentsLimit' | translate: proAttachmentParams }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.proBoostLimit' | translate: proBoostParams }}</span>
+              </li>
+            </ul>
+
             <div class="mt-4 flex flex-wrap gap-4 text-xs text-text-main">
               <span>
                 <strong>{{ 'accountSettings.billing.statusLabel' | translate }}:</strong> {{ plan!.status }}
@@ -826,6 +841,10 @@
               <li class="flex items-center gap-2">
                 <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
                 <span>{{ 'accountSettings.billing.projectsLimit' | translate: freeProjectsParams }}</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
+                <span>{{ 'accountSettings.billing.attachmentsLimit' | translate: freeAttachmentParams }}</span>
               </li>
               <li class="flex items-center gap-2">
                 <kf-icon name="icon-check" class="w-4 h-4 text-secondary" />
