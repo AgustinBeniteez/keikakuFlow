@@ -529,7 +529,7 @@ export class SettingsPageComponent implements OnInit {
 
   protected themeCardClasses(mode: ThemePreference, active: boolean): string {
     const base =
-      'flex flex-col items-start justify-end rounded-xl border p-3 h-20 transition-all cursor-pointer text-left';
+      'relative overflow-hidden flex flex-col items-start justify-end rounded-xl border p-3 h-20 transition-all cursor-pointer text-left';
     const ring = active
       ? 'border-secondary ring-2 ring-secondary/25'
       : 'border-border-subtle hover:border-border-accent';
@@ -540,7 +540,7 @@ export class SettingsPageComponent implements OnInit {
     if (mode === 'dark') {
       return `${base} ${ring} bg-[#17131f] text-[#e8e7e9]`;
     }
-    return `${base} ${ring} bg-lilac-50 text-[#17131f]`;
+    return `${base} ${ring} bg-white text-[#17131f]`;
   }
 
   protected shortcutTileClasses(action: ShortcutAction): string {

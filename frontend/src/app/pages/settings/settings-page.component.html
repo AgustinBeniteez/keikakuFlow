@@ -328,8 +328,27 @@
                     [attr.aria-pressed]="themeService.preference() === option.id"
                     [class]="themeCardClasses(option.id, themeService.preference() === option.id)"
                   >
-                    <span class="text-base font-bold leading-none">Aa</span>
-                    <span class="mt-1.5 text-[11px] font-medium leading-none">
+                    @if (option.id === 'system') {
+                      <svg
+                        class="pointer-events-none absolute inset-0 size-full"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <polygon points="-1,-1 101,-1 101,101" fill="#17131f" />
+                        <line
+                          x1="0"
+                          y1="0"
+                          x2="100"
+                          y2="100"
+                          stroke="#78767d"
+                          stroke-width="1.5"
+                          vector-effect="non-scaling-stroke"
+                        />
+                      </svg>
+                    }
+                    <span class="relative z-10 text-base font-bold leading-none">Aa</span>
+                    <span class="relative z-10 mt-1.5 text-[11px] font-medium leading-none">
                       {{ option.labelKey | translate }}
                     </span>
                   </button>
