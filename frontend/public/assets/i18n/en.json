@@ -71,6 +71,8 @@
       "bioLabel": "About me",
       "bioPlaceholder": "Designing clear systems for teams that move forward...",
       "bioHint": "This is how you appear in shared projects and notes.",
+      "bioMaxHint": "Max {{max}} characters.",
+      "bioMaxError": "Description cannot exceed {{max}} characters.",
       "usernameInvalid": "Username must be between {{min}} and {{max}} characters."
     },
     "appearance": {

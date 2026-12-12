@@ -6,19 +6,20 @@ import { FloatingBgComponent } from '../../shared/components/floating-bg/floatin
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import {
   FieldFeedback,
-  FieldStatus,
   PasswordInputComponent,
   evaluateNewPassword,
 } from '../../shared/components/password-input/password-input.component';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
+import {
+  ValidatedInputComponent,
+  evaluateEmail,
+} from '../../shared/components/validated-input/validated-input.component';
 
 type AuthTab = 'login' | 'register';
-type LoginFieldFeedback = FieldFeedback & { messageKey: string };
 
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 50;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 @Component({
   selector: 'app-login',
@@ -28,6 +29,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     TranslatePipe,
     LogoComponent,
     PasswordInputComponent,
+    ValidatedInputComponent,
     SvgIconComponent,
     ThemeToggleComponent,
     FloatingBgComponent,
@@ -60,7 +62,7 @@ export class LoginComponent implements OnInit {
   protected readonly serverErrorKey = signal<string | null>(null);
   protected readonly serverErrorText = signal<string | null>(null);
 
-  protected readonly usernameOrEmailFeedback = computed<LoginFieldFeedback>(() => {
+  protected readonly usernameOrEmailFeedback = computed<FieldFeedback>(() => {
     const value = this.usernameOrEmail().trim();
     const show = this.touchedUsernameOrEmail() || this.submitted();
     if (!show) {
@@ -72,7 +74,7 @@ export class LoginComponent implements OnInit {
     return { status: 'success', messageKey: 'auth.validation.usernameOrEmailValid' };
   });
 
-  protected readonly usernameFeedback = computed<LoginFieldFeedback>(() => {
+  protected readonly usernameFeedback = computed<FieldFeedback>(() => {
     const value = this.username().trim();
     const show = this.touchedUsername() || this.submitted();
     if (!show) {
@@ -102,17 +104,9 @@ export class LoginComponent implements OnInit {
     return { status: 'success', messageKey: 'auth.validation.usernameValid' };
   });
 
-  protected readonly emailFeedback = computed<LoginFieldFeedback>(() => {
-    const value = this.email().trim();
-    const show = this.touchedEmail() || this.submitted();
-    if (!show) {
-      return { status: 'default', messageKey: 'auth.hints.email' };
-    }
-    if (!EMAIL_PATTERN.test(value)) {
-      return { status: 'error', messageKey: 'auth.errors.emailInvalid' };
-    }
-    return { status: 'success', messageKey: 'auth.validation.emailValid' };
-  });
+  protected readonly emailFeedback = computed<FieldFeedback>(() =>
+    evaluateEmail(this.email(), this.touchedEmail() || this.submitted()),
+  );
 
   protected readonly passwordFeedback = computed<FieldFeedback>(() => {
     const value = this.password();
@@ -148,14 +142,7 @@ export class LoginComponent implements OnInit {
     this.clearServerErrors();
   }
 
-  protected onPasswordChange(value: string): void {
-    this.clearServerErrors();
-    this.password.set(value);
-    this.touchedPassword.set(true);
-  }
-
-  protected onInput(target: 'usernameOrEmail' | 'username' | 'email', event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
+  protected onFieldChange(target: 'usernameOrEmail' | 'username' | 'email' | 'password', value: string): void {
     this.clearServerErrors();
     if (target === 'usernameOrEmail') {
       this.usernameOrEmail.set(value);
@@ -169,6 +156,10 @@ export class LoginComponent implements OnInit {
       this.email.set(value);
       this.touchedEmail.set(true);
     }
+    if (target === 'password') {
+      this.password.set(value);
+      this.touchedPassword.set(true);
+    }
   }
 
   protected onBlur(target: 'usernameOrEmail' | 'username' | 'email' | 'password'): void {
@@ -176,22 +167,6 @@ export class LoginComponent implements OnInit {
     if (target === 'username') this.touchedUsername.set(true);
     if (target === 'email') this.touchedEmail.set(true);
     if (target === 'password') this.touchedPassword.set(true);
-  }
-
-  protected inputClasses(status: FieldStatus): string {
-    const base = 'input kf-input kf-input-lg';
-    if (status === 'success') return `${base} kf-input-success`;
-    if (status === 'warning') return `${base} kf-input-warning`;
-    if (status === 'error') return `${base} kf-input-error`;
-    return base;
-  }
-
-  protected hintClasses(status: FieldStatus): string {
-    const base = 'mt-1.5 text-xs leading-snug';
-    if (status === 'success') return `${base} text-success`;
-    if (status === 'warning') return `${base} text-warning`;
-    if (status === 'error') return `${base} text-error`;
-    return `${base} text-text-muted`;
   }
 
   protected async onSubmit(event: Event): Promise<void> {

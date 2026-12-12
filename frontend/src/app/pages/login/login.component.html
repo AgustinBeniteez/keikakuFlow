@@ -49,71 +49,50 @@
     <!-- Formulario con etiquetas persistentes y validación por campo -->
     <form (submit)="onSubmit($event)" class="flex flex-col gap-4" novalidate>
       @if (activeTab() === 'login') {
-        @let loginUserFb = usernameOrEmailFeedback();
-        <div>
-          <div [class]="inputClasses(loginUserFb.status)">
-            <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
-            <input id="kf-login-identificador" type="text" name="usernameOrEmail" autocomplete="username"
-              [value]="usernameOrEmail()"
-              (input)="onInput('usernameOrEmail', $event)"
-              (blur)="onBlur('usernameOrEmail')"
-              [attr.aria-invalid]="loginUserFb.status === 'error'"
-              [attr.aria-label]="'auth.fields.usernameOrEmail' | translate"
-              [placeholder]="'auth.fields.usernameOrEmail' | translate" />
-            @if (loginUserFb.status === 'success') {
-              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
-            } @else if (loginUserFb.status === 'error') {
-              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
-            }
-          </div>
-          <p [class]="hintClasses(loginUserFb.status)">
-            {{ loginUserFb.messageKey | translate: loginUserFb.params }}
-          </p>
-        </div>
+        <kf-validated-input
+          inputId="kf-login-identificador"
+          name="usernameOrEmail"
+          type="text"
+          autocomplete="username"
+          icon="icon-mail"
+          size="lg"
+          [value]="usernameOrEmail()"
+          (valueChange)="onFieldChange('usernameOrEmail', $event)"
+          (blurred)="onBlur('usernameOrEmail')"
+          [feedback]="usernameOrEmailFeedback()"
+          [ariaLabel]="'auth.fields.usernameOrEmail' | translate"
+          [placeholder]="'auth.fields.usernameOrEmail' | translate"
+        />
       } @else {
-        @let usernameFb = usernameFeedback();
-        <div>
-          <div [class]="inputClasses(usernameFb.status)">
-            <kf-icon name="icon-user" class="w-4 h-4 text-text-muted shrink-0" />
-            <input id="kf-reg-username" type="text" name="username" autocomplete="username"
-              [value]="username()"
-              (input)="onInput('username', $event)"
-              (blur)="onBlur('username')"
-              [attr.aria-invalid]="usernameFb.status === 'error'"
-              [attr.aria-label]="'auth.fields.username' | translate"
-              [placeholder]="'auth.fields.username' | translate" />
-            @if (usernameFb.status === 'success') {
-              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
-            } @else if (usernameFb.status === 'error') {
-              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
-            }
-          </div>
-          <p [class]="hintClasses(usernameFb.status)">
-            {{ usernameFb.messageKey | translate: usernameFb.params }}
-          </p>
-        </div>
+        <kf-validated-input
+          inputId="kf-reg-username"
+          name="username"
+          type="text"
+          autocomplete="username"
+          icon="icon-user"
+          size="lg"
+          [value]="username()"
+          (valueChange)="onFieldChange('username', $event)"
+          (blurred)="onBlur('username')"
+          [feedback]="usernameFeedback()"
+          [ariaLabel]="'auth.fields.username' | translate"
+          [placeholder]="'auth.fields.username' | translate"
+        />
 
-        @let emailFb = emailFeedback();
-        <div>
-          <div [class]="inputClasses(emailFb.status)">
-            <kf-icon name="icon-mail" class="w-4 h-4 text-text-muted shrink-0" />
-            <input id="kf-reg-email" type="email" name="email" autocomplete="email"
-              [value]="email()"
-              (input)="onInput('email', $event)"
-              (blur)="onBlur('email')"
-              [attr.aria-invalid]="emailFb.status === 'error'"
-              [attr.aria-label]="'auth.fields.email' | translate"
-              [placeholder]="'auth.fields.email' | translate" />
-            @if (emailFb.status === 'success') {
-              <kf-icon name="icon-check" class="w-4 h-4 text-success shrink-0" />
-            } @else if (emailFb.status === 'error') {
-              <kf-icon name="icon-x" class="w-4 h-4 text-error shrink-0" />
-            }
-          </div>
-          <p [class]="hintClasses(emailFb.status)">
-            {{ emailFb.messageKey | translate: emailFb.params }}
-          </p>
-        </div>
+        <kf-validated-input
+          inputId="kf-reg-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          icon="icon-mail"
+          size="lg"
+          [value]="email()"
+          (valueChange)="onFieldChange('email', $event)"
+          (blurred)="onBlur('email')"
+          [feedback]="emailFeedback()"
+          [ariaLabel]="'auth.fields.email' | translate"
+          [placeholder]="'auth.fields.email' | translate"
+        />
       }
 
       <kf-password-input
@@ -121,7 +100,7 @@
         name="password"
         size="lg"
         [value]="password()"
-        (valueChange)="onPasswordChange($event)"
+        (valueChange)="onFieldChange('password', $event)"
         (blurred)="onBlur('password')"
         [(showPassword)]="showPassword"
         [feedback]="passwordFeedback()"

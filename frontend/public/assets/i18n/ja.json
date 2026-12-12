@@ -71,6 +71,8 @@
       "bioLabel": "自己紹介",
       "bioPlaceholder": "前に進むチームのための明快な仕組みづくり...",
       "bioHint": "共有プロジェクトやノートで他のメンバーに表示されます。",
+      "bioMaxHint": "最大{{max}}文字。",
+      "bioMaxError": "自己紹介は{{max}}文字以内で入力してください。",
       "usernameInvalid": "ユーザー名は{{min}}〜{{max}}文字で入力してください。"
     },
     "appearance": {

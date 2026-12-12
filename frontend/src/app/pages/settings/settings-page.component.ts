@@ -17,6 +17,10 @@ import {
 } from '../../shared/components/password-input/password-input.component';
 import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import {
+  ValidatedInputComponent,
+  evaluateEmail,
+} from '../../shared/components/validated-input/validated-input.component';
+import {
   AccountNotificationPrivacyPrefs,
   AuthService,
   PREFS_STORAGE_KEY,
@@ -60,13 +64,20 @@ const DEFAULT_PREFS: AccountNotificationPrivacyPrefs = {
 
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 50;
+const BIO_MAX_LENGTH = 500;
 const AVATAR_MAX_MB = 5;
 
 /** Pantalla de ajustes de usuario conectada al backend Spring Boot. */
 @Component({
   selector: 'app-settings-page',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, PasswordInputComponent, SvgIconComponent],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    PasswordInputComponent,
+    ValidatedInputComponent,
+    SvgIconComponent,
+  ],
   templateUrl: './settings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -103,6 +114,8 @@ export class SettingsPageComponent implements OnInit {
     min: USERNAME_MIN_LENGTH,
     max: USERNAME_MAX_LENGTH,
   };
+  protected readonly bioMaxLength = BIO_MAX_LENGTH;
+  protected readonly bioParams = { max: BIO_MAX_LENGTH };
   protected readonly passwordParams = { min: PASSWORD_MIN_LENGTH };
   protected readonly freeProjectsParams = { count: FREE_PROJECTS_LIMIT };
   protected readonly freeMembersParams = { count: FREE_MEMBERS_LIMIT };
@@ -127,10 +140,28 @@ export class SettingsPageComponent implements OnInit {
   protected readonly settingsErrorKey = signal<string | null>(null);
   protected readonly settingsErrorText = signal<string | null>(null);
 
+  protected readonly touchedEmail = signal(false);
+  protected readonly emailSubmitted = signal(false);
   protected readonly isSavingAccount = signal(false);
   protected readonly accountSavedFeedback = signal(false);
   protected readonly accountErrorKey = signal<string | null>(null);
   protected readonly accountErrorText = signal<string | null>(null);
+
+  protected readonly emailFeedback = computed<FieldFeedback>(() =>
+    evaluateEmail(this.draftEmail(), this.touchedEmail() || this.emailSubmitted(), null),
+  );
+
+  protected readonly canSaveEmail = computed(() => {
+    if (this.isSavingAccount()) {
+      return false;
+    }
+    const nextEmail = this.draftEmail().trim();
+    const currentEmail = (this.userService.user()?.email ?? '').trim();
+    if (!nextEmail || nextEmail === currentEmail) {
+      return false;
+    }
+    return evaluateEmail(nextEmail, true, null).status === 'success';
+  });
 
   protected readonly currentPassword = signal('');
   protected readonly newPassword = signal('');
@@ -197,6 +228,28 @@ export class SettingsPageComponent implements OnInit {
   protected readonly draftInitial = computed(() => {
     const source = this.draftDisplayName().trim() || this.draftUsername().trim();
     return source ? source.charAt(0).toUpperCase() : 'K';
+  });
+
+  protected readonly isBioTooLong = computed(() => this.draftBio().length > BIO_MAX_LENGTH);
+
+  protected readonly bioCounterClasses = computed(() => {
+    const length = this.draftBio().length;
+    if (length > BIO_MAX_LENGTH) {
+      return 'text-error font-semibold';
+    }
+    if (length >= Math.floor(BIO_MAX_LENGTH * 0.9)) {
+      return 'text-warning font-medium';
+    }
+    return 'text-text-muted';
+  });
+
+  protected readonly bioTextareaClasses = computed(() => {
+    const base =
+      'textarea w-full rounded-2xl border bg-surface-card dark:bg-surface-deep px-4 py-3 text-xs sm:text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none transition-colors';
+    if (this.isBioTooLong()) {
+      return `${base} border-error shadow-[inset_0_0_0_1px_var(--color-error)] focus:border-error`;
+    }
+    return `${base} border-border-subtle focus:border-secondary focus:ring-2 focus:ring-secondary/20`;
   });
 
   protected readonly hasProfileChanges = computed(() => {
@@ -347,11 +400,16 @@ export class SettingsPageComponent implements OnInit {
     this.clearProfileFeedback();
   }
 
-  protected onEmailInput(event: Event): void {
-    this.draftEmail.set((event.target as HTMLInputElement).value);
+  protected onEmailChange(value: string): void {
+    this.draftEmail.set(value);
+    this.touchedEmail.set(true);
     this.accountSavedFeedback.set(false);
     this.accountErrorKey.set(null);
     this.accountErrorText.set(null);
+  }
+
+  protected onEmailBlur(): void {
+    this.touchedEmail.set(true);
   }
 
   protected onCurrentPasswordChange(value: string): void {
@@ -379,7 +437,7 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected async saveProfileChanges(): Promise<void> {
-    if (this.isSavingProfile() || !this.hasProfileChanges()) {
+    if (this.isSavingProfile() || !this.hasProfileChanges() || this.isBioTooLong()) {
       return;
     }
 
@@ -432,9 +490,13 @@ export class SettingsPageComponent implements OnInit {
     if (this.isSavingAccount()) {
       return;
     }
+    this.emailSubmitted.set(true);
     const current = this.userService.user();
     const nextEmail = this.draftEmail().trim();
-    if (!current || !nextEmail) {
+    if (!current || !nextEmail || this.emailFeedback().status === 'error') {
+      return;
+    }
+    if (nextEmail === current.email.trim()) {
       return;
     }
 
@@ -451,6 +513,8 @@ export class SettingsPageComponent implements OnInit {
         bio: current.bio ?? null,
       });
       this.draftEmail.set(updated.email);
+      this.touchedEmail.set(false);
+      this.emailSubmitted.set(false);
       this.accountSavedFeedback.set(true);
     } catch (error) {
       const serverMsg = this.authService.extractErrorMessage(error);

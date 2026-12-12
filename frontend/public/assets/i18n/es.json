@@ -71,6 +71,8 @@
       "bioLabel": "Acerca de mí",
       "bioPlaceholder": "Diseñando sistemas claros para equipos que avanzan...",
       "bioHint": "Así te verán en tus proyectos y notas compartidas.",
+      "bioMaxHint": "Máximo {{max}} caracteres.",
+      "bioMaxError": "La descripción no puede superar los {{max}} caracteres.",
       "usernameInvalid": "El nombre de usuario debe tener entre {{min}} y {{max}} caracteres."
     },
     "appearance": {
