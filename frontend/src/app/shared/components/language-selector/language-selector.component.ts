@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '../../auth/auth.service';
 import { AppLanguage, LanguageService } from '../../language/language.service';
 
 export type LanguageSelectorSize = 'sm' | 'md';
@@ -39,6 +40,7 @@ const BUTTON_PADDING: Record<LanguageSelectorSize, string> = {
   `,
 })
 export class LanguageSelectorComponent {
+  private readonly authService = inject(AuthService);
   protected readonly languageService = inject(LanguageService);
 
   readonly size = input<LanguageSelectorSize>('sm');
@@ -46,7 +48,11 @@ export class LanguageSelectorComponent {
   private readonly paddingClass = computed(() => BUTTON_PADDING[this.size()]);
 
   protected setLanguage(lang: AppLanguage): void {
+    if (lang === this.languageService.currentLang()) {
+      return;
+    }
     this.languageService.setLanguage(lang);
+    this.authService.syncSettingsIfAuthenticated({ language: lang });
   }
 
   protected buttonClasses(active: boolean): string {

@@ -97,6 +97,9 @@ export class AuthService {
     () => Boolean(this.token()) && this.currentUserService.user() !== null,
   );
 
+  private pendingSettingsSync: Promise<unknown> = Promise.resolve();
+  private settingsMutationVersion = 0;
+
   async login(identificador: string, password: string): Promise<CurrentUser> {
     const response = await firstValueFrom(
       this.http.post<LoginResponse>(`${AUTH_API_URL}/login`, {
@@ -179,11 +182,18 @@ export class AuthService {
     if (!this.token()) {
       return null;
     }
+    await this.pendingSettingsSync;
+    if (!this.token()) {
+      return null;
+    }
+    const versionAtFetch = this.settingsMutationVersion;
     try {
       const settings = await firstValueFrom(
         this.http.get<UserSettingsDto>(`${AUTH_API_URL}/settings`),
       );
-      this.applyRemoteSettings(settings);
+      if (versionAtFetch === this.settingsMutationVersion) {
+        this.applyRemoteSettings(settings);
+      }
       return settings;
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 401) {
@@ -194,11 +204,25 @@ export class AuthService {
   }
 
   async updateSettings(patch: UserSettingsUpdateDto): Promise<UserSettingsDto> {
-    const updated = await firstValueFrom(
-      this.http.put<UserSettingsDto>(`${AUTH_API_URL}/settings`, patch),
-    );
-    this.applyRemoteSettings(updated);
-    return updated;
+    const version = ++this.settingsMutationVersion;
+    const run = this.pendingSettingsSync.then(async () => {
+      const updated = await firstValueFrom(
+        this.http.put<UserSettingsDto>(`${AUTH_API_URL}/settings`, patch),
+      );
+      if (version === this.settingsMutationVersion) {
+        this.applyRemoteSettings(updated);
+      }
+      return updated;
+    });
+    this.pendingSettingsSync = run.catch(() => undefined);
+    return run;
+  }
+
+  syncSettingsIfAuthenticated(patch: UserSettingsUpdateDto): void {
+    if (!this.isAuthenticated()) {
+      return;
+    }
+    void this.updateSettings(patch).catch(() => undefined);
   }
 
   async fetchPlan(): Promise<UserPlanDto | null> {

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '../../auth/auth.service';
 import { ThemeMode, ThemeService } from '../../theme/theme.service';
 import { CurrentUserService } from '../../user/current-user.service';
 import { LanguageSelectorComponent } from '../language-selector/language-selector.component';
@@ -107,6 +108,7 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
   `,
 })
 export class NavbarUserMenuComponent {
+  private readonly authService = inject(AuthService);
   protected readonly userService = inject(CurrentUserService);
   protected readonly themeService = inject(ThemeService);
 
@@ -124,6 +126,7 @@ export class NavbarUserMenuComponent {
 
   protected setTheme(mode: ThemeMode): void {
     this.themeService.setTheme(mode);
+    this.authService.syncSettingsIfAuthenticated({ themePreference: mode });
   }
 
   protected themeButtonClasses(active: boolean): string {

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AuthService } from '../../auth/auth.service';
 import { ThemeService } from '../../theme/theme.service';
 import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 
@@ -28,7 +29,7 @@ const VARIANT_CLASSES: Record<ThemeToggleVariant, string> = {
   template: `
     <button
       type="button"
-      (click)="themeService.toggle()"
+      (click)="toggleTheme()"
       [attr.aria-pressed]="isDark()"
       [attr.aria-label]="labelKey() | translate"
       [attr.title]="labelKey() | translate"
@@ -39,10 +40,18 @@ const VARIANT_CLASSES: Record<ThemeToggleVariant, string> = {
   `,
 })
 export class ThemeToggleComponent {
+  private readonly authService = inject(AuthService);
   protected readonly themeService = inject(ThemeService);
 
   readonly size = input<ThemeToggleSize>('md');
   readonly variant = input<ThemeToggleVariant>('subtle');
+
+  protected toggleTheme(): void {
+    this.themeService.toggle();
+    this.authService.syncSettingsIfAuthenticated({
+      themePreference: this.themeService.preference(),
+    });
+  }
 
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
   protected readonly labelKey = computed(() =>
