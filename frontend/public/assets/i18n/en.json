@@ -524,6 +524,23 @@
       "invalidShortcutKey": "Each shortcut must have a valid key.",
       "shortcutsSaveError": "Could not save keyboard shortcuts."
     },
+    "project": {
+      "notFound": "The requested project was not found.",
+      "accessDenied": "You do not have access to this project.",
+      "manageDenied": "You do not have permission to manage this project.",
+      "ownerRequired": "Only the project owner can perform this action.",
+      "freeLimitReached": "You have reached the Free plan limit of {{max}} personal projects."
+    },
+    "category": {
+      "notFound": "The requested category was not found.",
+      "nameAlreadyExists": "A category named '{{name}}' already exists in this project."
+    },
+    "channel": {
+      "notFound": "The requested channel was not found.",
+      "accessDenied": "You do not have access to this channel.",
+      "manageDenied": "You do not have permission to manage categories or channels in this project.",
+      "nameAlreadyExists": "A channel named '{{name}}' already exists in this category."
+    },
     "validation": {
       "required": "This field is required.",
       "usernameRequired": "Username is required.",

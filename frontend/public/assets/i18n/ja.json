@@ -524,6 +524,23 @@
       "invalidShortcutKey": "各ショートカットには有効なキーを設定してください。",
       "shortcutsSaveError": "キーボードショートカットを保存できませんでした。"
     },
+    "project": {
+      "notFound": "指定されたプロジェクトが見つかりません。",
+      "accessDenied": "このプロジェクトへのアクセス権がありません。",
+      "manageDenied": "このプロジェクトを管理する権限がありません。",
+      "ownerRequired": "この操作はプロジェクトのオーナーのみ実行できます。",
+      "freeLimitReached": "Freeプランの上限（個人プロジェクト{{max}}件）に達しています。"
+    },
+    "category": {
+      "notFound": "指定されたカテゴリーが見つかりません。",
+      "nameAlreadyExists": "カテゴリー「{{name}}」はこのプロジェクトに既に存在します。"
+    },
+    "channel": {
+      "notFound": "指定されたチャンネルが見つかりません。",
+      "accessDenied": "このチャンネルへのアクセス権がありません。",
+      "manageDenied": "このプロジェクトでカテゴリーやチャンネルを管理する権限がありません。",
+      "nameAlreadyExists": "チャンネル「{{name}}」はこのカテゴリーに既に存在します。"
+    },
     "validation": {
       "required": "この項目は必須です。",
       "usernameRequired": "ユーザー名は必須です。",

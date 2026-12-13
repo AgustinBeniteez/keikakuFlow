@@ -524,6 +524,23 @@
       "invalidShortcutKey": "Cada atajo debe tener una tecla válida.",
       "shortcutsSaveError": "No se pudieron guardar los atajos de teclado."
     },
+    "project": {
+      "notFound": "No se encontró el proyecto solicitado.",
+      "accessDenied": "No tienes acceso a este proyecto.",
+      "manageDenied": "No tienes permisos para administrar este proyecto.",
+      "ownerRequired": "Solo el propietario del proyecto puede realizar esta acción.",
+      "freeLimitReached": "Has alcanzado el límite de {{max}} proyectos personales del plan Free."
+    },
+    "category": {
+      "notFound": "No se encontró la categoría solicitada.",
+      "nameAlreadyExists": "Ya existe una categoría llamada «{{name}}» en este proyecto."
+    },
+    "channel": {
+      "notFound": "No se encontró el canal solicitado.",
+      "accessDenied": "No tienes acceso a este canal.",
+      "manageDenied": "No tienes permisos para gestionar categorías o canales en este proyecto.",
+      "nameAlreadyExists": "Ya existe un canal llamado «{{name}}» en esta categoría."
+    },
     "validation": {
       "required": "Este campo es obligatorio.",
       "usernameRequired": "El nombre de usuario es obligatorio.",
