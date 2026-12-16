@@ -33,6 +33,13 @@ export const routes: Routes = [
       import('./pages/settings/settings-page.component').then((m) => m.SettingsPageComponent),
   },
   {
+    path: 'excalidraw-test',
+    loadComponent: () =>
+      import('./pages/excalidraw-test/excalidraw-test-page.component').then(
+        (m) => m.ExcalidrawTestPageComponent,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
