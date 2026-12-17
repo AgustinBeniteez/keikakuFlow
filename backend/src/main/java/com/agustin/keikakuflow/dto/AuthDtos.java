@@ -1,9 +1,14 @@
 package com.agustin.keikakuflow.dto;
 
+import com.agustin.keikakuflow.dto.UserDtos.UserResponse;
+import com.agustin.keikakuflow.entity.User;
+import com.agustin.keikakuflow.entity.enums.SystemRole;
 import com.agustin.keikakuflow.exception.ValidacionNegocioException;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+
+import java.time.OffsetDateTime;
 
 public final class AuthDtos {
 
@@ -78,5 +83,43 @@ public final class AuthDtos {
             @Size(min = 8, max = 120, message = "La nueva contraseña debe tener al menos 8 caracteres")
             String newPassword
     ) {
+    }
+
+    public record LoginResponse(
+            String mensaje,
+            Long id,
+            String username,
+            String email,
+            String displayName,
+            String bio,
+            String avatarUrl,
+            SystemRole systemRole,
+            OffsetDateTime createdAt,
+            String token
+    ) {
+        public static LoginResponse from(String mensaje, User user, String token) {
+            return new LoginResponse(
+                    mensaje,
+                    user.getId(),
+                    user.getUsername(),
+                    user.getEmail(),
+                    user.getDisplayName(),
+                    user.getBio(),
+                    user.getAvatarUrl(),
+                    user.getSystemRole(),
+                    user.getCreatedAt(),
+                    token
+            );
+        }
+    }
+
+    public record AuthResponse(
+            String mensaje,
+            UserResponse usuario,
+            String token
+    ) {
+        public static AuthResponse from(String mensaje, User user, String token) {
+            return new AuthResponse(mensaje, UserResponse.from(user), token);
+        }
     }
 }
