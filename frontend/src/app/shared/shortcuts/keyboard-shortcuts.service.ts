@@ -45,6 +45,7 @@ export class KeyboardShortcutsService {
   readonly newNoteShortcut = computed(() => this.shortcuts().newNote);
   readonly newSprintShortcut = computed(() => this.shortcuts().newSprint);
   readonly searchLabel = computed(() => this.formatBinding(this.searchShortcut()));
+  readonly searchKeys = computed(() => this.getKeys(this.searchShortcut()));
 
   constructor() {
     effect(() => {
@@ -94,7 +95,7 @@ export class KeyboardShortcutsService {
     );
   }
 
-  formatBinding(binding: ShortcutBinding, separator = ' '): string {
+  getKeys(binding: ShortcutBinding): string[] {
     const parts: string[] = [];
     if (binding.ctrl) parts.push('Ctrl');
     if (binding.meta) parts.push('Cmd');
@@ -103,7 +104,11 @@ export class KeyboardShortcutsService {
 
     const keyLabel = binding.key.length === 1 ? binding.key.toUpperCase() : binding.key;
     parts.push(keyLabel);
-    return parts.join(separator);
+    return parts;
+  }
+
+  formatBinding(binding: ShortcutBinding, separator = ' '): string {
+    return this.getKeys(binding).join(separator);
   }
 
   private loadInitialShortcuts(): AppShortcuts {

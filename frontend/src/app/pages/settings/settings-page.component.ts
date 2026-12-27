@@ -312,17 +312,17 @@ export class SettingsPageComponent implements OnInit {
     {
       action: 'search' as const,
       labelKey: 'accountSettings.shortcuts.items.search',
-      combo: this.shortcutsService.formatBinding(this.shortcutsService.searchShortcut(), ' + '),
+      keys: this.shortcutsService.getKeys(this.shortcutsService.searchShortcut()),
     },
     {
       action: 'newNote' as const,
       labelKey: 'accountSettings.shortcuts.items.newNote',
-      combo: this.shortcutsService.formatBinding(this.shortcutsService.newNoteShortcut(), ' + '),
+      keys: this.shortcutsService.getKeys(this.shortcutsService.newNoteShortcut()),
     },
     {
       action: 'newSprint' as const,
       labelKey: 'accountSettings.shortcuts.items.newSprint',
-      combo: this.shortcutsService.formatBinding(this.shortcutsService.newSprintShortcut(), ' + '),
+      keys: this.shortcutsService.getKeys(this.shortcutsService.newSprintShortcut()),
     },
   ]);
 
