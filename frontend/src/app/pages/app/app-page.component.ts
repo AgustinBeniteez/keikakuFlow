@@ -21,13 +21,19 @@ import { NewProjectModalComponent } from './components/new-project-modal.compone
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-screen bg-surface-page text-text-main flex flex-col">
+    <div
+      class="min-h-screen bg-surface-page text-text-main flex flex-col"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
       <kf-navbar homeRoute="/app" (logoutClick)="onLogout()" />
 
       <div class="flex-1 flex flex-col md:flex-row min-h-0">
         <kf-project-switcher
+          [mobileOpen]="mobileRailOpen()"
           (projectSelect)="onProjectSelect($event)"
           (newProjectClick)="openNewProjectModal()"
+          (closeRequest)="closeMobileRail()"
         />
 
         <main
@@ -64,6 +70,10 @@ export class AppPageComponent implements OnInit {
   private readonly projectsService = inject(ProjectsService);
 
   protected readonly showNewProjectModal = signal(false);
+  protected readonly mobileRailOpen = signal(false);
+
+  private touchStartX = 0;
+  private touchStartY = 0;
 
   ngOnInit(): void {
     if (this.authService.token()) {
@@ -71,6 +81,39 @@ export class AppPageComponent implements OnInit {
       void this.authService.fetchSettings();
       void this.projectsService.loadProjects();
     }
+  }
+
+  protected onTouchStart(event: TouchEvent): void {
+    if (event.changedTouches.length === 0) {
+      return;
+    }
+    this.touchStartX = event.changedTouches[0].clientX;
+    this.touchStartY = event.changedTouches[0].clientY;
+  }
+
+  protected onTouchEnd(event: TouchEvent): void {
+    if (typeof window === 'undefined' || window.innerWidth >= 768 || event.changedTouches.length === 0) {
+      return;
+    }
+
+    const dx = event.changedTouches[0].clientX - this.touchStartX;
+    const dy = event.changedTouches[0].clientY - this.touchStartY;
+
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) {
+      return;
+    }
+
+    if (dx > 0) {
+      // Deslizar hacia la derecha -> abrir rail de proyectos
+      this.mobileRailOpen.set(true);
+    } else {
+      // Deslizar hacia la izquierda -> cerrar rail (y en el futuro abrir panel derecho)
+      this.mobileRailOpen.set(false);
+    }
+  }
+
+  protected closeMobileRail(): void {
+    this.mobileRailOpen.set(false);
   }
 
   protected openNewProjectModal(): void {
