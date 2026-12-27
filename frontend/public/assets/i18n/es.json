@@ -219,8 +219,10 @@
       "agenda": "Agenda"
     },
     "header": {
-      "title": "Tu espacio, en movimiento.",
-      "subtitle": "Hola, {{name}}. Esto es lo que tienes entre manos hoy.",
+      "greetingMorning": "Buenos días, {{name}}",
+      "greetingAfternoon": "Buenas tardes, {{name}}",
+      "greetingEvening": "Buenas noches, {{name}}",
+      "newCompany": "Nueva empresa",
       "newProject": "Nuevo proyecto"
     },
     "stats": {

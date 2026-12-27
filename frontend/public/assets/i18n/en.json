@@ -219,8 +219,10 @@
       "agenda": "Agenda"
     },
     "header": {
-      "title": "Your space, in motion.",
-      "subtitle": "Hello, {{name}}. Here is what's on your plate today.",
+      "greetingMorning": "Good morning, {{name}}",
+      "greetingAfternoon": "Good afternoon, {{name}}",
+      "greetingEvening": "Good evening, {{name}}",
+      "newCompany": "New company",
       "newProject": "New project"
     },
     "stats": {

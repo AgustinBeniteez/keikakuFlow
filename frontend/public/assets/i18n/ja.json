@@ -219,8 +219,10 @@
       "agenda": "予定"
     },
     "header": {
-      "title": "動き出す、あなたの空間。",
-      "subtitle": "こんにちは、{{name}}さん。本日のタスクと進捗です。",
+      "greetingMorning": "おはようございます、{{name}}さん",
+      "greetingAfternoon": "こんにちは、{{name}}さん",
+      "greetingEvening": "こんばんは、{{name}}さん",
+      "newCompany": "新規企業",
       "newProject": "新規プロジェクト"
     },
     "stats": {
