@@ -541,6 +541,11 @@
       "manageDenied": "No tienes permisos para gestionar categorías o canales en este proyecto.",
       "nameAlreadyExists": "Ya existe un canal llamado «{{name}}» en esta categoría."
     },
+    "canvas": {
+      "writeDenied": "No tienes permisos para editar esta pizarra.",
+      "invalidChannelType": "Este canal no es de tipo pizarra.",
+      "invalidDiagramJson": "Los datos del diagrama no tienen un formato JSON válido."
+    },
     "validation": {
       "required": "Este campo es obligatorio.",
       "usernameRequired": "El nombre de usuario es obligatorio.",

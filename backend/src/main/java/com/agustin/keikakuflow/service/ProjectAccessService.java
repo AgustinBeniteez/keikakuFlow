@@ -180,6 +180,24 @@ public class ProjectAccessService {
         return isChannelVisible(channel, access, override);
     }
 
+    public boolean canWriteChannel(Channel channel, ProjectAccessContext access) {
+        if (!canViewChannel(channel, access)) {
+            return false;
+        }
+        if (access.hasFullChannelVisibility()) {
+            return true;
+        }
+        if (access.member() == null) {
+            return false;
+        }
+        Optional<ChannelPermission> override = channelPermissionRepository
+                .findByChannelIdAndRoleId(channel.getId(), access.member().getRole().getId());
+        if (override.isPresent()) {
+            return Boolean.TRUE.equals(override.get().getCanWrite());
+        }
+        return access.canSendMessages();
+    }
+
     private boolean isChannelVisible(Channel channel, ProjectAccessContext access, ChannelPermission override) {
         if (override != null) {
             return Boolean.TRUE.equals(override.getCanView());
