@@ -541,6 +541,11 @@
       "manageDenied": "このプロジェクトでカテゴリーやチャンネルを管理する権限がありません。",
       "nameAlreadyExists": "チャンネル「{{name}}」はこのカテゴリーに既に存在します。"
     },
+    "canvas": {
+      "writeDenied": "このボードを編集する権限がありません。",
+      "invalidChannelType": "このチャンネルはボードタイプではありません。",
+      "invalidDiagramJson": "図のデータが有効なJSON形式ではありません。"
+    },
     "validation": {
       "required": "この項目は必須です。",
       "usernameRequired": "ユーザー名は必須です。",

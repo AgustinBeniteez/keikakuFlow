@@ -541,6 +541,11 @@
       "manageDenied": "You do not have permission to manage categories or channels in this project.",
       "nameAlreadyExists": "A channel named '{{name}}' already exists in this category."
     },
+    "canvas": {
+      "writeDenied": "You do not have permission to edit this board.",
+      "invalidChannelType": "This channel is not a board channel.",
+      "invalidDiagramJson": "The diagram data is not valid JSON."
+    },
     "validation": {
       "required": "This field is required.",
       "usernameRequired": "Username is required.",
