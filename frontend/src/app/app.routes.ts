@@ -40,6 +40,12 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'canvas',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/canvas/canvas-page.component').then((m) => m.CanvasPageComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
