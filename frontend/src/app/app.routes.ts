@@ -33,19 +33,6 @@ export const routes: Routes = [
       import('./pages/settings/settings-page.component').then((m) => m.SettingsPageComponent),
   },
   {
-    path: 'excalidraw-test',
-    loadComponent: () =>
-      import('./pages/excalidraw-test/excalidraw-test-page.component').then(
-        (m) => m.ExcalidrawTestPageComponent,
-      ),
-  },
-  {
-    path: 'canvas',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./pages/canvas/canvas-page.component').then((m) => m.CanvasPageComponent),
-  },
-  {
     path: '**',
     redirectTo: '',
   },
