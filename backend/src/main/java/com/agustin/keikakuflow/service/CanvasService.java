@@ -13,6 +13,9 @@ import com.agustin.keikakuflow.repository.CanvasRepository;
 import com.agustin.keikakuflow.repository.ChannelRepository;
 import com.agustin.keikakuflow.repository.UserRepository;
 import com.agustin.keikakuflow.service.ProjectAccessService.ProjectAccessContext;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,16 +32,19 @@ public class CanvasService {
     private final ChannelRepository channelRepository;
     private final CanvasRepository canvasRepository;
     private final UserRepository userRepository;
+    private final ObjectMapper objectMapper;
 
     public CanvasService(
             ProjectAccessService accessService,
             ChannelRepository channelRepository,
             CanvasRepository canvasRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            ObjectMapper objectMapper) {
         this.accessService = accessService;
         this.channelRepository = channelRepository;
         this.canvasRepository = canvasRepository;
         this.userRepository = userRepository;
+        this.objectMapper = objectMapper;
     }
 
     public CanvasResponse obtenerPorCanal(Long projectId, Long channelId, Long userId) {
@@ -68,6 +74,8 @@ public class CanvasService {
                     "apiErrors.canvas.writeDenied",
                     "No tienes permisos para editar esta pizarra");
         }
+
+        validarJsonDiagrama(datos.diagramData());
 
         Canvas canvas = obtenerOCrearLienzo(channel, userId);
 
@@ -120,5 +128,20 @@ public class CanvasService {
         nuevoCanvas.setDiagramData(ChannelService.EMPTY_EXCALIDRAW_JSON);
         nuevoCanvas.setLastModifiedBy(creator);
         return canvasRepository.save(nuevoCanvas);
+    }
+
+    private void validarJsonDiagrama(String diagramData) {
+        try {
+            JsonNode nodo = objectMapper.readTree(diagramData);
+            if (nodo == null || !nodo.isObject()) {
+                throw new ValidacionNegocioException(
+                        "apiErrors.canvas.invalidDiagramJson",
+                        "Los datos del diagrama deben ser un objeto JSON válido");
+            }
+        } catch (JsonProcessingException ex) {
+            throw new ValidacionNegocioException(
+                    "apiErrors.canvas.invalidDiagramJson",
+                    "Los datos del diagrama no tienen un formato JSON válido");
+        }
     }
 }
