@@ -10,13 +10,12 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ProjectSummary, ProjectsService } from '../../projects/projects.service';
+import { ProjectsService } from '../../projects/projects.service';
 import { KeyboardShortcutsService } from '../../shortcuts/keyboard-shortcuts.service';
 import { CurrentUserService } from '../../user/current-user.service';
 import { LogoComponent } from '../logo/logo.component';
 import { SvgIconComponent } from '../svg-icon/svg-icon.component';
 import { NavbarUserMenuComponent } from './navbar-user-menu.component';
-import { ProjectSwitcherComponent } from './project-switcher.component';
 
 /** Barra de navegación principal de la aplicación KeikakuFlow. */
 @Component({
@@ -27,7 +26,6 @@ import { ProjectSwitcherComponent } from './project-switcher.component';
     TranslatePipe,
     LogoComponent,
     SvgIconComponent,
-    ProjectSwitcherComponent,
     NavbarUserMenuComponent,
   ],
   templateUrl: './navbar.component.html',
@@ -49,8 +47,6 @@ export class NavbarComponent {
   readonly showWordmark = input(true);
 
   readonly homeClick = output<void>();
-  readonly projectSelect = output<ProjectSummary>();
-  readonly newProjectClick = output<void>();
   readonly searchChange = output<string>();
   readonly searchSubmit = output<string>();
   readonly notificationsClick = output<void>();

@@ -2,17 +2,19 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { Router } from '@angular/router';
 import { AuthService } from '../../shared/auth/auth.service';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
+import { ProjectSwitcherComponent } from '../../shared/components/navbar/project-switcher.component';
 import { ProjectSummary, ProjectsService } from '../../shared/projects/projects.service';
 import { HomeHeaderComponent } from './components/home-header.component';
 import { HomeProjectsComponent } from './components/home-projects.component';
 import { NewProjectModalComponent } from './components/new-project-modal.component';
 
-/** Página principal de la aplicación (/app) estructurada por bloques modulares (Bento Zen). */
+/** Página principal de la aplicación (/app) estructurada con rail izquierdo estilo Discord + Bento Zen. */
 @Component({
   selector: 'app-page',
   standalone: true,
   imports: [
     NavbarComponent,
+    ProjectSwitcherComponent,
     HomeHeaderComponent,
     HomeProjectsComponent,
     NewProjectModalComponent,
@@ -20,28 +22,32 @@ import { NewProjectModalComponent } from './components/new-project-modal.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-surface-page text-text-main flex flex-col">
-      <kf-navbar
-        homeRoute="/app"
-        (newProjectClick)="openNewProjectModal()"
-        (projectSelect)="onProjectSelect($event)"
-        (logoutClick)="onLogout()"
-      />
+      <kf-navbar homeRoute="/app" (logoutClick)="onLogout()" />
 
-      <main class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-        <kf-home-header
-          (newCompanyClick)="onNewCompany()"
+      <div class="flex-1 flex flex-col md:flex-row min-h-0">
+        <kf-project-switcher
+          (projectSelect)="onProjectSelect($event)"
           (newProjectClick)="openNewProjectModal()"
         />
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-8 space-y-6">
-            <kf-home-projects
-              (projectSelect)="onProjectSelect($event)"
-              (newProjectClick)="openNewProjectModal()"
-            />
+        <main
+          class="flex-1 min-w-0 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8"
+        >
+          <kf-home-header
+            (newCompanyClick)="onNewCompany()"
+            (newProjectClick)="openNewProjectModal()"
+          />
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 space-y-6">
+              <kf-home-projects
+                (projectSelect)="onProjectSelect($event)"
+                (newProjectClick)="openNewProjectModal()"
+              />
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
 
       @if (showNewProjectModal()) {
         <kf-new-project-modal
