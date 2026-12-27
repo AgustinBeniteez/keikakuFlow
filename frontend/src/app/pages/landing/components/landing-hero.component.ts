@@ -18,13 +18,6 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
       ></div>
 
       <div class="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 text-center">
-        <!-- Eyebrow -->
-        <p
-          class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-text-muted mb-6 sm:mb-8"
-        >
-          {{ 'landing.hero.eyebrow' | translate }}
-        </p>
-
         <!-- Logo protagonista -->
         <div class="flex justify-center mb-5 sm:mb-6">
           <kf-logo size="lg" class="sm:scale-115 origin-center" />
@@ -61,12 +54,6 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
             <kf-icon name="icon-chevron-right" class="w-4 h-4 text-text-muted" />
           </a>
         </div>
-
-        <!-- Micro nota -->
-        <p class="mt-5 inline-flex items-center justify-center gap-1.5 text-xs text-text-muted/90">
-          <kf-icon name="icon-premium" class="w-3.5 h-3.5 text-brand-link" />
-          <span>{{ 'landing.hero.note' | translate }}</span>
-        </p>
       </div>
     </section>
   `,

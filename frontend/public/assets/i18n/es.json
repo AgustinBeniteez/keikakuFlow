@@ -45,22 +45,15 @@
     },
     "header": {
       "profileTitle": "Personaliza tu Perfil",
-      "profileSubtitle": "Personaliza cómo te ven y cómo funciona tu espacio.",
       "accountTitle": "Mi cuenta",
-      "accountSubtitle": "Gestiona tu correo electrónico, seguridad y sesión activa.",
       "notificationsTitle": "Notificaciones",
-      "notificationsSubtitle": "Configura qué avisos y recordatorios deseas recibir.",
       "privacyTitle": "Privacidad",
-      "privacySubtitle": "Controla qué información compartes dentro de tus proyectos.",
-      "billingTitle": "Mi plan y facturación",
-      "billingSubtitle": "Consulta el estado de tu plan actual y los límites de tu espacio."
+      "billingTitle": "Mi plan y facturación"
     },
     "profile": {
       "cardTitle": "Perfil público",
       "defaultName": "Usuario KeikakuFlow",
       "defaultHandle": "usuario",
-      "avatarPrompt": "La subida de foto estará disponible próximamente.",
-      "avatarSoon": "La foto de perfil se mantiene solo como URL en el modelo por ahora.",
       "changeAvatar": "Cambiar foto",
       "removeAvatar": "Eliminar foto",
       "avatarErrorSize": "La imagen supera el límite de {{maxMb}} MB.",
@@ -70,23 +63,18 @@
       "usernamePlaceholder": "nombre_usuario",
       "bioLabel": "Acerca de mí",
       "bioPlaceholder": "Diseñando sistemas claros para equipos que avanzan...",
-      "bioHint": "Así te verán en tus proyectos y notas compartidas.",
-      "bioMaxHint": "Máximo {{max}} caracteres.",
       "bioMaxError": "La descripción no puede superar los {{max}} caracteres.",
       "usernameInvalid": "El nombre de usuario debe tener entre {{min}} y {{max}} caracteres."
     },
     "appearance": {
       "title": "Apariencia",
-      "subtitle": "Elige el aspecto de tu espacio.",
       "light": "Claro",
       "dark": "Oscuro",
       "system": "Sistema"
     },
     "language": {
       "title": "Idioma y región",
-      "subtitle": "Selecciona el idioma de tu cuenta.",
-      "label": "Idioma",
-      "hint": "Los cambios se aplicarán al instante en todo tu espacio."
+      "label": "Idioma"
     },
     "shortcuts": {
       "title": "Atajos de teclado",
@@ -102,7 +90,6 @@
       }
     },
     "footer": {
-      "hint": "Los cambios se aplicarán en tu cuenta.",
       "saving": "Guardando cambios...",
       "saved": "Cambios guardados en tu cuenta.",
       "saveError": "No se pudieron guardar los cambios.",
@@ -122,7 +109,6 @@
       "saveAccount": "Guardar correo",
       "accountSaved": "Correo electrónico actualizado.",
       "passwordTitle": "Seguridad y contraseña",
-      "passwordHint": "Introduce tu contraseña actual y elige una nueva de al menos {{min}} caracteres.",
       "currentPasswordLabel": "Contraseña actual",
       "newPasswordLabel": "Nueva contraseña",
       "newPasswordPlaceholder": "Mínimo {{min}} caracteres",
@@ -133,30 +119,22 @@
       "passwordMinError": "La nueva contraseña debe tener al menos {{min}} caracteres.",
       "passwordSaved": "Contraseña actualizada correctamente.",
       "passwordError": "No se pudo actualizar la contraseña.",
-      "sessionTitle": "Sesión",
-      "sessionHint": "Cierra tu sesión actual en este dispositivo cuando termines."
+      "sessionTitle": "Sesión"
     },
     "notifications": {
       "mentionsTitle": "Menciones y respuestas",
-      "mentionsDesc": "Recibe avisos cuando te mencionen en notas o canales.",
       "tasksTitle": "Recordatorios de tareas",
-      "tasksDesc": "Notificaciones antes de la fecha límite de tus entregas.",
-      "digestTitle": "Resumen diario",
-      "digestDesc": "Un resumen breve cada mañana con tus tareas pendientes."
+      "digestTitle": "Resumen diario"
     },
     "privacy": {
       "presenceTitle": "Mostrar estado en línea",
-      "presenceDesc": "Permite que tu equipo vea cuándo estás activo en un proyecto.",
-      "profileTitle": "Perfil visible en espacios compartidos",
-      "profileDesc": "Muestra tu biografía y avatar a los colaboradores invitados."
+      "profileTitle": "Perfil visible en espacios compartidos"
     },
     "billing": {
       "planBadge": "Plan Personal",
       "planTitle": "KeikakuFlow Free",
-      "planDesc": "Cuenta gratuita para tus primeros proyectos personales.",
       "proBadge": "Suscripción Activa",
       "proTitle": "KeikakuFlow Pro",
-      "proDesc": "Incluye ventajas en tu cuenta personal y mejoras asignables a un proyecto (Boost).",
       "statusLabel": "Estado",
       "cardLabel": "Tarjeta terminada en",
       "projectsLimit": "Hasta {{count}} proyectos personales propios",
@@ -291,12 +269,10 @@
       "menuClose": "Cerrar menú"
     },
     "hero": {
-      "eyebrow": "ORGANIZACIÓN · COLABORACIÓN · FLUJO",
       "tagline": "Menos caos. Más flow.",
       "subtitle": "Organiza proyectos, conecta con tu equipo y mantén tus ideas en movimiento desde notas, pizarras, tareas y calendario en un solo espacio.",
       "primaryCta": "Crear espacio",
-      "secondaryCta": "Explorar funciones",
-      "note": "Pensado para empezar en segundos, sin configuraciones eternas"
+      "secondaryCta": "Explorar funciones"
     },
     "preview": {
       "caption": "Tu espacio de trabajo conectado en tiempo real"

@@ -27,6 +27,8 @@ export type SpriteIconName =
   | 'icon-more-vertical'
   | 'icon-shield'
   | 'icon-premium'
+  | 'icon-boost'
+  | 'icon-enterprise'
   | 'icon-ticket'
   | 'icon-trash-2'
   | 'icon-x'
@@ -68,9 +70,32 @@ export type SpriteIconName =
     class: 'inline-block shrink-0',
   },
   template: `
-    <svg class="block w-full h-full" aria-hidden="true">
-      <use [attr.href]="symbolHref()"></use>
-    </svg>
+    @if (name() === 'icon-premium') {
+      <img
+        src="assets/icons/subscription-badge.svg"
+        alt=""
+        aria-hidden="true"
+        class="block w-full h-full"
+      />
+    } @else if (name() === 'icon-boost') {
+      <img
+        src="assets/icons/boost-badge.svg"
+        alt=""
+        aria-hidden="true"
+        class="block w-full h-full"
+      />
+    } @else if (name() === 'icon-enterprise') {
+      <img
+        src="assets/icons/enterprise-badge.svg"
+        alt=""
+        aria-hidden="true"
+        class="block w-full h-full"
+      />
+    } @else {
+      <svg class="block w-full h-full" aria-hidden="true">
+        <use [attr.href]="symbolHref()"></use>
+      </svg>
+    }
   `,
 })
 export class SvgIconComponent {

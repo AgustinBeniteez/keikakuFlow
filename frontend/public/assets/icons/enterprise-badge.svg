@@ -1,0 +1,29 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8.5 7.5V5.4C8.5 4.3 9.4 3.5 10.5 3.5H13.5C14.6 3.5 15.5 4.3 15.5 5.4V7.5H13.7V5.6C13.7 5.3 13.4 5.1 13.1 5.1H10.9C10.6 5.1 10.3 5.3 10.3 5.6V7.5H8.5Z" fill="url(#paint0_linear_293_1143)"/>
+  <path d="M3 11.5H21V18.2C21 19.6 19.9 20.7 18.5 20.7H5.5C4.1 20.7 3 19.6 3 18.2V11.5Z" fill="url(#paint1_linear_293_1143)"/>
+  <path d="M12 13L21 11.5V18.2C21 19.6 19.9 20.7 18.5 20.7H12V13Z" fill="url(#paint2_linear_293_1143)"/>
+  <path d="M5.5 7.2998H18.5C19.9 7.2998 21 8.3998 21 9.7998V12.1998L12 14.1998L3 12.1998V9.7998C3 8.3998 4.1 7.2998 5.5 7.2998Z" fill="url(#paint3_linear_293_1143)"/>
+  <path d="M5.6001 8H12.0001L11.2001 9.1H4.6001C4.8001 8.4 5.1001 8 5.6001 8Z" fill="#FEF5F9"/>
+  <path d="M3 12L12 14L21 12V13.1L12 15.1L3 13.1V12Z" fill="#17131F"/>
+  <path d="M9.6001 11.5996H14.4001V15.7996L12.0001 16.9996L9.6001 15.7996V11.5996Z" fill="#17131F"/>
+  <path d="M10.6001 12.4004H13.4001V14.0004H10.6001V12.4004Z" fill="#FEF5F9"/>
+  <path d="M10.6001 14H13.4001V15.1L12.0001 15.9L10.6001 15.1V14Z" fill="#F29BC7"/>
+  <defs>
+    <linearGradient id="paint0_linear_293_1143" x1="8.5" y1="3.5" x2="11.9462" y2="9.53077" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BCA0FA"/>
+      <stop offset="1" stop-color="#F7C5DF"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_293_1143" x1="3" y1="11.5" x2="10.4565" y2="26.0889" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#F29BC7"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_293_1143" x1="12" y1="11.5" x2="21.1978" y2="20.4978" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6140AC"/>
+      <stop offset="1" stop-color="#A96D8B"/>
+    </linearGradient>
+    <linearGradient id="paint3_linear_293_1143" x1="3" y1="7.2998" x2="7.61225" y2="19.3318" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BCA0FA"/>
+      <stop offset="1" stop-color="#F7C5DF"/>
+    </linearGradient>
+  </defs>
+</svg>
