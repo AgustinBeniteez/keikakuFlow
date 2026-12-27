@@ -54,12 +54,6 @@ import { SvgIconComponent } from '../../../shared/components/svg-icon/svg-icon.c
             <kf-icon name="icon-chevron-right" class="w-4 h-4 text-text-muted" />
           </a>
         </div>
-
-        <!-- Micro nota -->
-        <p class="mt-5 inline-flex items-center justify-center gap-1.5 text-xs text-text-muted/90">
-          <kf-icon name="icon-premium" class="w-3.5 h-3.5 text-brand-link" />
-          <span>{{ 'landing.hero.note' | translate }}</span>
-        </p>
       </div>
     </section>
   `,
