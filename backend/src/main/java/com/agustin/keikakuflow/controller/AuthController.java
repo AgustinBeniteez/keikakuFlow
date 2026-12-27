@@ -37,34 +37,18 @@ public class AuthController {
     }
 
     @PostMapping("/registro")
-    public ResponseEntity<Map<String, Object>> registrar(@Valid @RequestBody RegistroRequest datos) {
+    public ResponseEntity<AuthResponse> registrar(@Valid @RequestBody RegistroRequest datos) {
         User usuario = userService.registrar(datos);
         String token = jwtService.generarToken(usuario);
-
-        Map<String, Object> respuesta = new LinkedHashMap<>();
-        respuesta.put("mensaje", "Usuario registrado correctamente");
-        respuesta.put("usuario", UserResponse.from(usuario));
-        respuesta.put("token", token);
-        return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(AuthResponse.from("Usuario registrado correctamente", usuario, token));
     }
 
     @PostMapping("/login")
-    public Map<String, Object> login(@Valid @RequestBody LoginRequest credenciales) {
+    public LoginResponse login(@Valid @RequestBody LoginRequest credenciales) {
         User usuario = userService.autenticar(credenciales.resolverIdentificador(), credenciales.password());
         String token = jwtService.generarToken(usuario);
-
-        Map<String, Object> respuesta = new LinkedHashMap<>();
-        respuesta.put("mensaje", "Login correcto");
-        respuesta.put("id", usuario.getId());
-        respuesta.put("username", usuario.getUsername());
-        respuesta.put("email", usuario.getEmail());
-        respuesta.put("displayName", usuario.getDisplayName());
-        respuesta.put("bio", usuario.getBio());
-        respuesta.put("avatarUrl", usuario.getAvatarUrl());
-        respuesta.put("systemRole", usuario.getSystemRole());
-        respuesta.put("createdAt", usuario.getCreatedAt());
-        respuesta.put("token", token);
-        return respuesta;
+        return LoginResponse.from("Login correcto", usuario, token);
     }
 
     @GetMapping("/perfil")
@@ -74,18 +58,13 @@ public class AuthController {
     }
 
     @PutMapping("/perfil")
-    public Map<String, Object> actualizarPerfil(
+    public AuthResponse actualizarPerfil(
             @RequestHeader(value = "Authorization", required = false) String authHeader,
             @Valid @RequestBody PerfilUpdateRequest datos) {
         Claims claims = jwtService.validarHeader(authHeader);
         User actualizado = userService.actualizarPerfilUsuario(jwtService.obtenerUsuarioId(claims), datos);
         String nuevoToken = jwtService.generarToken(actualizado);
-
-        Map<String, Object> respuesta = new LinkedHashMap<>();
-        respuesta.put("mensaje", "Perfil actualizado correctamente");
-        respuesta.put("usuario", UserResponse.from(actualizado));
-        respuesta.put("token", nuevoToken);
-        return respuesta;
+        return AuthResponse.from("Perfil actualizado correctamente", actualizado, nuevoToken);
     }
 
     @PutMapping("/password")
