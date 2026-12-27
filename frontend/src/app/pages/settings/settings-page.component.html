@@ -174,9 +174,6 @@
           <h1 class="text-2xl sm:text-[26px] font-bold tracking-tight text-text-main">
             {{ headerTitleKey() | translate }}
           </h1>
-          <p class="mt-1 text-sm text-text-muted">
-            {{ headerSubtitleKey() | translate }}
-          </p>
         </div>
 
         <button
@@ -217,9 +214,6 @@
                 <p class="text-sm font-semibold text-text-main truncate">
                   {{ draftDisplayName() || ('accountSettings.profile.defaultName' | translate) }}
                 </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.profile.avatarPrompt' | translate }}
-                </p>
 
                 <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <button
@@ -238,10 +232,6 @@
                     {{ 'accountSettings.profile.removeAvatar' | translate }}
                   </button>
                 </div>
-
-                <p class="mt-1.5 text-[11px] text-text-muted">
-                  {{ 'accountSettings.profile.avatarSoon' | translate }}
-                </p>
               </div>
             </div>
 
@@ -309,11 +299,6 @@
                   <kf-icon name="icon-x" class="w-3.5 h-3.5 shrink-0" />
                   <span>{{ 'accountSettings.profile.bioMaxError' | translate: bioParams }}</span>
                 </p>
-              } @else {
-                <p class="text-[11px] text-text-muted">
-                  {{ 'accountSettings.profile.bioHint' | translate }}
-                  · {{ 'accountSettings.profile.bioMaxHint' | translate: bioParams }}
-                </p>
               }
             </div>
           </section>
@@ -330,9 +315,6 @@
               <h2 class="text-sm font-semibold text-text-main">
                 {{ 'accountSettings.appearance.title' | translate }}
               </h2>
-              <p class="mt-1 text-xs text-text-muted">
-                {{ 'accountSettings.appearance.subtitle' | translate }}
-              </p>
 
               <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" [attr.aria-label]="'accountSettings.appearance.title' | translate">
                 @for (option of themeOptions; track option.id) {
@@ -380,9 +362,6 @@
               <h2 class="text-sm font-semibold text-text-main">
                 {{ 'accountSettings.language.title' | translate }}
               </h2>
-              <p class="mt-1 text-xs text-text-muted">
-                {{ 'accountSettings.language.subtitle' | translate }}
-              </p>
 
               <div class="mt-4 flex flex-col gap-1.5">
                 <label
@@ -403,9 +382,6 @@
                     </option>
                   }
                 </select>
-                <p class="mt-1 text-[11px] text-text-muted">
-                  {{ 'accountSettings.language.hint' | translate }}
-                </p>
               </div>
             </section>
           </div>
@@ -487,22 +463,17 @@
             <section
               class="rounded-2xl border border-border-subtle/80 bg-surface-card px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
             >
-              <p
-                class="text-xs"
-                [class]="
-                  profileErrorText() || profileErrorKey()
-                    ? 'text-error font-medium'
-                    : 'text-text-muted'
-                "
-              >
+              <div>
                 @if (profileErrorText() || profileErrorKey()) {
-                  {{ profileErrorText() || (profileErrorKey()! | translate: usernameParams) }}
+                  <p class="text-xs text-error font-medium">
+                    {{ profileErrorText() || (profileErrorKey()! | translate: usernameParams) }}
+                  </p>
                 } @else if (isSavingProfile()) {
-                  {{ 'accountSettings.footer.saving' | translate }}
-                } @else {
-                  {{ 'accountSettings.footer.hint' | translate }}
+                  <p class="text-xs text-text-muted">
+                    {{ 'accountSettings.footer.saving' | translate }}
+                  </p>
                 }
-              </p>
+              </div>
 
               <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5">
                 <button
@@ -618,9 +589,6 @@
             <h2 class="text-sm font-semibold text-text-main">
               {{ 'accountSettings.account.passwordTitle' | translate }}
             </h2>
-            <p class="mt-1 text-xs text-text-muted">
-              {{ 'accountSettings.account.passwordHint' | translate: passwordParams }}
-            </p>
 
             <form (submit)="changePassword($event)" class="mt-4 flex flex-col gap-3" novalidate>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -712,14 +680,9 @@
           <section
             class="rounded-2xl border border-border-subtle/80 bg-surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
           >
-            <div>
-              <h2 class="text-sm font-semibold text-text-main">
-                {{ 'accountSettings.account.sessionTitle' | translate }}
-              </h2>
-              <p class="mt-1 text-xs text-text-muted">
-                {{ 'accountSettings.account.sessionHint' | translate }}
-              </p>
-            </div>
+            <h2 class="text-sm font-semibold text-text-main">
+              {{ 'accountSettings.account.sessionTitle' | translate }}
+            </h2>
 
             <button
               type="button"
@@ -743,14 +706,9 @@
           }
           <section class="rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
             <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-              <div>
-                <p class="text-sm font-semibold text-text-main">
-                  {{ 'accountSettings.notifications.mentionsTitle' | translate }}
-                </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.notifications.mentionsDesc' | translate }}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-text-main">
+                {{ 'accountSettings.notifications.mentionsTitle' | translate }}
+              </p>
               <input
                 type="checkbox"
                 class="toggle toggle-secondary toggle-sm"
@@ -760,14 +718,9 @@
             </label>
 
             <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-              <div>
-                <p class="text-sm font-semibold text-text-main">
-                  {{ 'accountSettings.notifications.tasksTitle' | translate }}
-                </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.notifications.tasksDesc' | translate }}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-text-main">
+                {{ 'accountSettings.notifications.tasksTitle' | translate }}
+              </p>
               <input
                 type="checkbox"
                 class="toggle toggle-secondary toggle-sm"
@@ -777,14 +730,9 @@
             </label>
 
             <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-              <div>
-                <p class="text-sm font-semibold text-text-main">
-                  {{ 'accountSettings.notifications.digestTitle' | translate }}
-                </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.notifications.digestDesc' | translate }}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-text-main">
+                {{ 'accountSettings.notifications.digestTitle' | translate }}
+              </p>
               <input
                 type="checkbox"
                 class="toggle toggle-secondary toggle-sm"
@@ -806,14 +754,9 @@
           }
           <section class="rounded-2xl border border-border-subtle/80 bg-surface-card divide-y divide-border-subtle/60">
             <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-              <div>
-                <p class="text-sm font-semibold text-text-main">
-                  {{ 'accountSettings.privacy.presenceTitle' | translate }}
-                </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.privacy.presenceDesc' | translate }}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-text-main">
+                {{ 'accountSettings.privacy.presenceTitle' | translate }}
+              </p>
               <input
                 type="checkbox"
                 class="toggle toggle-secondary toggle-sm"
@@ -823,14 +766,9 @@
             </label>
 
             <label class="flex items-center justify-between gap-4 p-5 cursor-pointer">
-              <div>
-                <p class="text-sm font-semibold text-text-main">
-                  {{ 'accountSettings.privacy.profileTitle' | translate }}
-                </p>
-                <p class="text-xs text-text-muted mt-0.5">
-                  {{ 'accountSettings.privacy.profileDesc' | translate }}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-text-main">
+                {{ 'accountSettings.privacy.profileTitle' | translate }}
+              </p>
               <input
                 type="checkbox"
                 class="toggle toggle-secondary toggle-sm"
@@ -857,9 +795,6 @@
             <h2 class="mt-3 text-lg font-bold text-text-main">
               {{ 'accountSettings.billing.proTitle' | translate }} ({{ plan!.planName }})
             </h2>
-            <p class="mt-1 text-sm text-text-muted">
-              {{ 'accountSettings.billing.proDesc' | translate }}
-            </p>
 
             <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
               <li class="flex items-center gap-2">
@@ -897,9 +832,6 @@
             <h2 class="mt-3 text-lg font-bold text-text-main">
               {{ 'accountSettings.billing.planTitle' | translate }}
             </h2>
-            <p class="mt-1 text-sm text-text-muted">
-              {{ 'accountSettings.billing.planDesc' | translate }}
-            </p>
 
             <ul class="mt-4 flex flex-col gap-2 text-xs text-text-main">
               <li class="flex items-center gap-2">

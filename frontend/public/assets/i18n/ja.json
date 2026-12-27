@@ -45,22 +45,15 @@
     },
     "header": {
       "profileTitle": "プロフィールをカスタマイズ",
-      "profileSubtitle": "他のユーザーからの見え方やワークスペースの動作を設定します。",
       "accountTitle": "マイアカウント",
-      "accountSubtitle": "メールアドレス、セキュリティ、現在のセッションを管理します。",
       "notificationsTitle": "通知",
-      "notificationsSubtitle": "受け取りたい通知やリマインダーを設定します。",
       "privacyTitle": "プライバシー",
-      "privacySubtitle": "プロジェクト内で共有する情報を管理します。",
-      "billingTitle": "プランと請求",
-      "billingSubtitle": "現在のプラン状況とワークスペースの上限を確認します。"
+      "billingTitle": "プランと請求"
     },
     "profile": {
       "cardTitle": "公開プロフィール",
       "defaultName": "KeikakuFlow ユーザー",
       "defaultHandle": "user",
-      "avatarPrompt": "プロフィール写真のアップロードは近日公開予定です。",
-      "avatarSoon": "現在、プロフィール画像はモデル上のURLとしてのみ保持されます。",
       "changeAvatar": "写真を変更",
       "removeAvatar": "写真を削除",
       "avatarErrorSize": "画像サイズが {{maxMb}} MB の上限を超えています。",
@@ -70,23 +63,18 @@
       "usernamePlaceholder": "username",
       "bioLabel": "自己紹介",
       "bioPlaceholder": "前に進むチームのための明快な仕組みづくり...",
-      "bioHint": "共有プロジェクトやノートで他のメンバーに表示されます。",
-      "bioMaxHint": "最大{{max}}文字。",
       "bioMaxError": "自己紹介は{{max}}文字以内で入力してください。",
       "usernameInvalid": "ユーザー名は{{min}}〜{{max}}文字で入力してください。"
     },
     "appearance": {
       "title": "外観",
-      "subtitle": "ワークスペースの見た目を選択します。",
       "light": "ライト",
       "dark": "ダーク",
       "system": "システム"
     },
     "language": {
       "title": "言語と地域",
-      "subtitle": "アカウントの言語を選択します。",
-      "label": "言語",
-      "hint": "変更はワークスペース全体に即座に反映されます。"
+      "label": "言語"
     },
     "shortcuts": {
       "title": "キーボードショートカット",
@@ -102,7 +90,6 @@
       }
     },
     "footer": {
-      "hint": "変更はアカウントに適用されます。",
       "saving": "変更を保存中...",
       "saved": "アカウントに変更を保存しました。",
       "saveError": "変更を保存できませんでした。",
@@ -122,7 +109,6 @@
       "saveAccount": "メールを保存",
       "accountSaved": "メールアドレスを更新しました。",
       "passwordTitle": "セキュリティとパスワード",
-      "passwordHint": "現在のパスワードと{{min}}文字以上の新しいパスワードを入力してください。",
       "currentPasswordLabel": "現在のパスワード",
       "newPasswordLabel": "新しいパスワード",
       "newPasswordPlaceholder": "{{min}}文字以上",
@@ -133,30 +119,22 @@
       "passwordMinError": "新しいパスワードは{{min}}文字以上である必要があります。",
       "passwordSaved": "パスワードを更新しました。",
       "passwordError": "パスワードを更新できませんでした。",
-      "sessionTitle": "セッション",
-      "sessionHint": "作業が終わったらこのデバイスのセッションからログアウトできます。"
+      "sessionTitle": "セッション"
     },
     "notifications": {
       "mentionsTitle": "メンションと返信",
-      "mentionsDesc": "ノートやチャンネルでメンションされた際に通知を受け取ります。",
       "tasksTitle": "タスクリマインダー",
-      "tasksDesc": "期限が近づいたタスクの前に通知します。",
-      "digestTitle": "デイリーダイジェスト",
-      "digestDesc": "毎朝、未完了タスクの簡単なまとめを受け取ります。"
+      "digestTitle": "デイリーダイジェスト"
     },
     "privacy": {
       "presenceTitle": "オンライン状態を表示",
-      "presenceDesc": "プロジェクトでアクティブな状態をチームメンバーに表示します。",
-      "profileTitle": "共有スペースでプロフィールを公開",
-      "profileDesc": "招待された共同編集者に自己紹介とアバターを表示します。"
+      "profileTitle": "共有スペースでプロフィールを公開"
     },
     "billing": {
       "planBadge": "個人プラン",
       "planTitle": "KeikakuFlow Free",
-      "planDesc": "個人プロジェクトを始めるための無料アカウントです。",
       "proBadge": "有効なサブスクリプション",
       "proTitle": "KeikakuFlow Pro",
-      "proDesc": "個人アカウント特典と、任意のプロジェクトに割り当てられるブーストが含まれます。",
       "statusLabel": "ステータス",
       "cardLabel": "カード下4桁",
       "projectsLimit": "個人プロジェクト最大 {{count}}件",

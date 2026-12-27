@@ -308,21 +308,6 @@ export class SettingsPageComponent implements OnInit {
     }
   });
 
-  protected readonly headerSubtitleKey = computed(() => {
-    switch (this.activeNav()) {
-      case 'account':
-        return 'accountSettings.header.accountSubtitle';
-      case 'notifications':
-        return 'accountSettings.header.notificationsSubtitle';
-      case 'privacy':
-        return 'accountSettings.header.privacySubtitle';
-      case 'billing':
-        return 'accountSettings.header.billingSubtitle';
-      default:
-        return 'accountSettings.header.profileSubtitle';
-    }
-  });
-
   protected readonly shortcutItems = computed(() => [
     {
       action: 'search' as const,
