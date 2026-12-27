@@ -275,6 +275,40 @@
       "deliveryTag": "PRÓXIMA ENTREGA"
     }
   },
+  "workspace": {
+    "sidebar": {
+      "hub": "Inicio del Proyecto (Hub)",
+      "summary": "Resumen",
+      "calendar": "Calendario",
+      "newCategory": "Categoría",
+      "newChannel": "Canal",
+      "emptyCategories": "Aún no hay categorías ni canales."
+    },
+    "channelTypes": {
+      "CHAT": "Chat",
+      "DOC": "Documento",
+      "CANVAS": "Pizarra",
+      "TASKS": "Tareas"
+    },
+    "modals": {
+      "newCategoryTitle": "Nueva categoría",
+      "categoryNameLabel": "Nombre de la categoría",
+      "categoryNamePlaceholder": "Ej. General, Diseño, Backend...",
+      "createCategory": "Crear categoría",
+      "newChannelTitle": "Nuevo canal",
+      "categoryLabel": "Categoría",
+      "channelTypeLabel": "Tipo de canal",
+      "channelNameLabel": "Nombre del canal",
+      "channelNamePlaceholder": "Ej. general, pizarra, sprint-1...",
+      "privateChannel": "Canal privado",
+      "createChannel": "Crear canal",
+      "cancel": "Cancelar",
+      "nameRequired": "El nombre es obligatorio.",
+      "categoryRequired": "Selecciona una categoría.",
+      "createError": "No se pudo completar la creación."
+    },
+    "backToChannels": "Volver a canales"
+  },
   "landing": {
     "nav": {
       "features": "Funciones",

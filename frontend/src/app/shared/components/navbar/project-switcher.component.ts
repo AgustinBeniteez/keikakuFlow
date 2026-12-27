@@ -23,9 +23,13 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
     }
 
     <nav
-      class="fixed top-16 left-0 bottom-0 z-40 w-[68px] flex flex-col items-center gap-2.5 py-4 border-r border-border-subtle/70 bg-surface-subtle dark:bg-surface-deep transition-transform duration-200 ease-out md:static md:top-16 md:z-30 md:sticky md:min-h-[calc(100vh-4rem)] md:translate-x-0 md:bg-surface-subtle/60 md:dark:bg-surface-deep/70 md:overflow-visible"
-      [class.translate-x-0]="mobileOpen()"
-      [class.-translate-x-full]="!mobileOpen()"
+      class="fixed top-16 left-0 bottom-0 z-40 w-[68px] flex flex-col items-center gap-2.5 py-4 border-r border-border-subtle/70 bg-surface-subtle dark:bg-surface-deep md:static md:top-16 md:z-30 md:sticky md:min-h-[calc(100vh-4rem)] md:translate-x-0! md:transform-none! md:bg-surface-subtle/60 md:dark:bg-surface-deep/70 md:overflow-visible"
+      [class.translate-x-0]="dragOffsetPx() === null && mobileOpen()"
+      [class.-translate-x-full]="dragOffsetPx() === null && !mobileOpen()"
+      [class.transition-transform]="dragOffsetPx() === null"
+      [class.duration-200]="dragOffsetPx() === null"
+      [class.ease-out]="dragOffsetPx() === null"
+      [style.transform]="railTransform()"
       [attr.aria-label]="'nav.projects' | translate"
     >
       <!-- Botón Inicio -->
@@ -129,12 +133,23 @@ export class ProjectSwitcherComponent {
   /** Controla si el drawer lateral está visible en pantallas móviles (< md). */
   readonly mobileOpen = input(false);
 
+  /** Desplazamiento en píxeles durante el arrastre táctil en móvil (null cuando no se arrastra). */
+  readonly dragOffsetPx = input<number | null>(null);
+
   readonly homeClick = output<void>();
   readonly projectSelect = output<ProjectSummary>();
   readonly newProjectClick = output<void>();
   readonly closeRequest = output<void>();
 
   protected readonly activeProject = this.projectsService.activeProject;
+
+  protected railTransform(): string | null {
+    const drag = this.dragOffsetPx();
+    if (drag !== null) {
+      return `translate3d(${drag}px, 0, 0)`;
+    }
+    return null;
+  }
 
   protected homeButtonClasses(): string {
     const base = 'size-11 inline-flex items-center justify-center transition-all cursor-pointer';

@@ -117,8 +117,6 @@ public class ProjectService {
                 .role(ownerRole)
                 .build());
 
-        inicializarEstructuraBase(project, owner);
-
         ProjectAccessContext access = accessService.resolveAccess(project, userId);
         return toHubResponse(access);
     }
@@ -203,53 +201,6 @@ public class ProjectService {
                 .build());
 
         return ownerRole;
-    }
-
-    private void inicializarEstructuraBase(Project project, User owner) {
-        Category general = categoryRepository.save(Category.builder()
-                .project(project)
-                .name("General")
-                .position(0)
-                .build());
-
-        channelRepository.save(Channel.builder()
-                .category(general)
-                .name("general")
-                .type(ChannelType.CHAT)
-                .position(0)
-                .isPrivate(false)
-                .build());
-
-        channelRepository.save(Channel.builder()
-                .category(general)
-                .name("bienvenida")
-                .type(ChannelType.DOC)
-                .position(1)
-                .isPrivate(false)
-                .build());
-
-        Category planificacion = categoryRepository.save(Category.builder()
-                .project(project)
-                .name("Planificación")
-                .position(1)
-                .build());
-
-        channelRepository.save(Channel.builder()
-                .category(planificacion)
-                .name("tareas")
-                .type(ChannelType.TASKS)
-                .position(0)
-                .isPrivate(false)
-                .build());
-
-        Channel pizarra = channelRepository.save(Channel.builder()
-                .category(planificacion)
-                .name("pizarra")
-                .type(ChannelType.CANVAS)
-                .position(1)
-                .isPrivate(false)
-                .build());
-        channelService.crearLienzoInicial(pizarra, owner);
     }
 
     private ProjectSummaryResponse toSummaryResponse(Project project, ProjectAccessContext access) {

@@ -27,6 +27,14 @@ export const routes: Routes = [
       import('./pages/app/app-page.component').then((m) => m.AppPageComponent),
   },
   {
+    path: 'app/projects/:projectId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/project/project-workspace-page.component').then(
+        (m) => m.ProjectWorkspacePageComponent,
+      ),
+  },
+  {
     path: 'settings',
     canActivate: [authGuard],
     loadComponent: () =>

@@ -275,6 +275,40 @@
       "deliveryTag": "次回提出"
     }
   },
+  "workspace": {
+    "sidebar": {
+      "hub": "プロジェクトホーム (Hub)",
+      "summary": "概要",
+      "calendar": "カレンダー",
+      "newCategory": "カテゴリー",
+      "newChannel": "チャンネル",
+      "emptyCategories": "カテゴリーとチャンネルはまだありません。"
+    },
+    "channelTypes": {
+      "CHAT": "チャット",
+      "DOC": "ドキュメント",
+      "CANVAS": "ボード",
+      "TASKS": "タスク"
+    },
+    "modals": {
+      "newCategoryTitle": "新規カテゴリー",
+      "categoryNameLabel": "カテゴリー名",
+      "categoryNamePlaceholder": "例：一般、デザイン、バックエンド...",
+      "createCategory": "カテゴリーを作成",
+      "newChannelTitle": "新規チャンネル",
+      "categoryLabel": "カテゴリー",
+      "channelTypeLabel": "チャンネル種別",
+      "channelNameLabel": "チャンネル名",
+      "channelNamePlaceholder": "例：general、board、sprint-1...",
+      "privateChannel": "プライベートチャンネル",
+      "createChannel": "チャンネルを作成",
+      "cancel": "キャンセル",
+      "nameRequired": "名前は必須です。",
+      "categoryRequired": "カテゴリーを選択してください。",
+      "createError": "作成できませんでした。"
+    },
+    "backToChannels": "チャンネル一覧へ戻る"
+  },
   "landing": {
     "nav": {
       "features": "機能",

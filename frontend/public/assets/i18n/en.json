@@ -275,6 +275,40 @@
       "deliveryTag": "UPCOMING DELIVERY"
     }
   },
+  "workspace": {
+    "sidebar": {
+      "hub": "Project Home (Hub)",
+      "summary": "Summary",
+      "calendar": "Calendar",
+      "newCategory": "Category",
+      "newChannel": "Channel",
+      "emptyCategories": "No categories or channels yet."
+    },
+    "channelTypes": {
+      "CHAT": "Chat",
+      "DOC": "Document",
+      "CANVAS": "Board",
+      "TASKS": "Tasks"
+    },
+    "modals": {
+      "newCategoryTitle": "New category",
+      "categoryNameLabel": "Category name",
+      "categoryNamePlaceholder": "e.g. General, Design, Backend...",
+      "createCategory": "Create category",
+      "newChannelTitle": "New channel",
+      "categoryLabel": "Category",
+      "channelTypeLabel": "Channel type",
+      "channelNameLabel": "Channel name",
+      "channelNamePlaceholder": "e.g. general, board, sprint-1...",
+      "privateChannel": "Private channel",
+      "createChannel": "Create channel",
+      "cancel": "Cancel",
+      "nameRequired": "Name is required.",
+      "categoryRequired": "Please select a category.",
+      "createError": "Could not complete creation."
+    },
+    "backToChannels": "Back to channels"
+  },
   "landing": {
     "nav": {
       "features": "Features",
