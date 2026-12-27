@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../shared/auth/auth.service';
-import { SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
+import { SpriteIconName, SvgIconComponent } from '../../shared/components/svg-icon/svg-icon.component';
 import {
   ENTERPRISE_ATTACHMENT_MB,
   ENTERPRISE_MIN_SEATS,
@@ -23,11 +23,12 @@ type PlanId = 'free' | 'pro' | 'enterprise';
 type ComparisonCellValue =
   | { kind: 'bool'; included: boolean }
   | { kind: 'number'; value: number }
-  | { kind: 'text'; key: string; params?: Record<string, number> };
+  | { kind: 'text'; key: string; params?: Record<string, number>; icon?: SpriteIconName };
 
 interface PlanFeatureItem {
   labelKey: string;
   params?: Record<string, number>;
+  icon?: SpriteIconName;
 }
 
 interface PlanDefinition {
@@ -47,6 +48,7 @@ interface PlanDefinition {
 
 interface ComparisonRow {
   labelKey: string;
+  icon?: SpriteIconName;
   values: Record<PlanId, ComparisonCellValue>;
 }
 
@@ -93,8 +95,8 @@ const SUBSCRIPTION_PLANS: readonly PlanDefinition[] = [
     features: [
       { labelKey: 'subscription.plans.pro.features.unlimitedProjects' },
       { labelKey: 'subscription.plans.pro.features.attachments', params: { maxMb: PRO_ATTACHMENT_MB } },
-      { labelKey: 'subscription.plans.pro.features.boost', params: { count: PRO_INCLUDED_BOOSTS } },
-      { labelKey: 'subscription.plans.pro.features.boostedProject', params: { size: PRO_STORAGE_GB } },
+      { labelKey: 'subscription.plans.pro.features.boost', params: { count: PRO_INCLUDED_BOOSTS }, icon: 'icon-boost' },
+      { labelKey: 'subscription.plans.pro.features.boostedProject', params: { size: PRO_STORAGE_GB }, icon: 'icon-boost' },
     ],
   },
   {
@@ -152,14 +154,16 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
       },
       {
         labelKey: 'subscription.compare.rows.boosts',
+        icon: 'icon-boost',
         values: {
           free: { kind: 'bool', included: false },
           pro: {
             kind: 'text',
             key: 'subscription.compare.boostIncluded',
             params: { count: PRO_INCLUDED_BOOSTS },
+            icon: 'icon-boost',
           },
-          enterprise: { kind: 'text', key: 'subscription.compare.allCompanyProjects' },
+          enterprise: { kind: 'text', key: 'subscription.compare.allCompanyProjects', icon: 'icon-boost' },
         },
       },
     ],
@@ -175,7 +179,7 @@ const COMPARISON_GROUPS: readonly ComparisonGroup[] = [
             key: 'subscription.compare.upToMembers',
             params: { count: FREE_MEMBERS_LIMIT },
           },
-          pro: { kind: 'text', key: 'subscription.compare.unlimitedBoosted' },
+          pro: { kind: 'text', key: 'subscription.compare.unlimitedBoosted', icon: 'icon-boost' },
           enterprise: { kind: 'text', key: 'subscription.compare.unlimited' },
         },
       },

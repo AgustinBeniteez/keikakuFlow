@@ -93,7 +93,9 @@
                     {{ plan.nameKey | translate }}
                   </h2>
                   @if (plan.highlighted) {
-                    <kf-icon name="icon-premium" class="w-4 h-4 text-brand-link" />
+                    <kf-icon name="icon-premium" class="w-6 h-6 shrink-0" />
+                  } @else if (plan.id === 'enterprise') {
+                    <kf-icon name="icon-enterprise" class="w-6 h-6 shrink-0" />
                   }
                 </div>
 
@@ -145,7 +147,14 @@
                 <ul class="space-y-3 border-t border-border-subtle/60 pt-5 text-xs sm:text-sm text-text-main">
                   @for (feat of plan.features; track feat.labelKey) {
                     <li class="flex items-start gap-2.5">
-                      <kf-icon name="icon-check" class="w-4 h-4 text-brand-link shrink-0 mt-0.5" />
+                      <kf-icon
+                        [name]="feat.icon ?? 'icon-check'"
+                        [class]="
+                          feat.icon === 'icon-boost'
+                            ? 'w-5 h-5 shrink-0 mt-0.5'
+                            : 'w-4 h-4 text-brand-link shrink-0 mt-0.5'
+                        "
+                      />
                       <span>{{ feat.labelKey | translate: feat.params }}</span>
                     </li>
                   }
@@ -194,15 +203,13 @@
                         : 'py-5 px-4 text-center font-bold text-text-main w-[20%]'
                     "
                   >
-                    <div class="flex flex-col items-center gap-1">
-                      @if (plan.highlighted) {
-                        <span
-                          class="rounded-full bg-brand-300 text-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider"
-                        >
-                          {{ plan.eyebrowKey | translate }}
-                        </span>
-                      }
+                    <div class="inline-flex items-center justify-center gap-1.5">
                       <span>{{ plan.nameKey | translate }}</span>
+                      @if (plan.highlighted) {
+                        <kf-icon name="icon-premium" class="w-5 h-5 shrink-0" />
+                      } @else if (plan.id === 'enterprise') {
+                        <kf-icon name="icon-enterprise" class="w-5 h-5 shrink-0" />
+                      }
                     </div>
                   </th>
                 }
@@ -223,7 +230,12 @@
                 @for (row of group.rows; track row.labelKey) {
                   <tr class="border-b border-border-subtle/40 last:border-b-0">
                     <td class="py-3.5 px-5 sm:px-6 font-medium text-text-main">
-                      {{ row.labelKey | translate }}
+                      <span class="inline-flex items-center gap-2">
+                        @if (row.icon) {
+                          <kf-icon [name]="row.icon" class="w-5 h-5 shrink-0" />
+                        }
+                        <span>{{ row.labelKey | translate }}</span>
+                      </span>
                     </td>
 
                     @for (plan of plans; track plan.id) {
@@ -250,8 +262,11 @@
                             {{ cell.value }}
                           </span>
                         } @else {
-                          <span class="font-semibold text-text-main">
-                            {{ cell.key | translate: cell.params }}
+                          <span class="inline-flex items-center justify-center gap-1.5 font-semibold text-text-main">
+                            @if (cell.icon) {
+                              <kf-icon [name]="cell.icon" class="w-5 h-5 shrink-0" />
+                            }
+                            <span>{{ cell.key | translate: cell.params }}</span>
                           </span>
                         }
                       </td>

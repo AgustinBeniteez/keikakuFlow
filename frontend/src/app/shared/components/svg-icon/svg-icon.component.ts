@@ -27,6 +27,8 @@ export type SpriteIconName =
   | 'icon-more-vertical'
   | 'icon-shield'
   | 'icon-premium'
+  | 'icon-boost'
+  | 'icon-enterprise'
   | 'icon-ticket'
   | 'icon-trash-2'
   | 'icon-x'
@@ -71,6 +73,20 @@ export type SpriteIconName =
     @if (name() === 'icon-premium') {
       <img
         src="assets/icons/subscription-badge.svg"
+        alt=""
+        aria-hidden="true"
+        class="block w-full h-full"
+      />
+    } @else if (name() === 'icon-boost') {
+      <img
+        src="assets/icons/boost-badge.svg"
+        alt=""
+        aria-hidden="true"
+        class="block w-full h-full"
+      />
+    } @else if (name() === 'icon-enterprise') {
+      <img
+        src="assets/icons/enterprise-badge.svg"
         alt=""
         aria-hidden="true"
         class="block w-full h-full"

@@ -170,10 +170,6 @@
     <path d="M12 6.2L17 12H7L12 6.2Z" fill="#2E1E3A" />
     <path d="M12 8.4L13.5 12H10.5L12 8.4Z" fill="#FEF5F9" />
     <path d="M10.5 12H13.5L12 15.6L10.5 12Z" fill="#F29BC7" />
-    <path d="M20.6 2.8V7.8L19 5.3L20.6 2.8Z" fill="#FAD6E8" />
-    <path d="M20.6 2.8L22.2 5.3L20.6 7.8V2.8Z" fill="#F29BC7" />
-    <path d="M3.4 16.2V21.2L1.8 18.7L3.4 16.2Z" fill="#FAD6E8" />
-    <path d="M3.4 16.2L5 18.7L3.4 21.2V16.2Z" fill="#8B5CF6" />
   </symbol>
 
   <symbol id="icon-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
