@@ -1,7 +1,9 @@
 <header
   class="sticky top-0 z-40 w-full border-b border-border-subtle/70 bg-surface-page/90 backdrop-blur-md transition-colors duration-200"
 >
-  <div class="mx-auto flex h-16 w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5">
+  <div
+    class="mx-auto flex h-16 w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 md:grid md:grid-cols-[1fr_minmax(0,30rem)_1fr]"
+  >
     <!-- Izquierda: Logo + selector de proyectos -->
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
       <a
@@ -23,7 +25,7 @@
     <!-- Centro: Buscador global en escritorio -->
     <form
       (submit)="onSearchSubmit($event)"
-      class="hidden md:flex flex-1 max-w-md lg:max-w-lg mx-2"
+      class="hidden md:flex w-full"
       role="search"
     >
       <label class="input kf-input h-9! text-xs sm:text-sm">
@@ -58,7 +60,7 @@
     </form>
 
     <!-- Derecha: Acciones y perfil -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 md:justify-self-end">
       <!-- Buscador móvil -->
       <button
         type="button"

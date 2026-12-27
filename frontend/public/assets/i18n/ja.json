@@ -241,7 +241,23 @@
       "personal": "個人",
       "tasksProgress": "{{completed}} / {{total}} タスク完了",
       "members": "{{count}}人のメンバー",
-      "onlyYou": "あなたのみ"
+      "onlyYou": "あなたのみ",
+      "channelsCount": "{{count}}チャンネル",
+      "emptyTitle": "まだプロジェクトがありません",
+      "emptySubtitle": "最初のスペースを作成して、チャンネル・ノート・ボード・タスクを整理しましょう。",
+      "loadError": "プロジェクトを読み込めませんでした。",
+      "retry": "再試行"
+    },
+    "newProjectModal": {
+      "title": "新規プロジェクト",
+      "nameLabel": "プロジェクト名",
+      "namePlaceholder": "例：KeikakuFlow、ポートフォリオ...",
+      "descriptionLabel": "説明（任意）",
+      "descriptionPlaceholder": "プロジェクトの目的を簡潔に入力...",
+      "cancel": "キャンセル",
+      "create": "プロジェクトを作成",
+      "nameMinError": "プロジェクト名は2文字以上で入力してください。",
+      "createError": "プロジェクトを作成できませんでした。"
     },
     "companies": {
       "title": "所属企業",

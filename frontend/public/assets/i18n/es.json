@@ -241,7 +241,23 @@
       "personal": "Personal",
       "tasksProgress": "{{completed}} de {{total}} tareas",
       "members": "{{count}} miembros",
-      "onlyYou": "Solo tú"
+      "onlyYou": "Solo tú",
+      "channelsCount": "{{count}} canales",
+      "emptyTitle": "Todavía no tienes proyectos",
+      "emptySubtitle": "Crea tu primer espacio para organizar canales, notas, pizarras y tareas.",
+      "loadError": "No se pudieron cargar tus proyectos.",
+      "retry": "Reintentar"
+    },
+    "newProjectModal": {
+      "title": "Nuevo proyecto",
+      "nameLabel": "Nombre del proyecto",
+      "namePlaceholder": "Ej. KeikakuFlow, TFG, Portfolio...",
+      "descriptionLabel": "Descripción (opcional)",
+      "descriptionPlaceholder": "Resumen breve del objetivo del proyecto...",
+      "cancel": "Cancelar",
+      "create": "Crear proyecto",
+      "nameMinError": "El nombre debe tener al menos 2 caracteres.",
+      "createError": "No se pudo crear el proyecto."
     },
     "companies": {
       "title": "Mis empresas",

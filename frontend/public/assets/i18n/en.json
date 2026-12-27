@@ -241,7 +241,23 @@
       "personal": "Personal",
       "tasksProgress": "{{completed}} of {{total}} tasks",
       "members": "{{count}} members",
-      "onlyYou": "Only you"
+      "onlyYou": "Only you",
+      "channelsCount": "{{count}} channels",
+      "emptyTitle": "You don't have any projects yet",
+      "emptySubtitle": "Create your first space to organize channels, notes, boards, and tasks.",
+      "loadError": "Could not load your projects.",
+      "retry": "Retry"
+    },
+    "newProjectModal": {
+      "title": "New project",
+      "nameLabel": "Project name",
+      "namePlaceholder": "e.g. KeikakuFlow, Capstone, Portfolio...",
+      "descriptionLabel": "Description (optional)",
+      "descriptionPlaceholder": "Short summary of the project goal...",
+      "cancel": "Cancel",
+      "create": "Create project",
+      "nameMinError": "The name must be at least 2 characters long.",
+      "createError": "Could not create the project."
     },
     "companies": {
       "title": "My companies",
