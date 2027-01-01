@@ -3,13 +3,13 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 
 /** Redirige a /login si no existe una sesión autenticada activa. */
-export const authGuard: CanActivateFn = () => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
+export const AUTH_GUARD: CanActivateFn = () => {
+  const AUTH_SERVICE = inject(AuthService);
+  const ROUTER = inject(Router);
 
-  if (authService.isAuthenticated()) {
+  if (AUTH_SERVICE.isAuthenticated()) {
     return true;
   }
 
-  return router.createUrlTree(['/login']);
+  return ROUTER.createUrlTree(['/login']);
 };

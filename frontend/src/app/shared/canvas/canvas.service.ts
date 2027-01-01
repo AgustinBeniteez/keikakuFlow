@@ -22,8 +22,8 @@ export class CanvasService {
   private readonly http = inject(HttpClient);
 
   getCanvas(projectId: number, channelId: number): Promise<CanvasDto> {
-    const url = `${API_BASE_URL}/projects/${projectId}/channels/${channelId}/canvas`;
-    return firstValueFrom(this.http.get<CanvasDto>(url));
+    const URL = `${API_BASE_URL}/projects/${projectId}/channels/${channelId}/canvas`;
+    return firstValueFrom(this.http.get<CanvasDto>(URL));
   }
 
   saveCanvas(
@@ -32,9 +32,9 @@ export class CanvasService {
     title: string,
     diagramData: string,
   ): Promise<CanvasDto> {
-    const url = `${API_BASE_URL}/projects/${projectId}/channels/${channelId}/canvas`;
+    const URL = `${API_BASE_URL}/projects/${projectId}/channels/${channelId}/canvas`;
     return firstValueFrom(
-      this.http.put<CanvasDto>(url, {
+      this.http.put<CanvasDto>(URL, {
         title,
         diagramData,
       }),

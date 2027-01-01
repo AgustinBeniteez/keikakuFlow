@@ -56,9 +56,9 @@ export class LanguageSelectorComponent {
   }
 
   protected buttonClasses(active: boolean): string {
-    const state = active
+    const STATE = active
       ? 'bg-surface-page dark:bg-ink-200 text-text-main shadow-2xs'
       : 'text-text-muted hover:text-text-main';
-    return `${this.paddingClass()} rounded-full transition-colors cursor-pointer ${state}`;
+    return `${this.paddingClass()} rounded-full transition-colors cursor-pointer ${STATE}`;
   }
 }

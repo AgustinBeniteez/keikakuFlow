@@ -67,7 +67,7 @@ export class FloatingBgComponent {
   readonly variant = input<FloatingBgVariant>('desktop');
 
   protected readonly containerClasses = computed(() => {
-    const visibility = this.variant() === 'desktop' ? 'hidden md:block' : 'block';
-    return `${visibility} pointer-events-none select-none ${TONE_CLASSES[this.tone()]}`;
+    const VISIBILITY = this.variant() === 'desktop' ? 'hidden md:block' : 'block';
+    return `${VISIBILITY} pointer-events-none select-none ${TONE_CLASSES[this.tone()]}`;
   });
 }

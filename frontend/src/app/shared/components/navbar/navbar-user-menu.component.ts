@@ -130,10 +130,10 @@ export class NavbarUserMenuComponent {
   }
 
   protected themeButtonClasses(active: boolean): string {
-    const state = active
+    const STATE = active
       ? 'bg-surface-page dark:bg-ink-200 text-text-main shadow-2xs'
       : 'text-text-muted hover:text-text-main';
-    return `inline-flex items-center gap-1 px-2 py-1 rounded-full transition-colors cursor-pointer ${state}`;
+    return `inline-flex items-center gap-1 px-2 py-1 rounded-full transition-colors cursor-pointer ${STATE}`;
   }
 
   protected onAccountSettings(): void {

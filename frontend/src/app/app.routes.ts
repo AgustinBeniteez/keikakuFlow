@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './shared/auth/auth.guard';
+import { AUTH_GUARD } from './shared/auth/auth.guard';
 
-export const routes: Routes = [
+export const ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
@@ -22,13 +22,13 @@ export const routes: Routes = [
   },
   {
     path: 'app',
-    canActivate: [authGuard],
+    canActivate: [AUTH_GUARD],
     loadComponent: () =>
       import('./pages/app/app-page.component').then((m) => m.AppPageComponent),
   },
   {
     path: 'app/projects/:projectId',
-    canActivate: [authGuard],
+    canActivate: [AUTH_GUARD],
     loadComponent: () =>
       import('./pages/project/project-workspace-page.component').then(
         (m) => m.ProjectWorkspacePageComponent,
@@ -36,7 +36,7 @@ export const routes: Routes = [
   },
   {
     path: 'settings',
-    canActivate: [authGuard],
+    canActivate: [AUTH_GUARD],
     loadComponent: () =>
       import('./pages/settings/settings-page.component').then((m) => m.SettingsPageComponent),
   },

@@ -302,10 +302,10 @@ export class SubscriptionPageComponent implements OnInit {
   }
 
   protected cycleButtonClasses(active: boolean): string {
-    const state = active
+    const STATE = active
       ? 'bg-surface-page dark:bg-ink-200 text-text-main shadow-2xs'
       : 'text-text-muted hover:text-text-main';
-    return `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${state}`;
+    return `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${STATE}`;
   }
 
   protected periodKeyFor(plan: PlanDefinition): string {
@@ -316,39 +316,39 @@ export class SubscriptionPageComponent implements OnInit {
     if (monthlyPriceEur <= 0) {
       return this.formatEuro(0);
     }
-    const effective =
+    const EFFECTIVE =
       this.billingCycle() === 'annual'
         ? monthlyPriceEur * MONTHS_PER_YEAR * (1 - ANNUAL_DISCOUNT_PERCENT / 100)
         : monthlyPriceEur;
-    return this.formatEuro(effective);
+    return this.formatEuro(EFFECTIVE);
   }
 
   protected formatEquivalentMonthly(monthlyPriceEur: number): string {
-    const discountedMonthly = monthlyPriceEur * (1 - ANNUAL_DISCOUNT_PERCENT / 100);
-    return this.formatEuro(discountedMonthly);
+    const DISCOUNTED_MONTHLY = monthlyPriceEur * (1 - ANNUAL_DISCOUNT_PERCENT / 100);
+    return this.formatEuro(DISCOUNTED_MONTHLY);
   }
 
   private formatEuro(amount: number): string {
     if (amount <= 0) {
       return '0 €';
     }
-    const rounded = Math.round(amount * 100) / 100;
-    const formatted = Number.isInteger(rounded)
-      ? String(rounded)
-      : rounded.toFixed(2).replace('.', ',');
-    return `${formatted} €`;
+    const ROUNDED = Math.round(amount * 100) / 100;
+    const FORMATTED = Number.isInteger(ROUNDED)
+      ? String(ROUNDED)
+      : ROUNDED.toFixed(2).replace('.', ',');
+    return `${FORMATTED} €`;
   }
 
   protected isCurrentPlan(planId: PlanId): boolean {
-    const active = this.activeUserPlan();
-    if (!active) {
+    const ACTIVE = this.activeUserPlan();
+    if (!ACTIVE) {
       return false;
     }
     if (planId === 'free') {
-      return active === 'FREE';
+      return ACTIVE === 'FREE';
     }
     if (planId === 'pro') {
-      return active === 'PRO';
+      return ACTIVE === 'PRO';
     }
     return false;
   }
@@ -362,9 +362,9 @@ export class SubscriptionPageComponent implements OnInit {
   }
 
   private async loadActivePlan(): Promise<void> {
-    const plan = await this.authService.fetchPlan();
-    if (plan?.planType) {
-      this.activeUserPlan.set(plan.planType);
+    const PLAN = await this.authService.fetchPlan();
+    if (PLAN?.planType) {
+      this.activeUserPlan.set(PLAN.planType);
     }
   }
 }

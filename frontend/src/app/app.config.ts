@@ -4,18 +4,18 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
-import { routes } from './app.routes';
-import { authInterceptor } from './shared/auth/auth.interceptor';
+import { ROUTES } from './app.routes';
+import { AUTH_INTERCEPTOR } from './shared/auth/auth.interceptor';
 
-export const appConfig: ApplicationConfig = {
+export const APP_CONFIG: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(
-      routes,
+      ROUTES,
       withComponentInputBinding(),
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([AUTH_INTERCEPTOR])),
     provideTranslateService({
       lang: 'es',
       fallbackLang: 'es',

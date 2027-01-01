@@ -51,11 +51,11 @@ export class HomeHeaderComponent {
   readonly newProjectClick = output<void>();
 
   protected readonly greetingKey = computed(() => {
-    const hour = new Date().getHours();
-    if (hour >= 6 && hour < 13) {
+    const HOUR = new Date().getHours();
+    if (HOUR >= 6 && HOUR < 13) {
       return 'home.header.greetingMorning';
     }
-    if (hour >= 13 && hour < 20) {
+    if (HOUR >= 13 && HOUR < 20) {
       return 'home.header.greetingAfternoon';
     }
     return 'home.header.greetingEvening';
@@ -66,8 +66,8 @@ export class HomeHeaderComponent {
   }));
 
   protected readonly formattedToday = computed(() => {
-    const lang = this.languageService.currentLang();
-    return new Intl.DateTimeFormat(lang, {
+    const LANG = this.languageService.currentLang();
+    return new Intl.DateTimeFormat(LANG, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',

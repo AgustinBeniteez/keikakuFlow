@@ -3,20 +3,20 @@ import { inject } from '@angular/core';
 import { AuthService } from './auth.service';
 
 /** Añade la cabecera Authorization: Bearer <token> en peticiones hacia la API. */
-export const authInterceptor: HttpInterceptorFn = (req, next) => {
+export const AUTH_INTERCEPTOR: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith('http://localhost:8081/api/')) {
     return next(req);
   }
 
-  const token = inject(AuthService).token();
-  if (!token) {
+  const TOKEN = inject(AuthService).token();
+  if (!TOKEN) {
     return next(req);
   }
 
   return next(
     req.clone({
       setHeaders: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${TOKEN}`,
       },
     }),
   );

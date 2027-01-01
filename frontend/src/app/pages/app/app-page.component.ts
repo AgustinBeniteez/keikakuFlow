@@ -84,11 +84,11 @@ export class AppPageComponent implements OnInit {
     if (typeof window === 'undefined' || window.innerWidth >= 768 || event.changedTouches.length === 0) {
       return;
     }
-    const dx = event.changedTouches[0].clientX - this.touchStartX;
-    const dy = event.changedTouches[0].clientY - this.touchStartY;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    const DX = event.changedTouches[0].clientX - this.touchStartX;
+    const DY = event.changedTouches[0].clientY - this.touchStartY;
+    if (Math.abs(DX) < 50 || Math.abs(DX) < Math.abs(DY) * 1.2) return;
 
-    this.mobileRailOpen.set(dx > 0);
+    this.mobileRailOpen.set(DX > 0);
   }
 
   protected async onLogout(): Promise<void> {

@@ -17,27 +17,27 @@ export class ThemeService {
 
   readonly preference = signal<ThemePreference>(this.getInitialPreference());
   readonly theme = computed<ThemeMode>(() => {
-    const pref = this.preference();
-    if (pref === 'system') {
+    const PREF = this.preference();
+    if (PREF === 'system') {
       return this.systemPrefersDark() ? 'dark' : 'light';
     }
-    return pref;
+    return PREF;
   });
 
   constructor() {
     if (typeof window !== 'undefined' && window.matchMedia) {
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-      const onChange = (event: MediaQueryListEvent) => {
+      const MEDIA = window.matchMedia('(prefers-color-scheme: dark)');
+      const ON_CHANGE = (event: MediaQueryListEvent) => {
         this.systemPrefersDark.set(event.matches);
       };
-      media.addEventListener?.('change', onChange);
+      MEDIA.addEventListener?.('change', ON_CHANGE);
     }
 
     effect(() => {
-      const current = this.theme();
-      const root = document.documentElement;
-      root.classList.toggle('dark', current === 'dark');
-      root.setAttribute('data-theme', DAISY_THEMES[current]);
+      const CURRENT = this.theme();
+      const ROOT = document.documentElement;
+      ROOT.classList.toggle('dark', CURRENT === 'dark');
+      ROOT.setAttribute('data-theme', DAISY_THEMES[CURRENT]);
       localStorage.setItem(this.STORAGE_KEY, this.preference());
     });
   }
@@ -54,9 +54,9 @@ export class ThemeService {
     if (typeof window === 'undefined') {
       return 'light';
     }
-    const saved = localStorage.getItem(this.STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark' || saved === 'system') {
-      return saved;
+    const SAVED = localStorage.getItem(this.STORAGE_KEY);
+    if (SAVED === 'light' || SAVED === 'dark' || SAVED === 'system') {
+      return SAVED;
     }
     return 'system';
   }

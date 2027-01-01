@@ -144,33 +144,33 @@ export class ProjectSwitcherComponent {
   protected readonly activeProject = this.projectsService.activeProject;
 
   protected railTransform(): string | null {
-    const drag = this.dragOffsetPx();
-    if (drag !== null) {
-      return `translate3d(${drag}px, 0, 0)`;
+    const DRAG = this.dragOffsetPx();
+    if (DRAG !== null) {
+      return `translate3d(${DRAG}px, 0, 0)`;
     }
     return null;
   }
 
   protected homeButtonClasses(): string {
-    const base = 'size-11 inline-flex items-center justify-center transition-all cursor-pointer';
+    const BASE = 'size-11 inline-flex items-center justify-center transition-all cursor-pointer';
     if (!this.activeProject()) {
-      return `${base} rounded-xl bg-primary text-primary-content shadow-xs`;
+      return `${BASE} rounded-xl bg-primary text-primary-content shadow-xs`;
     }
-    return `${base} rounded-2xl hover:rounded-xl border border-border-subtle/70 bg-surface-card text-text-muted hover:text-text-main hover:border-secondary/60`;
+    return `${BASE} rounded-2xl hover:rounded-xl border border-border-subtle/70 bg-surface-card text-text-muted hover:text-text-main hover:border-secondary/60`;
   }
 
   protected projectButtonClasses(isActive: boolean): string {
-    const base =
+    const BASE =
       'size-11 inline-flex items-center justify-center overflow-hidden transition-all cursor-pointer';
     if (isActive) {
-      return `${base} rounded-xl bg-brand-gradient text-white ring-2 ring-secondary/50 shadow-xs`;
+      return `${BASE} rounded-xl bg-brand-gradient text-white ring-2 ring-secondary/50 shadow-xs`;
     }
-    return `${base} rounded-2xl hover:rounded-xl border border-border-subtle/70 bg-surface-card text-text-main hover:border-secondary hover:bg-surface-elevated`;
+    return `${BASE} rounded-2xl hover:rounded-xl border border-border-subtle/70 bg-surface-card text-text-main hover:border-secondary hover:bg-surface-elevated`;
   }
 
   protected initialFor(name: string): string {
-    const trimmed = name.trim();
-    return trimmed ? trimmed.charAt(0).toUpperCase() : 'P';
+    const TRIMMED = name.trim();
+    return TRIMMED ? TRIMMED.charAt(0).toUpperCase() : 'P';
   }
 
   protected onHome(): void {

@@ -96,15 +96,15 @@ export class KeyboardShortcutsService {
   }
 
   getKeys(binding: ShortcutBinding): string[] {
-    const parts: string[] = [];
-    if (binding.ctrl) parts.push('Ctrl');
-    if (binding.meta) parts.push('Cmd');
-    if (binding.alt) parts.push('Alt');
-    if (binding.shift) parts.push('Shift');
+    const PARTS: string[] = [];
+    if (binding.ctrl) PARTS.push('Ctrl');
+    if (binding.meta) PARTS.push('Cmd');
+    if (binding.alt) PARTS.push('Alt');
+    if (binding.shift) PARTS.push('Shift');
 
-    const keyLabel = binding.key.length === 1 ? binding.key.toUpperCase() : binding.key;
-    parts.push(keyLabel);
-    return parts;
+    const KEY_LABEL = binding.key.length === 1 ? binding.key.toUpperCase() : binding.key;
+    PARTS.push(KEY_LABEL);
+    return PARTS;
   }
 
   formatBinding(binding: ShortcutBinding, separator = ' '): string {
@@ -116,17 +116,17 @@ export class KeyboardShortcutsService {
       return DEFAULT_SHORTCUTS;
     }
 
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
+    const RAW = localStorage.getItem(STORAGE_KEY);
+    if (!RAW) {
       return DEFAULT_SHORTCUTS;
     }
 
     try {
-      const parsed = JSON.parse(raw) as Partial<AppShortcuts>;
+      const PARSED = JSON.parse(RAW) as Partial<AppShortcuts>;
       return {
-        search: this.normalizeBinding(parsed.search) ?? DEFAULT_SHORTCUTS.search,
-        newNote: this.normalizeBinding(parsed.newNote) ?? DEFAULT_SHORTCUTS.newNote,
-        newSprint: this.normalizeBinding(parsed.newSprint) ?? DEFAULT_SHORTCUTS.newSprint,
+        search: this.normalizeBinding(PARSED.search) ?? DEFAULT_SHORTCUTS.search,
+        newNote: this.normalizeBinding(PARSED.newNote) ?? DEFAULT_SHORTCUTS.newNote,
+        newSprint: this.normalizeBinding(PARSED.newSprint) ?? DEFAULT_SHORTCUTS.newSprint,
       };
     } catch {
       // Ignora JSON inválido y usa los valores por defecto.

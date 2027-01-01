@@ -69,7 +69,7 @@ export class HomeProjectsComponent {
   }
 
   protected initialFor(name: string): string {
-    const trimmed = name.trim();
-    return trimmed ? trimmed.charAt(0).toUpperCase() : 'P';
+    const TRIMMED = name.trim();
+    return TRIMMED ? TRIMMED.charAt(0).toUpperCase() : 'P';
   }
 }

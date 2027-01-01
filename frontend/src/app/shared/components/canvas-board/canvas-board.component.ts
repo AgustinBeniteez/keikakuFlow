@@ -80,9 +80,9 @@ export class CanvasBoardComponent {
 
   constructor() {
     effect(() => {
-      const pId = this.projectId();
-      const cId = this.channelId();
-      if (pId > 0 && cId > 0) {
+      const P_ID = this.projectId();
+      const C_ID = this.channelId();
+      if (P_ID > 0 && C_ID > 0) {
         void this.loadCanvas();
       }
     });
@@ -94,9 +94,9 @@ export class CanvasBoardComponent {
     this.statusMessage.set('Cargando...');
 
     try {
-      const data = await this.canvasService.getCanvas(this.projectId(), this.channelId());
-      this.title.set(data.title || 'Pizarra');
-      this.canvas?.loadDiagram(data.diagramData);
+      const DATA = await this.canvasService.getCanvas(this.projectId(), this.channelId());
+      this.title.set(DATA.title || 'Pizarra');
+      this.canvas?.loadDiagram(DATA.diagramData);
       this.statusMessage.set('Cargado');
     } catch (err) {
       this.statusMessage.set('');
@@ -116,14 +116,14 @@ export class CanvasBoardComponent {
     this.statusMessage.set('');
 
     try {
-      const diagramJson = this.canvas.getDiagramJson();
-      const saved = await this.canvasService.saveCanvas(
+      const DIAGRAM_JSON = this.canvas.getDiagramJson();
+      const SAVED = await this.canvasService.saveCanvas(
         this.projectId(),
         this.channelId(),
         this.title(),
-        diagramJson,
+        DIAGRAM_JSON,
       );
-      this.title.set(saved.title || this.title());
+      this.title.set(SAVED.title || this.title());
       this.statusMessage.set('Guardado');
     } catch (err) {
       this.errorMessage.set(this.readError(err, 'No se pudo guardar la pizarra'));
@@ -134,9 +134,9 @@ export class CanvasBoardComponent {
 
   private readError(err: unknown, fallback: string): string {
     if (err instanceof HttpErrorResponse) {
-      const apiMsg = err.error?.message || err.error?.mensaje;
-      if (apiMsg) {
-        return apiMsg;
+      const API_MSG = err.error?.message || err.error?.mensaje;
+      if (API_MSG) {
+        return API_MSG;
       }
     }
     return fallback;

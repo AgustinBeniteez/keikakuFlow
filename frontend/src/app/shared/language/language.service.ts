@@ -49,11 +49,11 @@ export class LanguageService {
 
   private getInitialLanguage(): AppLanguage {
     if (typeof window === 'undefined') return 'es';
-    const saved = localStorage.getItem(this.STORAGE_KEY);
-    if (this.isSupported(saved)) return saved;
+    const SAVED = localStorage.getItem(this.STORAGE_KEY);
+    if (this.isSupported(SAVED)) return SAVED;
 
-    const browserLang = navigator.language?.slice(0, 2).toLowerCase();
-    if (this.isSupported(browserLang)) return browserLang;
+    const BROWSER_LANG = navigator.language?.slice(0, 2).toLowerCase();
+    if (this.isSupported(BROWSER_LANG)) return BROWSER_LANG;
 
     return 'es';
   }

@@ -124,9 +124,9 @@ export class ProjectWorkspacePageComponent implements OnInit {
     }
 
     this.route.paramMap.subscribe((params) => {
-      const id = Number(params.get('projectId'));
-      if (id > 0) {
-        this.projectsService.selectProject(id);
+      const ID = Number(params.get('projectId'));
+      if (ID > 0) {
+        this.projectsService.selectProject(ID);
       }
       this.activeSection.set('hub');
       this.mobileChannelOpen.set(false);
@@ -166,11 +166,11 @@ export class ProjectWorkspacePageComponent implements OnInit {
     if (typeof window === 'undefined' || window.innerWidth >= 768 || event.changedTouches.length === 0) {
       return;
     }
-    const dx = event.changedTouches[0].clientX - this.touchStartX;
-    const dy = event.changedTouches[0].clientY - this.touchStartY;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    const DX = event.changedTouches[0].clientX - this.touchStartX;
+    const DY = event.changedTouches[0].clientY - this.touchStartY;
+    if (Math.abs(DX) < 50 || Math.abs(DX) < Math.abs(DY) * 1.2) return;
 
-    if (dx > 0) {
+    if (DX > 0) {
       if (this.mobileChannelOpen()) {
         this.mobileChannelOpen.set(false);
       } else {

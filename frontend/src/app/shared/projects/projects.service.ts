@@ -31,11 +31,11 @@ export class ProjectsService {
   readonly isLoading = signal(false);
 
   readonly activeProject = computed(() => {
-    const id = this.activeProjectId();
-    if (id === null) {
+    const ID = this.activeProjectId();
+    if (ID === null) {
       return null;
     }
-    return this.projects().find((project) => project.id === id) ?? null;
+    return this.projects().find((project) => project.id === ID) ?? null;
   });
 
   selectProject(projectId: number): void {

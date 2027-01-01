@@ -22,16 +22,16 @@ export class CurrentUserService {
   readonly unreadNotifications = signal(0);
 
   readonly displayName = computed(() => {
-    const current = this.user();
-    return current?.displayName?.trim() || current?.username?.trim() || '';
+    const CURRENT = this.user();
+    return CURRENT?.displayName?.trim() || CURRENT?.username?.trim() || '';
   });
 
   readonly initials = computed(() => {
-    const label = this.displayName();
-    if (!label) {
+    const LABEL = this.displayName();
+    if (!LABEL) {
       return 'K';
     }
-    return label.charAt(0).toUpperCase();
+    return LABEL.charAt(0).toUpperCase();
   });
 
   setUser(user: CurrentUser | null): void {
@@ -42,19 +42,19 @@ export class CurrentUserService {
   updateProfile(
     patch: Partial<Pick<CurrentUser, 'displayName' | 'username' | 'email' | 'bio' | 'avatarUrl'>>,
   ): void {
-    const current = this.user();
-    const next: CurrentUser = {
-      id: current?.id ?? 1,
-      username: patch.username ?? current?.username ?? 'usuario',
-      email: patch.email ?? current?.email ?? 'usuario@keikakuflow.dev',
-      displayName: patch.displayName !== undefined ? patch.displayName : current?.displayName,
-      bio: patch.bio !== undefined ? patch.bio : current?.bio,
-      avatarUrl: patch.avatarUrl !== undefined ? patch.avatarUrl : current?.avatarUrl,
-      systemRole: current?.systemRole ?? null,
-      createdAt: current?.createdAt ?? null,
+    const CURRENT = this.user();
+    const NEXT: CurrentUser = {
+      id: CURRENT?.id ?? 1,
+      username: patch.username ?? CURRENT?.username ?? 'usuario',
+      email: patch.email ?? CURRENT?.email ?? 'usuario@keikakuflow.dev',
+      displayName: patch.displayName !== undefined ? patch.displayName : CURRENT?.displayName,
+      bio: patch.bio !== undefined ? patch.bio : CURRENT?.bio,
+      avatarUrl: patch.avatarUrl !== undefined ? patch.avatarUrl : CURRENT?.avatarUrl,
+      systemRole: CURRENT?.systemRole ?? null,
+      createdAt: CURRENT?.createdAt ?? null,
     };
-    this.user.set(next);
-    this.persistProfile(next);
+    this.user.set(NEXT);
+    this.persistProfile(NEXT);
   }
 
   setUnreadNotifications(count: number): void {
@@ -84,22 +84,22 @@ export class CurrentUserService {
     if (typeof window === 'undefined') {
       return null;
     }
-    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-    if (!raw) {
+    const RAW = localStorage.getItem(PROFILE_STORAGE_KEY);
+    if (!RAW) {
       return null;
     }
     try {
-      const parsed = JSON.parse(raw) as Partial<CurrentUser>;
-      if (parsed.username) {
+      const PARSED = JSON.parse(RAW) as Partial<CurrentUser>;
+      if (PARSED.username) {
         return {
-          id: typeof parsed.id === 'number' ? parsed.id : 1,
-          username: String(parsed.username),
-          email: String(parsed.email ?? ''),
-          displayName: parsed.displayName ?? null,
-          bio: parsed.bio ?? null,
-          avatarUrl: parsed.avatarUrl ?? null,
-          systemRole: parsed.systemRole ?? null,
-          createdAt: parsed.createdAt ?? null,
+          id: typeof PARSED.id === 'number' ? PARSED.id : 1,
+          username: String(PARSED.username),
+          email: String(PARSED.email ?? ''),
+          displayName: PARSED.displayName ?? null,
+          bio: PARSED.bio ?? null,
+          avatarUrl: PARSED.avatarUrl ?? null,
+          systemRole: PARSED.systemRole ?? null,
+          createdAt: PARSED.createdAt ?? null,
         };
       }
     } catch {

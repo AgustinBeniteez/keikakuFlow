@@ -102,48 +102,48 @@ export class AuthService {
   private settingsMutationVersion = 0;
 
   async login(identificador: string, password: string): Promise<CurrentUser> {
-    const response = await firstValueFrom(
+    const RESPONSE = await firstValueFrom(
       this.http.post<LoginResponse>(`${AUTH_API_URL}/login`, {
         identificador: identificador.trim(),
         password,
       }),
     );
-    const user: CurrentUser = {
-      id: response.id,
-      username: response.username,
-      email: response.email,
-      displayName: response.displayName ?? null,
-      bio: response.bio ?? null,
-      avatarUrl: response.avatarUrl ?? null,
-      systemRole: response.systemRole ?? null,
-      createdAt: response.createdAt ?? null,
+    const USER: CurrentUser = {
+      id: RESPONSE.id,
+      username: RESPONSE.username,
+      email: RESPONSE.email,
+      displayName: RESPONSE.displayName ?? null,
+      bio: RESPONSE.bio ?? null,
+      avatarUrl: RESPONSE.avatarUrl ?? null,
+      systemRole: RESPONSE.systemRole ?? null,
+      createdAt: RESPONSE.createdAt ?? null,
     };
-    this.saveSession(response.token, user);
+    this.saveSession(RESPONSE.token, USER);
     await this.fetchSettings();
-    return user;
+    return USER;
   }
 
   async register(username: string, email: string, password: string): Promise<CurrentUser> {
-    const response = await firstValueFrom(
+    const RESPONSE = await firstValueFrom(
       this.http.post<RegisterResponse>(`${AUTH_API_URL}/registro`, {
         username: username.trim(),
         email: email.trim(),
         password,
       }),
     );
-    const user: CurrentUser = {
-      id: response.usuario.id,
-      username: response.usuario.username,
-      email: response.usuario.email,
-      displayName: response.usuario.displayName ?? null,
-      bio: response.usuario.bio ?? null,
-      avatarUrl: response.usuario.avatarUrl ?? null,
-      systemRole: response.usuario.systemRole ?? null,
-      createdAt: response.usuario.createdAt ?? null,
+    const USER: CurrentUser = {
+      id: RESPONSE.usuario.id,
+      username: RESPONSE.usuario.username,
+      email: RESPONSE.usuario.email,
+      displayName: RESPONSE.usuario.displayName ?? null,
+      bio: RESPONSE.usuario.bio ?? null,
+      avatarUrl: RESPONSE.usuario.avatarUrl ?? null,
+      systemRole: RESPONSE.usuario.systemRole ?? null,
+      createdAt: RESPONSE.usuario.createdAt ?? null,
     };
-    this.saveSession(response.token, user);
+    this.saveSession(RESPONSE.token, USER);
     await this.fetchSettings();
-    return user;
+    return USER;
   }
 
   async fetchProfile(): Promise<CurrentUser | null> {
@@ -151,9 +151,9 @@ export class AuthService {
       return null;
     }
     try {
-      const profile = await firstValueFrom(this.http.get<CurrentUser>(`${AUTH_API_URL}/perfil`));
-      this.currentUserService.setUser(profile);
-      return profile;
+      const PROFILE = await firstValueFrom(this.http.get<CurrentUser>(`${AUTH_API_URL}/perfil`));
+      this.currentUserService.setUser(PROFILE);
+      return PROFILE;
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 401) {
         this.clearLocalSession();
@@ -163,11 +163,11 @@ export class AuthService {
   }
 
   async updateProfile(payload: PerfilUpdateDto): Promise<CurrentUser> {
-    const response = await firstValueFrom(
+    const RESPONSE = await firstValueFrom(
       this.http.put<UpdateProfileResponse>(`${AUTH_API_URL}/perfil`, payload),
     );
-    this.saveSession(response.token, response.usuario);
-    return response.usuario;
+    this.saveSession(RESPONSE.token, RESPONSE.usuario);
+    return RESPONSE.usuario;
   }
 
   async changePassword(currentPassword: string, newPassword: string): Promise<void> {
@@ -187,15 +187,15 @@ export class AuthService {
     if (!this.token()) {
       return null;
     }
-    const versionAtFetch = this.settingsMutationVersion;
+    const VERSION_AT_FETCH = this.settingsMutationVersion;
     try {
-      const settings = await firstValueFrom(
+      const SETTINGS = await firstValueFrom(
         this.http.get<UserSettingsDto>(`${AUTH_API_URL}/settings`),
       );
-      if (versionAtFetch === this.settingsMutationVersion) {
-        this.applyRemoteSettings(settings);
+      if (VERSION_AT_FETCH === this.settingsMutationVersion) {
+        this.applyRemoteSettings(SETTINGS);
       }
-      return settings;
+      return SETTINGS;
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 401) {
         this.clearLocalSession();
@@ -205,18 +205,18 @@ export class AuthService {
   }
 
   async updateSettings(patch: UserSettingsUpdateDto): Promise<UserSettingsDto> {
-    const version = ++this.settingsMutationVersion;
-    const run = this.pendingSettingsSync.then(async () => {
-      const updated = await firstValueFrom(
+    const VERSION = ++this.settingsMutationVersion;
+    const RUN = this.pendingSettingsSync.then(async () => {
+      const UPDATED = await firstValueFrom(
         this.http.put<UserSettingsDto>(`${AUTH_API_URL}/settings`, patch),
       );
-      if (version === this.settingsMutationVersion) {
-        this.applyRemoteSettings(updated);
+      if (VERSION === this.settingsMutationVersion) {
+        this.applyRemoteSettings(UPDATED);
       }
-      return updated;
+      return UPDATED;
     });
-    this.pendingSettingsSync = run.catch(() => undefined);
-    return run;
+    this.pendingSettingsSync = RUN.catch(() => undefined);
+    return RUN;
   }
 
   syncSettingsIfAuthenticated(patch: UserSettingsUpdateDto): void {
@@ -241,8 +241,8 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
-    const currentToken = this.token();
-    if (currentToken) {
+    const CURRENT_TOKEN = this.token();
+    if (CURRENT_TOKEN) {
       try {
         await firstValueFrom(this.http.post(`${AUTH_API_URL}/borrarJWT`, {}));
       } catch {
@@ -254,7 +254,7 @@ export class AuthService {
 
   extractErrorMessage(error: unknown): string | null {
     if (error instanceof HttpErrorResponse) {
-      const body = error.error as {
+      const BODY = error.error as {
         code?: string;
         params?: Record<string, string | number | undefined>;
         message?: string;
@@ -266,18 +266,18 @@ export class AuthService {
         }>;
       } | null;
 
-      const firstError = body?.errors?.[0];
-      const translatedFirst = this.translateErrorCode(firstError?.code, firstError?.params);
-      if (translatedFirst) {
-        return translatedFirst;
+      const FIRST_ERROR = BODY?.errors?.[0];
+      const TRANSLATED_FIRST = this.translateErrorCode(FIRST_ERROR?.code, FIRST_ERROR?.params);
+      if (TRANSLATED_FIRST) {
+        return TRANSLATED_FIRST;
       }
 
-      const translatedTop = this.translateErrorCode(body?.code, body?.params);
-      if (translatedTop) {
-        return translatedTop;
+      const TRANSLATED_TOP = this.translateErrorCode(BODY?.code, BODY?.params);
+      if (TRANSLATED_TOP) {
+        return TRANSLATED_TOP;
       }
 
-      return firstError?.defaultMessage || body?.message || body?.mensaje || null;
+      return FIRST_ERROR?.defaultMessage || BODY?.message || BODY?.mensaje || null;
     }
     return null;
   }
@@ -289,8 +289,8 @@ export class AuthService {
     if (!code) {
       return null;
     }
-    const translated = this.injector.get(TranslateService).instant(code, params);
-    return typeof translated === 'string' && translated && translated !== code ? translated : null;
+    const TRANSLATED = this.injector.get(TranslateService).instant(code, params);
+    return typeof TRANSLATED === 'string' && TRANSLATED && TRANSLATED !== code ? TRANSLATED : null;
   }
 
   private applyRemoteSettings(settings: UserSettingsDto): void {
@@ -308,14 +308,14 @@ export class AuthService {
       this.shortcutsService.applyRemoteShortcuts(settings.shortcuts);
     }
     if (typeof localStorage !== 'undefined') {
-      const prefs: AccountNotificationPrivacyPrefs = {
+      const PREFS: AccountNotificationPrivacyPrefs = {
         notifyMentions: settings.notifyMentions,
         notifyTasks: settings.notifyTasks,
         notifyDigest: settings.notifyDigest,
         showOnlineStatus: settings.showOnlineStatus,
         publicProfileInSpaces: settings.publicProfileInSpaces,
       };
-      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(PREFS));
     }
   }
 

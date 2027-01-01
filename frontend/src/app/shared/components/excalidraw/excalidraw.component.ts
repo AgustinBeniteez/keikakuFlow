@@ -54,9 +54,9 @@ export class ExcalidrawComponent implements AfterViewInit, OnDestroy {
 
   constructor() {
     effect(() => {
-      const currentTheme = this.theme();
+      const CURRENT_THEME = this.theme();
       if (this.root) {
-        this.renderExcalidraw(currentTheme);
+        this.renderExcalidraw(CURRENT_THEME);
       }
     });
   }
@@ -92,21 +92,21 @@ export class ExcalidrawComponent implements AfterViewInit, OnDestroy {
   /** Carga en el lienzo un diagrama JSON recibido desde el backend. */
   loadDiagram(diagramData: string): void {
     try {
-      const parsed = JSON.parse(diagramData);
-      const elements = Array.isArray(parsed?.elements) ? parsed.elements : [];
-      const appState = parsed?.appState && typeof parsed.appState === 'object' ? parsed.appState : {};
+      const PARSED = JSON.parse(diagramData);
+      const ELEMENTS = Array.isArray(PARSED?.elements) ? PARSED.elements : [];
+      const APP_STATE = PARSED?.appState && typeof PARSED.appState === 'object' ? PARSED.appState : {};
 
       this.latestSnapshot = {
-        elements,
-        viewBackgroundColor: appState.viewBackgroundColor,
+        elements: ELEMENTS,
+        viewBackgroundColor: APP_STATE.viewBackgroundColor,
       };
-      this.latestFiles = parsed?.files && typeof parsed.files === 'object' ? parsed.files : {};
+      this.latestFiles = PARSED?.files && typeof PARSED.files === 'object' ? PARSED.files : {};
 
       if (this.excalidrawApi) {
         this.pendingDiagramData = null;
         this.excalidrawApi.updateScene({
-          elements,
-          appState,
+          elements: ELEMENTS,
+          appState: APP_STATE,
         });
       } else {
         this.pendingDiagramData = diagramData;
@@ -121,7 +121,7 @@ export class ExcalidrawComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const element = React.createElement(Excalidraw, {
+    const ELEMENT = React.createElement(Excalidraw, {
       theme,
       excalidrawAPI: (api: any) => {
         this.excalidrawApi = api;
@@ -151,6 +151,6 @@ export class ExcalidrawComponent implements AfterViewInit, OnDestroy {
       },
     });
 
-    this.root.render(element);
+    this.root.render(ELEMENT);
   }
 }

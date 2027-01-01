@@ -63,42 +63,42 @@ export class LoginComponent implements OnInit {
   protected readonly serverErrorText = signal<string | null>(null);
 
   protected readonly usernameOrEmailFeedback = computed<FieldFeedback>(() => {
-    const value = this.usernameOrEmail().trim();
-    const show = this.touchedUsernameOrEmail() || this.submitted();
-    if (!show) {
+    const VALUE = this.usernameOrEmail().trim();
+    const SHOW = this.touchedUsernameOrEmail() || this.submitted();
+    if (!SHOW) {
       return { status: 'default', messageKey: 'auth.hints.usernameOrEmail' };
     }
-    if (!value) {
+    if (!VALUE) {
       return { status: 'error', messageKey: 'auth.errors.usernameRequired' };
     }
     return { status: 'success', messageKey: 'auth.validation.usernameOrEmailValid' };
   });
 
   protected readonly usernameFeedback = computed<FieldFeedback>(() => {
-    const value = this.username().trim();
-    const show = this.touchedUsername() || this.submitted();
-    if (!show) {
+    const VALUE = this.username().trim();
+    const SHOW = this.touchedUsername() || this.submitted();
+    if (!SHOW) {
       return {
         status: 'default',
         messageKey: 'auth.hints.username',
         params: { min: USERNAME_MIN_LENGTH, max: USERNAME_MAX_LENGTH },
       };
     }
-    if (value.length < USERNAME_MIN_LENGTH) {
+    if (VALUE.length < USERNAME_MIN_LENGTH) {
       return {
         status: 'error',
         messageKey: 'auth.errors.usernameMinLength',
         params: { min: USERNAME_MIN_LENGTH },
       };
     }
-    if (value.length > USERNAME_MAX_LENGTH) {
+    if (VALUE.length > USERNAME_MAX_LENGTH) {
       return {
         status: 'error',
         messageKey: 'auth.validation.usernameMaxLength',
         params: { max: USERNAME_MAX_LENGTH },
       };
     }
-    if (/\s/.test(value)) {
+    if (/\s/.test(VALUE)) {
       return { status: 'error', messageKey: 'auth.validation.usernameNoSpaces' };
     }
     return { status: 'success', messageKey: 'auth.validation.usernameValid' };
@@ -109,17 +109,17 @@ export class LoginComponent implements OnInit {
   );
 
   protected readonly passwordFeedback = computed<FieldFeedback>(() => {
-    const value = this.password();
-    const show = this.touchedPassword() || this.submitted();
+    const VALUE = this.password();
+    const SHOW = this.touchedPassword() || this.submitted();
 
     if (this.activeTab() === 'register') {
-      return evaluateNewPassword(value, show);
+      return evaluateNewPassword(VALUE, SHOW);
     }
 
-    if (!show) {
+    if (!SHOW) {
       return { status: 'default', messageKey: 'auth.hints.loginPassword' };
     }
-    if (!value) {
+    if (!VALUE) {
       return { status: 'error', messageKey: 'auth.errors.passwordRequired' };
     }
     return { status: 'success', messageKey: 'auth.validation.loginPasswordValid' };
@@ -222,9 +222,9 @@ export class LoginComponent implements OnInit {
   }
 
   private handleRequestError(err: unknown, fallbackKey: string): void {
-    const serverMessage = this.authService.extractErrorMessage(err);
-    if (serverMessage) {
-      this.serverErrorText.set(serverMessage);
+    const SERVER_MESSAGE = this.authService.extractErrorMessage(err);
+    if (SERVER_MESSAGE) {
+      this.serverErrorText.set(SERVER_MESSAGE);
     } else {
       this.serverErrorKey.set(fallbackKey);
     }

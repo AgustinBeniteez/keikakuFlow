@@ -155,12 +155,12 @@ export class SettingsPageComponent implements OnInit {
     if (this.isSavingAccount()) {
       return false;
     }
-    const nextEmail = this.draftEmail().trim();
-    const currentEmail = (this.userService.user()?.email ?? '').trim();
-    if (!nextEmail || nextEmail === currentEmail) {
+    const NEXT_EMAIL = this.draftEmail().trim();
+    const CURRENT_EMAIL = (this.userService.user()?.email ?? '').trim();
+    if (!NEXT_EMAIL || NEXT_EMAIL === CURRENT_EMAIL) {
       return false;
     }
-    return evaluateEmail(nextEmail, true, null).status === 'success';
+    return evaluateEmail(NEXT_EMAIL, true, null).status === 'success';
   });
 
   protected readonly currentPassword = signal('');
@@ -176,8 +176,8 @@ export class SettingsPageComponent implements OnInit {
   protected readonly passwordErrorText = signal<string | null>(null);
 
   protected readonly currentPasswordFeedback = computed<FieldFeedback>(() => {
-    const show = this.touchedCurrentPassword() || this.passwordSubmitted();
-    if (show && !this.currentPassword()) {
+    const SHOW = this.touchedCurrentPassword() || this.passwordSubmitted();
+    if (SHOW && !this.currentPassword()) {
       return { status: 'error', messageKey: 'auth.errors.passwordRequired' };
     }
     return { status: 'default', messageKey: null };
@@ -209,8 +209,8 @@ export class SettingsPageComponent implements OnInit {
   protected readonly planInfo = signal<UserPlanDto | null>(null);
 
   protected readonly isProfileView = computed(() => {
-    const nav = this.activeNav();
-    return nav === 'profile' || nav === 'appearance' || nav === 'language' || nav === 'shortcuts';
+    const NAV = this.activeNav();
+    return NAV === 'profile' || NAV === 'appearance' || NAV === 'language' || NAV === 'shortcuts';
   });
 
   protected readonly activeDisplayName = computed(
@@ -226,41 +226,41 @@ export class SettingsPageComponent implements OnInit {
   protected readonly avatarInitial = computed(() => this.userService.initials());
 
   protected readonly draftInitial = computed(() => {
-    const source = this.draftDisplayName().trim() || this.draftUsername().trim();
-    return source ? source.charAt(0).toUpperCase() : 'K';
+    const SOURCE = this.draftDisplayName().trim() || this.draftUsername().trim();
+    return SOURCE ? SOURCE.charAt(0).toUpperCase() : 'K';
   });
 
   protected readonly isBioTooLong = computed(() => this.draftBio().length > BIO_MAX_LENGTH);
 
   protected readonly bioCounterClasses = computed(() => {
-    const length = this.draftBio().length;
-    if (length > BIO_MAX_LENGTH) {
+    const LENGTH = this.draftBio().length;
+    if (LENGTH > BIO_MAX_LENGTH) {
       return 'text-error font-semibold';
     }
-    if (length >= Math.floor(BIO_MAX_LENGTH * 0.9)) {
+    if (LENGTH >= Math.floor(BIO_MAX_LENGTH * 0.9)) {
       return 'text-warning font-medium';
     }
     return 'text-text-muted';
   });
 
   protected readonly bioTextareaClasses = computed(() => {
-    const base =
+    const BASE =
       'textarea w-full rounded-2xl border bg-surface-card dark:bg-surface-deep px-4 py-3 text-xs sm:text-sm text-text-main placeholder:text-text-muted/70 focus:outline-none transition-colors';
     if (this.isBioTooLong()) {
-      return `${base} border-error shadow-[inset_0_0_0_1px_var(--color-error)] focus:border-error`;
+      return `${BASE} border-error shadow-[inset_0_0_0_1px_var(--color-error)] focus:border-error`;
     }
-    return `${base} border-border-subtle focus:border-secondary focus:ring-2 focus:ring-secondary/20`;
+    return `${BASE} border-border-subtle focus:border-secondary focus:ring-2 focus:ring-secondary/20`;
   });
 
   protected readonly hasProfileChanges = computed(() => {
-    const initialDisplayName = this.readInitialDisplayName().trim();
-    const initialUsername = this.readInitialUsername().trim();
-    const initialBio = (this.userService.user()?.bio ?? '').trim();
+    const INITIAL_DISPLAY_NAME = this.readInitialDisplayName().trim();
+    const INITIAL_USERNAME = this.readInitialUsername().trim();
+    const INITIAL_BIO = (this.userService.user()?.bio ?? '').trim();
 
     return (
-      this.draftDisplayName().trim() !== initialDisplayName ||
-      this.draftUsername().trim() !== initialUsername ||
-      this.draftBio().trim() !== initialBio
+      this.draftDisplayName().trim() !== INITIAL_DISPLAY_NAME ||
+      this.draftUsername().trim() !== INITIAL_USERNAME ||
+      this.draftBio().trim() !== INITIAL_BIO
     );
   });
 
@@ -278,15 +278,15 @@ export class SettingsPageComponent implements OnInit {
   );
 
   protected readonly formattedCreatedAt = computed(() => {
-    const raw = this.userService.user()?.createdAt;
-    if (!raw) {
+    const RAW = this.userService.user()?.createdAt;
+    if (!RAW) {
       return '—';
     }
-    const date = new Date(raw);
-    if (Number.isNaN(date.getTime())) {
+    const DATE = new Date(RAW);
+    if (Number.isNaN(DATE.getTime())) {
       return '—';
     }
-    return date.toLocaleDateString(this.languageService.currentLang(), {
+    return DATE.toLocaleDateString(this.languageService.currentLang(), {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -346,8 +346,8 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected onMobileSectionChange(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value as SettingsNavId;
-    this.selectNav(value);
+    const VALUE = (event.target as HTMLSelectElement).value as SettingsNavId;
+    this.selectNav(VALUE);
   }
 
   protected closeSettings(): void {
@@ -365,9 +365,9 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected onLanguageChange(event: Event): void {
-    const lang = (event.target as HTMLSelectElement).value as AppLanguage;
-    this.languageService.setLanguage(lang);
-    void this.persistSettings({ language: lang });
+    const LANG = (event.target as HTMLSelectElement).value as AppLanguage;
+    this.languageService.setLanguage(LANG);
+    void this.persistSettings({ language: LANG });
   }
 
   protected onDisplayNameInput(event: Event): void {
@@ -426,36 +426,36 @@ export class SettingsPageComponent implements OnInit {
       return;
     }
 
-    const username = this.draftUsername().trim();
-    if (username.length < USERNAME_MIN_LENGTH || username.length > USERNAME_MAX_LENGTH) {
+    const USERNAME = this.draftUsername().trim();
+    if (USERNAME.length < USERNAME_MIN_LENGTH || USERNAME.length > USERNAME_MAX_LENGTH) {
       this.profileErrorKey.set('accountSettings.profile.usernameInvalid');
       this.profileErrorText.set(null);
       this.savedFeedback.set(false);
       return;
     }
 
-    const displayName = this.draftDisplayName().trim();
-    const bio = this.draftBio().trim();
+    const DISPLAY_NAME = this.draftDisplayName().trim();
+    const BIO = this.draftBio().trim();
 
     this.isSavingProfile.set(true);
     this.clearProfileFeedback();
 
     try {
-      const updated = await this.authService.updateProfile({
-        username,
+      const UPDATED = await this.authService.updateProfile({
+        username: USERNAME,
         email: this.userService.user()?.email ?? this.draftEmail(),
-        displayName: displayName || null,
-        bio: bio || null,
+        displayName: DISPLAY_NAME || null,
+        bio: BIO || null,
       });
-      this.draftUsername.set(updated.username);
-      this.draftDisplayName.set(updated.displayName ?? updated.username);
-      this.draftBio.set(updated.bio ?? '');
-      this.draftEmail.set(updated.email);
+      this.draftUsername.set(UPDATED.username);
+      this.draftDisplayName.set(UPDATED.displayName ?? UPDATED.username);
+      this.draftBio.set(UPDATED.bio ?? '');
+      this.draftEmail.set(UPDATED.email);
       this.savedFeedback.set(true);
     } catch (error) {
-      const serverMsg = this.authService.extractErrorMessage(error);
-      if (serverMsg) {
-        this.profileErrorText.set(serverMsg);
+      const SERVER_MSG = this.authService.extractErrorMessage(error);
+      if (SERVER_MSG) {
+        this.profileErrorText.set(SERVER_MSG);
       } else {
         this.profileErrorKey.set('accountSettings.footer.saveError');
       }
@@ -476,12 +476,12 @@ export class SettingsPageComponent implements OnInit {
       return;
     }
     this.emailSubmitted.set(true);
-    const current = this.userService.user();
-    const nextEmail = this.draftEmail().trim();
-    if (!current || !nextEmail || this.emailFeedback().status === 'error') {
+    const CURRENT = this.userService.user();
+    const NEXT_EMAIL = this.draftEmail().trim();
+    if (!CURRENT || !NEXT_EMAIL || this.emailFeedback().status === 'error') {
       return;
     }
-    if (nextEmail === current.email.trim()) {
+    if (NEXT_EMAIL === CURRENT.email.trim()) {
       return;
     }
 
@@ -491,20 +491,20 @@ export class SettingsPageComponent implements OnInit {
     this.accountErrorText.set(null);
 
     try {
-      const updated = await this.authService.updateProfile({
-        username: current.username,
-        email: nextEmail,
-        displayName: current.displayName ?? null,
-        bio: current.bio ?? null,
+      const UPDATED = await this.authService.updateProfile({
+        username: CURRENT.username,
+        email: NEXT_EMAIL,
+        displayName: CURRENT.displayName ?? null,
+        bio: CURRENT.bio ?? null,
       });
-      this.draftEmail.set(updated.email);
+      this.draftEmail.set(UPDATED.email);
       this.touchedEmail.set(false);
       this.emailSubmitted.set(false);
       this.accountSavedFeedback.set(true);
     } catch (error) {
-      const serverMsg = this.authService.extractErrorMessage(error);
-      if (serverMsg) {
-        this.accountErrorText.set(serverMsg);
+      const SERVER_MSG = this.authService.extractErrorMessage(error);
+      if (SERVER_MSG) {
+        this.accountErrorText.set(SERVER_MSG);
       } else {
         this.accountErrorKey.set('accountSettings.footer.saveError');
       }
@@ -519,14 +519,14 @@ export class SettingsPageComponent implements OnInit {
       return;
     }
 
-    const currentPass = this.currentPassword();
-    const nextPass = this.newPassword();
+    const CURRENT_PASS = this.currentPassword();
+    const NEXT_PASS = this.newPassword();
 
     this.passwordSubmitted.set(true);
     this.clearPasswordFeedback();
 
     if (
-      !currentPass ||
+      !CURRENT_PASS ||
       this.newPasswordFeedback().status === 'error' ||
       this.confirmPasswordFeedback().status === 'error'
     ) {
@@ -535,7 +535,7 @@ export class SettingsPageComponent implements OnInit {
 
     this.isChangingPassword.set(true);
     try {
-      await this.authService.changePassword(currentPass, nextPass);
+      await this.authService.changePassword(CURRENT_PASS, NEXT_PASS);
       this.currentPassword.set('');
       this.newPassword.set('');
       this.confirmPassword.set('');
@@ -545,9 +545,9 @@ export class SettingsPageComponent implements OnInit {
       this.passwordSubmitted.set(false);
       this.passwordSavedFeedback.set(true);
     } catch (error) {
-      const serverMsg = this.authService.extractErrorMessage(error);
-      if (serverMsg) {
-        this.passwordErrorText.set(serverMsg);
+      const SERVER_MSG = this.authService.extractErrorMessage(error);
+      if (SERVER_MSG) {
+        this.passwordErrorText.set(SERVER_MSG);
       } else {
         this.passwordErrorKey.set('accountSettings.account.passwordError');
       }
@@ -577,8 +577,8 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected onWindowKeydown(event: KeyboardEvent): void {
-    const action = this.recordingAction();
-    if (!action) {
+    const ACTION = this.recordingAction();
+    if (!ACTION) {
       return;
     }
     event.preventDefault();
@@ -589,12 +589,12 @@ export class SettingsPageComponent implements OnInit {
       return;
     }
 
-    const ignoredKeys = new Set(['Control', 'Shift', 'Alt', 'Meta']);
-    if (ignoredKeys.has(event.key)) {
+    const IGNORED_KEYS = new Set(['Control', 'Shift', 'Alt', 'Meta']);
+    if (IGNORED_KEYS.has(event.key)) {
       return;
     }
 
-    this.shortcutsService.setShortcut(action, {
+    this.shortcutsService.setShortcut(ACTION, {
       key: event.key,
       ctrl: event.ctrlKey,
       alt: event.altKey,
@@ -606,46 +606,46 @@ export class SettingsPageComponent implements OnInit {
   }
 
   protected async togglePref(key: keyof AccountNotificationPrivacyPrefs): Promise<void> {
-    const previous = this.prefs();
-    const next = { ...previous, [key]: !previous[key] };
-    this.prefs.set(next);
+    const PREVIOUS = this.prefs();
+    const NEXT = { ...PREVIOUS, [key]: !PREVIOUS[key] };
+    this.prefs.set(NEXT);
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(NEXT));
     }
 
-    const ok = await this.persistSettings({ [key]: next[key] });
-    if (!ok) {
-      this.prefs.set(previous);
+    const OK = await this.persistSettings({ [key]: NEXT[key] });
+    if (!OK) {
+      this.prefs.set(PREVIOUS);
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(previous));
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(PREVIOUS));
       }
     }
   }
 
   protected navItemClasses(id: SettingsNavId): string {
-    const active = this.activeNav() === id;
-    const base =
+    const ACTIVE = this.activeNav() === id;
+    const BASE =
       'flex items-center gap-2.5 w-full rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer text-left';
-    if (active) {
-      return `${base} bg-surface-card border border-border-subtle/80 text-text-main font-semibold shadow-2xs`;
+    if (ACTIVE) {
+      return `${BASE} bg-surface-card border border-border-subtle/80 text-text-main font-semibold shadow-2xs`;
     }
-    return `${base} border border-transparent text-text-muted hover:text-text-main hover:bg-surface-card/60 font-medium`;
+    return `${BASE} border border-transparent text-text-muted hover:text-text-main hover:bg-surface-card/60 font-medium`;
   }
 
   protected themeCardClasses(mode: ThemePreference, active: boolean): string {
-    const base =
+    const BASE =
       'relative overflow-hidden flex flex-col items-start justify-end rounded-xl border p-3 h-20 transition-all cursor-pointer text-left';
-    const ring = active
+    const RING = active
       ? 'border-secondary ring-2 ring-secondary/25'
       : 'border-border-subtle hover:border-border-accent';
 
     if (mode === 'light') {
-      return `${base} ${ring} bg-white text-[#17131f]`;
+      return `${BASE} ${RING} bg-white text-[#17131f]`;
     }
     if (mode === 'dark') {
-      return `${base} ${ring} bg-[#17131f] text-[#e8e7e9]`;
+      return `${BASE} ${RING} bg-[#17131f] text-[#e8e7e9]`;
     }
-    return `${base} ${ring} bg-white text-[#17131f]`;
+    return `${BASE} ${RING} bg-white text-[#17131f]`;
   }
 
   protected shortcutTileClasses(action: ShortcutAction): string {
@@ -659,31 +659,31 @@ export class SettingsPageComponent implements OnInit {
   }
 
   private async loadRemoteData(): Promise<void> {
-    const [profile, settings, plan] = await Promise.all([
+    const [PROFILE, SETTINGS, PLAN] = await Promise.all([
       this.authService.fetchProfile(),
       this.authService.fetchSettings(),
       this.authService.fetchPlan(),
     ]);
 
-    if (profile) {
-      this.draftDisplayName.set(profile.displayName ?? profile.username);
-      this.draftUsername.set(profile.username);
-      this.draftBio.set(profile.bio ?? '');
-      this.draftEmail.set(profile.email);
+    if (PROFILE) {
+      this.draftDisplayName.set(PROFILE.displayName ?? PROFILE.username);
+      this.draftUsername.set(PROFILE.username);
+      this.draftBio.set(PROFILE.bio ?? '');
+      this.draftEmail.set(PROFILE.email);
     }
 
-    if (settings) {
+    if (SETTINGS) {
       this.prefs.set({
-        notifyMentions: settings.notifyMentions,
-        notifyTasks: settings.notifyTasks,
-        notifyDigest: settings.notifyDigest,
-        showOnlineStatus: settings.showOnlineStatus,
-        publicProfileInSpaces: settings.publicProfileInSpaces,
+        notifyMentions: SETTINGS.notifyMentions,
+        notifyTasks: SETTINGS.notifyTasks,
+        notifyDigest: SETTINGS.notifyDigest,
+        showOnlineStatus: SETTINGS.showOnlineStatus,
+        publicProfileInSpaces: SETTINGS.publicProfileInSpaces,
       });
     }
 
-    if (plan) {
-      this.planInfo.set(plan);
+    if (PLAN) {
+      this.planInfo.set(PLAN);
     }
   }
 
@@ -691,19 +691,19 @@ export class SettingsPageComponent implements OnInit {
     this.settingsErrorKey.set(null);
     this.settingsErrorText.set(null);
     try {
-      const updated = await this.authService.updateSettings(patch);
+      const UPDATED = await this.authService.updateSettings(patch);
       this.prefs.set({
-        notifyMentions: updated.notifyMentions,
-        notifyTasks: updated.notifyTasks,
-        notifyDigest: updated.notifyDigest,
-        showOnlineStatus: updated.showOnlineStatus,
-        publicProfileInSpaces: updated.publicProfileInSpaces,
+        notifyMentions: UPDATED.notifyMentions,
+        notifyTasks: UPDATED.notifyTasks,
+        notifyDigest: UPDATED.notifyDigest,
+        showOnlineStatus: UPDATED.showOnlineStatus,
+        publicProfileInSpaces: UPDATED.publicProfileInSpaces,
       });
       return true;
     } catch (error) {
-      const serverMsg = this.authService.extractErrorMessage(error);
-      if (serverMsg) {
-        this.settingsErrorText.set(serverMsg);
+      const SERVER_MSG = this.authService.extractErrorMessage(error);
+      if (SERVER_MSG) {
+        this.settingsErrorText.set(SERVER_MSG);
       } else {
         this.settingsErrorKey.set('accountSettings.settingsSyncError');
       }
@@ -735,12 +735,12 @@ export class SettingsPageComponent implements OnInit {
     if (typeof window === 'undefined') {
       return DEFAULT_PREFS;
     }
-    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
-    if (!raw) {
+    const RAW = localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!RAW) {
       return DEFAULT_PREFS;
     }
     try {
-      return { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<AccountNotificationPrivacyPrefs>) };
+      return { ...DEFAULT_PREFS, ...(JSON.parse(RAW) as Partial<AccountNotificationPrivacyPrefs>) };
     } catch {
       return DEFAULT_PREFS;
     }

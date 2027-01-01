@@ -102,16 +102,16 @@ export class ProjectSidebarComponent {
   readonly sectionSelect = output<WorkspaceSection>();
 
   protected sectionButtonClasses(active: boolean): string {
-    const base =
+    const BASE =
       'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer';
     if (active) {
-      return `${base} border-secondary/60 bg-surface-card text-text-main shadow-2xs`;
+      return `${BASE} border-secondary/60 bg-surface-card text-text-main shadow-2xs`;
     }
-    return `${base} border-border-subtle/70 bg-surface-card/70 text-text-muted hover:text-text-main hover:bg-surface-card`;
+    return `${BASE} border-border-subtle/70 bg-surface-card/70 text-text-muted hover:text-text-main hover:bg-surface-card`;
   }
 
   protected initialFor(name: string): string {
-    const trimmed = name.trim();
-    return trimmed ? trimmed.charAt(0).toUpperCase() : 'P';
+    const TRIMMED = name.trim();
+    return TRIMMED ? TRIMMED.charAt(0).toUpperCase() : 'P';
   }
 }

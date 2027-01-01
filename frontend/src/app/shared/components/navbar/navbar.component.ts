@@ -64,18 +64,18 @@ export class NavbarComponent {
     }
 
     event.preventDefault();
-    const desktopInput = this.desktopSearchInput()?.nativeElement;
-    if (desktopInput && desktopInput.offsetParent !== null) {
-      desktopInput.focus();
-      desktopInput.select();
+    const DESKTOP_INPUT = this.desktopSearchInput()?.nativeElement;
+    if (DESKTOP_INPUT && DESKTOP_INPUT.offsetParent !== null) {
+      DESKTOP_INPUT.focus();
+      DESKTOP_INPUT.select();
       return;
     }
 
     this.mobileSearchOpen.set(true);
     queueMicrotask(() => {
-      const mobileInput = this.mobileSearchInput()?.nativeElement;
-      mobileInput?.focus();
-      mobileInput?.select();
+      const MOBILE_INPUT = this.mobileSearchInput()?.nativeElement;
+      MOBILE_INPUT?.focus();
+      MOBILE_INPUT?.select();
     });
   }
 
@@ -85,9 +85,9 @@ export class NavbarComponent {
   }
 
   protected onSearchInput(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-    this.searchQuery.set(value);
-    this.searchChange.emit(value);
+    const VALUE = (event.target as HTMLInputElement).value;
+    this.searchQuery.set(VALUE);
+    this.searchChange.emit(VALUE);
   }
 
   protected onSearchSubmit(event: Event): void {
